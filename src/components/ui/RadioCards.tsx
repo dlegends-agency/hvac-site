@@ -34,7 +34,7 @@ export function RadioCards({ legend, options, register, error, name, columns = "
             );
           }
           return (
-            <label key={option} className="group relative flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-[15px] font-medium text-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md has-[:checked]:border-primary has-[:checked]:bg-blue-50/70 has-[:checked]:shadow-md has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/25">
+            <label key={option} className="group relative flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-[0.9375rem] font-medium text-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md has-[:checked]:border-primary has-[:checked]:bg-blue-50/70 has-[:checked]:shadow-md has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/25">
               <input type="radio" value={option} className="sr-only" {...register} />
               {Icon && (
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-600 transition-colors duration-200 group-has-[:checked]:bg-primary group-has-[:checked]:text-white" aria-hidden>

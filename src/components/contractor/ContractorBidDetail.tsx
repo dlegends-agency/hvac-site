@@ -42,10 +42,10 @@ const RemoveBtn = ({ label, onClick }: { label: string; onClick: () => void }) =
   <button type="button" onClick={onClick} aria-label={label} className="shrink-0 text-slate-400 hover:text-red-700"><Trash2 className="size-4" aria-hidden /></button>
 );
 function Stat({ label, value, hint, tone = "" }: { label: string; value: ReactNode; hint?: string; tone?: string }) {
-  return <div className={`rounded-xl border bg-white px-3.5 py-2.5 ${tone || "border-slate-200"}`}><p className="text-[11px] font-semibold text-slate-500">{label}</p><p className="truncate text-base font-bold text-navy">{value}</p>{hint && <p className="truncate text-[11px] text-slate-500">{hint}</p>}</div>;
+  return <div className={`rounded-xl border bg-white px-3.5 py-2.5 ${tone || "border-slate-200"}`}><p className="text-[0.75rem] font-semibold text-slate-500">{label}</p><p className="truncate text-base font-bold text-navy">{value}</p>{hint && <p className="truncate text-[0.75rem] text-slate-500">{hint}</p>}</div>;
 }
 function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="min-w-0"><dt className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">{label}</dt><dd className="mt-0.5 text-sm break-words text-slate-900">{children}</dd></div>;
+  return <div className="min-w-0"><dt className="text-[0.75rem] font-semibold tracking-wide text-slate-500 uppercase">{label}</dt><dd className="mt-0.5 text-sm break-words text-slate-900">{children}</dd></div>;
 }
 const dayText = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : null);
 const dayTime = (iso: string | null) => (iso ? `${dayText(iso)}, ${new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : null);
@@ -241,7 +241,7 @@ function Overview({ ws, notice, steps, blockers, changed, reload, go }: {
                 <button type="button" onClick={() => go(s.tab)} className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-sm hover:bg-slate-50">
                   {s.done ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-hidden /> : <Circle className="size-4 shrink-0 text-slate-300" aria-hidden />}
                   <span className={s.done ? "text-slate-500 line-through" : "font-medium text-navy"}>{s.label}</span>
-                  <span className="ml-auto truncate text-[11px] text-slate-400">{s.tab}</span>
+                  <span className="ml-auto truncate text-[0.75rem] text-slate-400">{s.tab}</span>
                 </button>
               </li>
             ))}
@@ -438,10 +438,10 @@ function Analysis({ ws, reqs, docs, reload }: { ws: BidWorkspace; reqs: ReturnTy
                     {group.map((r) => (
                       <li key={r.id} className="flex flex-wrap items-start gap-2 py-2.5">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm text-navy"><span className="mr-2 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 uppercase">{r.category}</span>{r.mandatory && <span className="mr-2 text-[11px] font-bold text-red-700 uppercase">Mandatory</span>}{r.text}</p>
+                          <p className="text-sm text-navy"><span className="mr-2 rounded bg-slate-100 px-1.5 py-0.5 text-[0.75rem] font-semibold text-slate-600 uppercase">{r.category}</span>{r.mandatory && <span className="mr-2 text-[0.75rem] font-bold text-red-700 uppercase">Mandatory</span>}{r.text}</p>
                           <input defaultValue={r.evidence ?? ""} maxLength={600} aria-label={`Evidence for: ${r.text}`} placeholder="Evidence: policy number, certificate, where it is kept…"
                             onBlur={(e) => { if (e.target.value !== (r.evidence ?? "")) void reqs.change(r.id, { evidence: e.target.value.trim() || null }); }} className={`${input} mt-1.5`} />
-                          {r.source === "ai" && <p className="mt-1 text-[11px] text-slate-500">Found by the AI. Check it against the document.</p>}
+                          {r.source === "ai" && <p className="mt-1 text-[0.75rem] text-slate-500">Found by the AI. Check it against the document.</p>}
                         </div>
                         <select value={r.status} aria-label={`Status of: ${r.text}`} onChange={(e) => void reqs.change(r.id, { status: e.target.value })} className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm">
                           {REQ_STATUSES.map((s) => <option key={s} value={s}>{REQ_STATUS_LABEL[s]}</option>)}

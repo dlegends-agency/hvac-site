@@ -173,13 +173,13 @@ export function MessageCenter({ role, startLead, startListing, upgradeHref }: Pr
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center justify-between gap-2">
                               <span className={`truncate text-sm ${c.unread > 0 ? "font-bold text-navy" : "font-semibold text-navy"}`}>{c.title}</span>
-                              {c.last_at && <span className="shrink-0 text-[11px] text-slate-500">{ago(c.last_at)}</span>}
+                              {c.last_at && <span className="shrink-0 text-[0.75rem] text-slate-500">{ago(c.last_at)}</span>}
                             </span>
                             <span className="mt-0.5 block truncate text-xs text-slate-500">{c.issue}{c.place ? ` · ${c.place}` : ""}</span>
                             <span className="mt-0.5 flex items-center justify-between gap-2">
                               <span className={`truncate text-sm ${c.unread > 0 ? "font-semibold text-slate-900" : "text-slate-600"}`}>{preview(c, role)}</span>
-                              {c.unread > 0 ? <span className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-bold text-white" aria-label={`${c.unread} unread`}>{c.unread}</span>
-                                : t === "reply" && role === "business" ? <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-900">Reply</span> : null}
+                              {c.unread > 0 ? <span className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[0.75rem] font-bold text-white" aria-label={`${c.unread} unread`}>{c.unread}</span>
+                                : t === "reply" && role === "business" ? <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[0.75rem] font-bold text-amber-900">Reply</span> : null}
                             </span>
                           </span>
                         </button>
@@ -317,14 +317,14 @@ function Thread({ role, conversation: c, upgradeHref, onBack, onChanged }: { rol
           )}
           {messages?.length === 0 && <p className="py-8 text-center text-sm text-slate-500">No messages yet. Say hello below.</p>}
           {dayRows.map((r, i) => r.kind === "day" ? (
-            <p key={`d${i}`} className="py-2 text-center text-[11px] font-semibold tracking-wide text-slate-400 uppercase">{r.label}</p>
+            <p key={`d${i}`} className="py-2 text-center text-[0.75rem] font-semibold tracking-wide text-slate-400 uppercase">{r.label}</p>
           ) : (
             <div key={r.m.id} className={`flex ${r.m.mine ? "justify-end" : "justify-start"}`}>
               <div className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${r.m.mine ? `bg-primary text-white ${r.tail ? "rounded-br-md" : ""}` : `border border-slate-200 bg-white text-slate-800 ${r.tail ? "rounded-bl-md" : ""}`}`}>
                 {(r.tail || r.m.subject) && !r.m.mine && <p className="mb-0.5 text-xs font-semibold break-all text-navy">{r.m.sender_name}</p>}
                 {r.m.subject && <p className="mb-1 text-sm font-bold break-words">{r.m.subject}</p>}
                 <p className="break-words whitespace-pre-line">{r.m.body}</p>
-                <p className={`mt-1 flex items-center justify-end gap-1 text-[11px] ${r.m.mine ? "text-blue-100" : "text-slate-500"}`}>
+                <p className={`mt-1 flex items-center justify-end gap-1 text-[0.75rem] ${r.m.mine ? "text-blue-100" : "text-slate-500"}`}>
                   {clock(r.m.created_at)}{r.m.mine && (r.m.read_at ? <CheckCheck className="size-3.5" aria-label="Seen" /> : <Check className="size-3.5" aria-label="Sent" />)}
                 </p>
               </div>
@@ -371,9 +371,9 @@ function Thread({ role, conversation: c, upgradeHref, onBack, onChanged }: { rol
       {role === "business" && (
         <aside aria-label="About this request" className="hidden space-y-3 xl:block">
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Customer</p>
+            <p className="text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Customer</p>
             <p className="mt-1 font-semibold text-navy">{c.title}</p>
-            <p className="mt-2 text-[11px] font-bold tracking-wide text-slate-500 uppercase">Request</p>
+            <p className="mt-2 text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Request</p>
             <p className="mt-0.5 text-sm text-slate-800">{c.issue}</p>
             {c.place && <p className="mt-1 flex items-center gap-1 text-sm text-slate-600"><MapPin className="size-3.5 text-slate-400" aria-hidden /> {c.place}</p>}
             <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-600"><Clock className="size-3.5 text-slate-400" aria-hidden /> {c.last_at ? `Last message ${ago(c.last_at)}` : "No messages yet"}</p>

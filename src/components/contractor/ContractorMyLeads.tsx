@@ -43,7 +43,7 @@ function Progress({ r }: { r: PipelineRow }) {
       {steps.map((s, i) => (
         <li key={s.label} className="flex min-w-0 flex-1 flex-col gap-1" aria-current={i === at ? "step" : undefined}>
           <span className={`h-1.5 rounded-full ${r.stage === "lost" ? "bg-slate-200" : i < at ? "bg-primary" : i === at ? "bg-primary/70" : "bg-slate-200"}`} />
-          <span className={`truncate text-[11px] ${i === at ? "font-bold text-primary" : "text-slate-500"}`}>{s.label}</span>
+          <span className={`truncate text-[0.75rem] ${i === at ? "font-bold text-primary" : "text-slate-500"}`}>{s.label}</span>
         </li>
       ))}
     </ol>
@@ -152,13 +152,13 @@ function LeadCard({ r, item, contact, description, receipt, plan, projectId, onC
 
       <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <dl className="space-y-1.5 rounded-xl bg-slate-50 p-3">
-          <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Contact</p>
+          <p className="text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Contact</p>
           <Row label="Name">{contact.name ?? "Not listed"}{contact.company ? ` · ${contact.company}` : ""}</Row>
           <Row label="Phone">{contact.phone ? <a href={`tel:${contact.phone}`} className="font-semibold text-primary hover:underline">{contact.phone}</a> : "Not listed"}</Row>
           <Row label="Email"><span className="break-all">{contact.email ?? "Not listed"}</span></Row>
         </dl>
         <div className="rounded-xl bg-slate-50 p-3">
-          <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Opportunity</p>
+          <p className="text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Opportunity</p>
           {description && <p className="mt-1 line-clamp-2 text-sm text-slate-800">{description}</p>}
           <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
             <span>{item.industry} · {item.trade}</span>

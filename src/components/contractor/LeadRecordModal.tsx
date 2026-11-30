@@ -13,7 +13,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex gap-2 text-sm"><dt className="w-24 shrink-0 text-slate-500">{label}</dt><dd className="min-w-0 flex-1 break-words text-slate-800">{children}</dd></div>;
 }
 const Block = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="rounded-xl bg-slate-50 p-3.5"><h3 className="mb-2 text-[11px] font-bold tracking-wide text-slate-500 uppercase">{title}</h3>{children}</section>
+  <section className="rounded-xl bg-slate-50 p-3.5"><h3 className="mb-2 text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">{title}</h3>{children}</section>
 );
 
 /**
@@ -128,7 +128,7 @@ export function LeadRecordModal({ r, item, contact, description, receipt, plan, 
                   <ol className="max-h-72 space-y-2 overflow-y-auto pr-1">
                     {thread.map((m) => (
                       <li key={m.id} className={`rounded-xl p-2.5 text-sm ${m.sender === "business" ? "ml-6 bg-blue-50" : "mr-6 bg-white ring-1 ring-slate-200"}`}>
-                        <p className="text-[11px] font-semibold text-slate-500">{m.sender === "business" ? "You" : "Customer"} · {ago(m.created_at)}{m.subject ? ` · ${m.subject}` : ""}</p>
+                        <p className="text-[0.75rem] font-semibold text-slate-500">{m.sender === "business" ? "You" : "Customer"} · {ago(m.created_at)}{m.subject ? ` · ${m.subject}` : ""}</p>
                         <p className="break-words whitespace-pre-line text-slate-800">{m.body}</p>
                       </li>
                     ))}

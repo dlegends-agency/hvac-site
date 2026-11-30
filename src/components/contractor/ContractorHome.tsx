@@ -56,7 +56,7 @@ function Ring({ percent }: { percent: number }) {
     <svg viewBox="0 0 64 64" className="size-16 shrink-0" role="img" aria-label={`${percent}% complete`}>
       <circle cx="32" cy="32" r={r} fill="none" strokeWidth="6" className="stroke-slate-200" />
       <circle cx="32" cy="32" r={r} fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-primary" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} transform="rotate(-90 32 32)" />
-      <text x="32" y="37" textAnchor="middle" className="fill-navy text-[15px] font-bold">{percent}%</text>
+      <text x="32" y="37" textAnchor="middle" className="fill-navy text-[0.9375rem] font-bold">{percent}%</text>
     </svg>
   );
 }
@@ -229,7 +229,7 @@ function Dashboard({ listing }: { listing: Listing }) {
                         <div className="flex w-full shrink-0 flex-col items-stretch gap-2 border-t border-slate-200 pt-3 sm:w-44 sm:items-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
                           <div className="flex items-start justify-between gap-2 sm:w-full">
                             <div className="sm:text-right">
-                              <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">{i.value !== null ? "Est. value" : i.kind === "bid" ? "Deadline" : "Value"}</p>
+                              <p className="text-[0.75rem] font-semibold tracking-wide text-slate-500 uppercase">{i.value !== null ? "Est. value" : i.kind === "bid" ? "Deadline" : "Value"}</p>
                               <p className="text-sm font-bold text-navy">{i.value !== null ? `$${Math.round(i.value).toLocaleString("en-US")}` : i.fact ?? "Not listed"}</p>
                               {i.unlocked
                                 ? <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-bold text-green-800"><Check className="size-3" aria-hidden /> Premium</span>

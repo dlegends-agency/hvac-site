@@ -129,7 +129,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <nav aria-label="Admin" className="flex gap-3 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-5 lg:overflow-y-auto">
           {groups.map((g) => (
             <div key={g.title} className="flex shrink-0 gap-1 lg:flex-col">
-              <p className="hidden px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase lg:block">{g.title}</p>
+              <p className="hidden px-3 pb-1 text-[0.75rem] font-semibold tracking-wider text-slate-400 uppercase lg:block">{g.title}</p>
               {g.items.map(({ href, label, icon: Icon, badge }) => {
                 const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
                 const n = badge ? badges[badge] : 0;
@@ -137,7 +137,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <Link key={href} to={href} aria-current={active ? "page" : undefined}
                     className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${active ? "bg-blue-50 text-primary" : "text-slate-700 hover:bg-slate-50"}`}>
                     <Icon className="size-4" aria-hidden /> {label}
-                    {n > 0 && <span className="ml-auto rounded-full bg-emergency px-1.5 py-0.5 text-[11px] leading-none font-bold text-white tabular-nums" aria-label={`${n} waiting`}>{n > 99 ? "99+" : n}</span>}
+                    {n > 0 && <span className="ml-auto rounded-full bg-emergency px-1.5 py-0.5 text-[0.75rem] leading-none font-bold text-white tabular-nums" aria-label={`${n} waiting`}>{n > 99 ? "99+" : n}</span>}
                   </Link>
                 );
               })}

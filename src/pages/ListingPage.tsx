@@ -94,7 +94,7 @@ export default function ListingPage() {
                   {picture && (
                     <img src={picture} alt={`${l.business_name} logo`} className="relative -mt-12 ml-6 size-24 rounded-2xl border-4 border-white bg-white object-cover shadow-sm sm:-mt-14 sm:ml-8 sm:size-28" />
                   )}
-                  {!avatar && googlePhoto && <p className="ml-6 mt-1 text-[11px] text-slate-500 sm:ml-8">Photo from Google{googlePhoto.attribution ? `, by ${googlePhoto.attribution}` : ""}</p>}
+                  {!avatar && googlePhoto && <p className="ml-6 mt-1 text-[0.75rem] text-slate-500 sm:ml-8">Photo from Google{googlePhoto.attribution ? `, by ${googlePhoto.attribution}` : ""}</p>}
                 </div>
               )}
               <div className="flex flex-wrap gap-1.5 empty:hidden">

@@ -25,12 +25,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-site items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" aria-label={`${siteConfig.brand.name} home`}><Logo /></Link>
+        <Link to="/" className="shrink-0" aria-label={`${siteConfig.brand.name} home`}><Logo /></Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 xl:gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
           {items.map((item) => (
             <Link key={item.href} to={item.href} aria-current={isActive(item.href) ? "page" : undefined}
-              className={`border-b-2 py-1 text-[13px] font-semibold whitespace-nowrap transition-colors xl:text-sm ${isActive(item.href) ? "border-primary text-primary" : "border-transparent text-navy hover:text-primary"}`}>
+              className={`border-b-2 py-1 text-sm font-semibold whitespace-nowrap transition-colors ${isActive(item.href) ? "border-primary text-primary" : "border-transparent text-navy hover:text-primary"}`}>
               {item.label}
             </Link>
           ))}
@@ -43,9 +43,9 @@ export function Header() {
             </a>
           )}
           {signedIn ? (
-            <button type="button" onClick={logout} className="hidden px-2 text-sm font-semibold text-navy hover:text-primary lg:inline">Logout</button>
+            <button type="button" onClick={logout} className="hidden px-2 text-sm font-semibold text-navy hover:text-primary xl:inline">Logout</button>
           ) : (
-            <Link to="/account/login" className="hidden px-2 text-sm font-semibold text-navy hover:text-primary lg:inline">Login</Link>
+            <Link to="/account/login" className="hidden px-2 text-sm font-semibold text-navy hover:text-primary xl:inline">Login</Link>
           )}
           <OpenFormButton ariaLabel="Find HVAC Help" className="!rounded-full !px-4 !py-2.5 text-sm whitespace-nowrap sm:!px-5">
             <span className="sm:hidden">Find Help</span><span className="hidden sm:inline">Find HVAC Help</span> <ArrowRight className="hidden size-4 sm:block" aria-hidden />

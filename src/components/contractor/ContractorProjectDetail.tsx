@@ -75,7 +75,7 @@ function StatusFlow({ p, onSaved }: { p: Project; onSaved: () => void }) {
 }
 
 function Stat({ label, value, tone = "" }: { label: string; value: ReactNode; tone?: string }) {
-  return <div className={`rounded-xl border bg-white px-3.5 py-2.5 ${tone || "border-slate-200"}`}><p className="text-[11px] font-semibold text-slate-500">{label}</p><p className="truncate text-base font-bold text-navy">{value}</p></div>;
+  return <div className={`rounded-xl border bg-white px-3.5 py-2.5 ${tone || "border-slate-200"}`}><p className="text-[0.75rem] font-semibold text-slate-500">{label}</p><p className="truncate text-base font-bold text-navy">{value}</p></div>;
 }
 
 function Overview({ p, onSaved, steps, upcoming, go }: {
@@ -131,7 +131,7 @@ function Overview({ p, onSaved, steps, upcoming, go }: {
                 <button type="button" onClick={() => go(s.tab)} className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-sm hover:bg-slate-50">
                   {s.done ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-hidden /> : <Circle className="size-4 shrink-0 text-slate-300" aria-hidden />}
                   <span className={s.done ? "text-slate-500 line-through" : "font-medium text-navy"}>{s.label}</span>
-                  <span className="ml-auto text-[11px] text-slate-400">{s.tab}</span>
+                  <span className="ml-auto text-[0.75rem] text-slate-400">{s.tab}</span>
                 </button>
               </li>
             ))}

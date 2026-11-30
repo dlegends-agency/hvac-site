@@ -31,14 +31,14 @@ function DraftCard({ draft }: { draft: Draft }) {
   }
   return (
     <div className="mt-2 rounded-xl border border-violet-200 bg-white p-3 text-slate-800">
-      <p className="text-[11px] font-bold tracking-wide text-violet-700 uppercase">{KIND_LABEL[draft.kind]}</p>
+      <p className="text-[0.75rem] font-bold tracking-wide text-violet-700 uppercase">{KIND_LABEL[draft.kind]}</p>
       <p className="mt-1 text-sm font-semibold break-words">{draft.subject}</p>
       <p className="mt-1 text-sm break-words whitespace-pre-line">{draft.body}</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
         <button type="button" onClick={copy} className="inline-flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
           {copied ? <Check className="size-3.5 text-green-600" aria-hidden /> : <Copy className="size-3.5" aria-hidden />} {copied ? "Copied" : "Copy"}
         </button>
-        <span className="text-[11px] text-slate-500">To send it: open it under {WHERE[draft.kind]} and press <strong>Draft with AI</strong> in the email window.</span>
+        <span className="text-[0.75rem] text-slate-500">To send it: open it under {WHERE[draft.kind]} and press <strong>Draft with AI</strong> in the email window.</span>
       </div>
     </div>
   );
@@ -99,7 +99,7 @@ export function AssistantBubble() {
               <Sparkles className="size-5" aria-hidden />
               <div>
                 <p className="text-sm leading-tight font-bold">AI Assistant</p>
-                <p className="text-[11px] leading-tight text-violet-100">Reports, and emails for requests, permits and bids</p>
+                <p className="text-[0.75rem] leading-tight text-violet-100">Reports, and emails for requests, permits and bids</p>
               </div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close the assistant" className="rounded-lg p-1 hover:bg-violet-600"><X className="size-5" aria-hidden /></button>
@@ -128,7 +128,7 @@ export function AssistantBubble() {
                         <button key={s} type="button" onClick={() => void send(s)} className="rounded-full border border-violet-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-violet-800 hover:bg-violet-50">{s}</button>
                       ))}
                     </div>
-                    <p className="mt-3 text-[11px] text-slate-500">I never see customers&apos; phone numbers or email addresses. Check my drafts before you send them.</p>
+                    <p className="mt-3 text-[0.75rem] text-slate-500">I never see customers&apos; phone numbers or email addresses. Check my drafts before you send them.</p>
                   </div>
                 )}
                 {turns.map((t, i) => (

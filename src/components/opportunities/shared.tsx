@@ -130,7 +130,7 @@ export function Section({ title, aside, children }: { title: string; aside?: Rea
 export function Glance({ label, value, hint, tone = "" }: { label: string; value: ReactNode; hint?: string; tone?: string }) {
   return (
     <div className={`rounded-xl border px-3 py-2 ${tone || "border-slate-200 bg-slate-50"}`}>
-      <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className="text-[0.75rem] font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
       <p className="text-sm font-bold text-navy">{value}</p>
       {hint && <p className="text-xs text-slate-500">{hint}</p>}
     </div>
