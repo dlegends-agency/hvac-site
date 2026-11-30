@@ -17,7 +17,7 @@ export function ShareListing({ slug, name, className = "", label = "Share my lis
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const url = listingUrl(slug);
-  const text = `${name} on HVACHelp: heating and cooling help you can trust.`;
+  const text = `${name} on Texas HVAC Network: heating and cooling help you can trust.`;
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   useEffect(() => {

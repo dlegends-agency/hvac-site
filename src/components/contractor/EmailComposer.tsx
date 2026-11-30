@@ -115,7 +115,7 @@ export function EmailComposer({ address, label, to, fromName, defaultSubject, pl
             ) : (
               <form onSubmit={send} className="px-5 pt-1 pb-5">
                 <div className={row}><span className={fieldLabel}>To</span><span className="min-w-0 break-all text-slate-900">{to}</span></div>
-                <div className={row}><span className={fieldLabel}>From</span><span className="min-w-0 text-slate-900">{fromName} via HVACHelp</span></div>
+                <div className={row}><span className={fieldLabel}>From</span><span className="min-w-0 text-slate-900">{fromName} via Texas HVAC Network</span></div>
                 <div className={row}>
                   <label htmlFor="email-subject" className={fieldLabel}>Subject</label>
                   <input id="email-subject" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={MAX_SUBJECT} required

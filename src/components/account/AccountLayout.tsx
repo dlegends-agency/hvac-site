@@ -17,7 +17,7 @@ const tabs = [
 
 /** The customer's own dashboard: sign-in guard, heading and tabs. The pages inside read the signed-in person from the outlet. */
 export default function AccountLayout() {
-  usePageMeta({ title: "My account | HVACHelp", noindex: true });
+  usePageMeta({ title: "My account | Texas HVAC Network", noindex: true });
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const unread = useUnreadMessages().customer;

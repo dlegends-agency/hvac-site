@@ -16,7 +16,7 @@ type Audience = "contractor" | "customer";
 /** The same page serves both kinds of account: contractors (business dashboard) and customers (follow your requests). */
 export function AuthPage({ audience }: { audience: Audience }) {
   const customer = audience === "customer";
-  usePageMeta({ title: `${customer ? "Sign in to follow your requests" : "Contractor sign in"} | HVACHelp`, noindex: true });
+  usePageMeta({ title: `${customer ? "Sign in to follow your requests" : "Contractor sign in"} | Texas HVAC Network`, noindex: true });
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const captcha = useCaptcha();
@@ -101,7 +101,7 @@ export function AuthPage({ audience }: { audience: Audience }) {
   return (
     <div className="min-h-screen bg-surface">
       <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
-        <Link to="/" aria-label="HVACHelp home" className="mb-6 self-center"><Logo /></Link>
+        <Link to="/" aria-label="Texas HVAC Network home" className="mb-6 self-center"><Logo /></Link>
         <nav aria-label="Account type" className="mb-4 grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
           {([["customer", "Customer", "/account/login"], ["contractor", "Contractor", "/contractor/login"]] as const).map(([key, label, href]) => (
             <Link key={key} to={href} replace aria-current={audience === key ? "page" : undefined}

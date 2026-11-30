@@ -20,7 +20,7 @@ assert.equal(escapeHtml(`<a href="x">'&`), "&lt;a href=&quot;x&quot;&gt;&#39;&am
 assert.ok(secretsMatch("abc123", "abc123") && !secretsMatch("abc123", "abc124") && !secretsMatch("abc", "abcd") && !secretsMatch("", "") && !secretsMatch(null, "x"));
 
 // --- the endpoint, with Supabase and Resend simulated
-const env = { NOTIFY_SECRET: "s3cret", RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "HVACHelp <leads@site.test>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SITE_URL: "https://site.test" };
+const env = { NOTIFY_SECRET: "s3cret", RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "Texas HVAC Network <leads@site.test>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SITE_URL: "https://site.test" };
 const call = (e, secret) => onRequestPost({ env: e, request: new Request("https://site.test/api/notify/send", { method: "POST", headers: secret ? { "X-Notify-Secret": secret } : {} }) });
 
 let pending, resendCalls, finishArgs, failTo, statusPending = [], statusFinish = null;
@@ -50,7 +50,7 @@ let res = await call(env, "s3cret");
 assert.deepEqual(await res.json(), { sent: 3, status_sent: 0, failed: 0, more: false });
 assert.equal(resendCalls.length, 3);
 assert.equal(resendCalls[0].auth, "Bearer re_test");
-assert.equal(resendCalls[0].body.from, "HVACHelp <leads@site.test>");
+assert.equal(resendCalls[0].body.from, "Texas HVAC Network <leads@site.test>");
 assert.deepEqual(resendCalls.map((c) => c.body.to[0]), ["c0@x.com", "c1@x.com", "c2@x.com"]);
 assert.deepEqual(finishArgs.p_sent, ["id0", "id1", "id2"]);
 assert.ok(!resendCalls[0].body.html.includes("@x.com"), "contractor/customer addresses are not echoed in the body");

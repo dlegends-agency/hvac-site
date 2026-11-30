@@ -84,7 +84,7 @@ export const onRequestPost = async ({ env, request }: { env: AssistantEnv; reque
           else {
             try {
               const mail = renderReportEmail({ business_name: g.business.business_name, subject, body }, siteOrigin(env, request));
-              await sendEmail(env, { to: g.user.email, fromName: "HVACHelp Assistant", ...mail });
+              await sendEmail(env, { to: g.user.email, fromName: "Texas HVAC Network Assistant", ...mail });
               emailed = true;
               result = "The report was emailed to the contractor's own email address.";
             } catch {

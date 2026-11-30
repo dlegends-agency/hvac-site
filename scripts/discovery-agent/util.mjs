@@ -1,7 +1,7 @@
 // Shared helpers for the discovery agent. Pure functions where possible so they can be tested offline.
 
 export const SITE_URL = process.env.SITE_URL || "https://example.com";
-export const BOT_NAME = "HVACHelpBot";
+export const BOT_NAME = "TexasHVACNetworkBot";
 export const UA = `${BOT_NAME}/1.0 (+${SITE_URL}; business directory research)`;
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -18,8 +18,8 @@ export function FeaturedBadge({ listing }: { listing: Listing }) {
 export function VerifiedBadge({ listing }: { listing: Listing }) {
   if (!isVerified(listing)) return null;
   return (
-    <span className="inline-flex w-fit items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-900" title="HVACHelp confirmed that someone from this business manages this listing. This does not mean we checked licensing, insurance or work quality.">
-      <BadgeCheck className="size-3.5 text-primary" aria-hidden /> Verified by HVACHelp
+    <span className="inline-flex w-fit items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-900" title="Texas HVAC Network confirmed that someone from this business manages this listing. This does not mean we checked licensing, insurance or work quality.">
+      <BadgeCheck className="size-3.5 text-primary" aria-hidden /> Verified by Texas HVAC Network
     </span>
   );
 }
@@ -32,7 +32,7 @@ export function LicenseBadge({ listing }: { listing: Listing }) {
   return (
     <span
       className={`inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${verified ? "bg-green-50 text-green-900" : "bg-slate-100 text-slate-700"}`}
-      title={verified ? "HVACHelp checked this license number with the state." : "The business gave us this license number. HVACHelp has not checked it yet."}
+      title={verified ? "Texas HVAC Network checked this license number with the state." : "The business gave us this license number. Texas HVAC Network has not checked it yet."}
     >
       <ShieldCheck className={`size-3.5 ${verified ? "text-green-700" : "text-slate-500"}`} aria-hidden />
       {verified ? `License verified · ${number}` : `License no. provided · ${number}`}

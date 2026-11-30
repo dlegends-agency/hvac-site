@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { onRequestPost as chat } from "../functions/api/assistant/chat.ts";
 import { onRequestPost as draft } from "../functions/api/assistant/draft.ts";
 
-const env = { ANTHROPIC_API_KEY: "sk-test", RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "HVACHelp <a@site.test>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
+const env = { ANTHROPIC_API_KEY: "sk-test", RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "Texas HVAC Network <a@site.test>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
 const LISTING = "22222222-2222-4222-8222-222222222222";
 const FUTURE = new Date(Date.now() + 86400000).toISOString();
 

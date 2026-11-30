@@ -244,7 +244,7 @@ export function ListingEditor() {
                     Search Texas licenses (TDLR) <ExternalLink className="size-3.5" aria-hidden />
                   </a>
                   <p className="mt-3 text-xs text-slate-500">
-                    Owner confirmed (a claim was approved): <strong>{ownerVerified ? "yes" : "no"}</strong>. The &quot;Verified by HVACHelp&quot; badge shows when this is yes and the plan is paid and active.
+                    Owner confirmed (a claim was approved): <strong>{ownerVerified ? "yes" : "no"}</strong>. The &quot;Verified by Texas HVAC Network&quot; badge shows when this is yes and the plan is paid and active.
                     If the business changes its number, the check is cleared.
                   </p>
                 </Panel>

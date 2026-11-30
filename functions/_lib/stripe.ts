@@ -12,7 +12,7 @@ export interface Env {
   STRIPE_PRICE_PREMIUM?: string; // Premium, $49 billed monthly
   STRIPE_PRICE_PREMIUM_YEARLY?: string; // Premium, $499 billed yearly
   RESEND_API_KEY?: string; // email alerts (resend.com), encrypted secret
-  NOTIFY_FROM_EMAIL?: string; // for example "HVACHelp <leads@yourdomain.com>" (a domain verified in Resend)
+  NOTIFY_FROM_EMAIL?: string; // for example "Texas HVAC Network <leads@yourdomain.com>" (a domain verified in Resend)
   NOTIFY_SECRET?: string; // shared with the database and the scheduled workflow so only they can trigger sending
   ANTHROPIC_API_KEY?: string; // the AI Assistant (console.anthropic.com), encrypted secret
   GOOGLE_PLACES_API_KEY?: string; // encrypted Cloudflare secret, restricted to the Places API and given a daily quota in Google Cloud

@@ -59,7 +59,7 @@ type Loaded = Omit<ContractorState, "reload">;
 
 /** Sign-in guard, data loading and navigation for contractor accounts. Access to data is enforced by RLS in Supabase. */
 export default function ContractorLayout() {
-  usePageMeta({ title: "Contractor dashboard | HVACHelp", noindex: true });
+  usePageMeta({ title: "Contractor dashboard | Texas HVAC Network", noindex: true });
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [state, setState] = useState<Loaded | null>(null);
@@ -117,7 +117,7 @@ export default function ContractorLayout() {
       <div className="min-h-screen bg-surface lg:flex">
         <aside className="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-b-0">
           <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:pt-6 lg:pb-4">
-            <Link to="/" aria-label="HVACHelp home"><Logo className="!h-8" /></Link>
+            <Link to="/" aria-label="Texas HVAC Network home"><Logo className="!h-8" /></Link>
             <button onClick={signOut} className="flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-navy lg:hidden">
               <LogOut className="size-4" aria-hidden /> Sign out
             </button>

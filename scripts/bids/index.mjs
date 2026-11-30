@@ -15,7 +15,7 @@ import { columnIndex, isCompleteContact, keepComplete, mapBid } from "./classify
 import { csvRows } from "./csv.mjs";
 
 const FILE_URL = "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv";
-const UA = "HVACHelpBot/1.0 (business directory research)";
+const UA = "TexasHVACNetworkBot/1.0 (business directory research)";
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);

@@ -31,5 +31,5 @@ export function publicView(l: Listing): Listing {
   return { ...l, services: [], service_areas: null, website: null, email: null, google_place_id: null, google_reviews_url: null, business_hours: null, avatar_path: null, cover_image_path: null };
 }
 
-/** The "Verified by HVACHelp" mark: a paid plan that is active now, on a listing whose owner an admin approved. */
+/** The "Verified by Texas HVAC Network" mark: a paid plan that is active now, on a listing whose owner an admin approved. */
 export const isVerified = (l: Pick<Listing, "plan" | "plan_until" | "verified_at">) => isFeatured(l) && Boolean(l.verified_at);

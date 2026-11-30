@@ -42,7 +42,7 @@ export const plans: Plan[] = [
       "Save leads to My Leads and track your projects and bids",
       `Unlock the full details: $${unlockPrice.lead.free} per customer request, $${unlockPrice.permit.free} per permit, $${unlockPrice.bid.free} per government bid`,
     ],
-    locked: ["Customer's full name", "List of services, service areas, opening hours and photos", "Verified by HVACHelp badge", "Google star rating and reviews"],
+    locked: ["Customer's full name", "List of services, service areas, opening hours and photos", "Verified by Texas HVAC Network badge", "Google star rating and reviews"],
   },
   {
     id: "featured",
@@ -55,7 +55,7 @@ export const plans: Plan[] = [
       "See the customer's full name on every request",
       "Featured badge and placement above free listings",
       "Services, service areas, website and email shown on your directory listing",
-      "Opening hours with an \"Open now\" label, photos and the Verified by HVACHelp badge",
+      "Opening hours with an \"Open now\" label, photos and the Verified by Texas HVAC Network badge",
       "Feature one recommendation and connect your Google reviews",
       "Customer requests are sent to paid listings first",
       `Unlock for half price: $${unlockPrice.lead.paid} per customer request, $${unlockPrice.permit.paid} per permit, $${unlockPrice.bid.paid} per government bid`,
@@ -101,7 +101,7 @@ export const pricingFaq: { question: string; answer: string }[] = [
   },
   {
     question: "What do the badges mean?",
-    answer: "\"Verified by HVACHelp\" means you have a Featured plan and we confirmed that you manage the listing when we approved your claim. It does not mean we checked your licensing, insurance or work. \"License no. provided\" means you gave us a license number. It changes to \"License verified\" after we check the number with the state.",
+    answer: "\"Verified by Texas HVAC Network\" means you have a Featured plan and we confirmed that you manage the listing when we approved your claim. It does not mean we checked your licensing, insurance or work. \"License no. provided\" means you gave us a license number. It changes to \"License verified\" after we check the number with the state.",
   },
   {
     question: "How do recommendations work?",

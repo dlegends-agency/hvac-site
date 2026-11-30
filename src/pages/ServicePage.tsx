@@ -23,12 +23,12 @@ export default function ServicePage({ slug }: { slug: string }) {
   usePageMeta(
     page
       ? {
-          title: `${page.title} | HVACHelp`.length > 60 ? page.title : `${page.title} | HVACHelp`,
+          title: `${page.title} | Texas HVAC Network`.length > 60 ? page.title : `${page.title} | Texas HVAC Network`,
           description: page.metaDescription,
           path,
           jsonLd: [webPageLd(page.h1, page.metaDescription, path), breadcrumbLd(crumbs), faqLd(page.faqs)],
         }
-      : { title: "Page not found | HVACHelp", noindex: true },
+      : { title: "Page not found | Texas HVAC Network", noindex: true },
   );
 
   if (!page) return <NotFoundPage />;
