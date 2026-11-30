@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { renderOutreachEmail } from "../functions/_lib/email.ts";
 import { onRequestPost as emailContact } from "../functions/api/opportunities/email.ts";
 
-const env = { RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "HVACHelp <onboarding@resend.dev>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
+const env = { RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "Texas HVAC Network <onboarding@resend.dev>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
 const LISTING = "22222222-2222-4222-8222-222222222222";
 const ITEM = "33333333-3333-4333-8333-333333333333";
 
@@ -13,7 +13,7 @@ assert.equal(mail.subject, "About permit <1>");
 assert.ok(mail.html.includes("Hi Dan,\nWe can &lt;script&gt;x&lt;/script&gt; help."), "the message is escaped");
 assert.ok(!mail.html.includes("<script>") && !mail.html.includes("<b>Air</b>"));
 assert.ok(mail.text.startsWith("Hi Dan,\nWe can <script>x</script> help.") && mail.text.includes("--"));
-for (const part of ["Sent by Cool <b>Air</b> through HVACHelp", "Reply to this email to answer", "https://site.test/contact", "let us know"]) assert.ok(mail.text.includes(part), `the footer says: ${part}`);
+for (const part of ["Sent by Cool <b>Air</b> through Texas HVAC Network", "Reply to this email to answer", "https://site.test/contact", "let us know"]) assert.ok(mail.text.includes(part), `the footer says: ${part}`);
 assert.ok(mail.html.includes('<a href="https://site.test/contact"'), "the opt-out link is clickable");
 assert.equal(renderOutreachEmail({ business_name: "A", recipient_name: "", subject: "  ", body: "b", contactUrl: "https://s/contact" }).subject, "A message from A", "a blank subject falls back");
 assert.ok(!/[\r\n]/.test(renderOutreachEmail({ business_name: "A", recipient_name: "", subject: "x\r\nBcc: evil@x.com", body: "b", contactUrl: "https://s" }).subject), "no header injection");
@@ -87,7 +87,7 @@ r = await call({ ...ok, to: "someone-else@evil.com", email: "someone-else@evil.c
 assert.deepEqual(r.data, { sent: true, to: "Dan Anderson" });
 assert.deepEqual(JSON.parse(log.find((l) => l.url.endsWith("/rpc/opportunity_email_target")).body), { p_kind: "bid", p_item: ITEM, p_listing: LISTING, p_index: 1 }, "the browser names the contact by position only");
 assert.deepEqual(resend[0].to, ["dan@d3.com"], "the address comes from the lead, never from the browser");
-assert.equal(resend[0].from, "Cool Air Houston via HVACHelp <onboarding@resend.dev>");
+assert.equal(resend[0].from, "Cool Air Houston via Texas HVAC Network <onboarding@resend.dev>");
 assert.deepEqual(resend[0].reply_to, ["hello@coolair.com"], "replies go straight to the business");
 assert.equal(resend[0].subject, "About your permit");
 assert.ok(resend[0].html.includes("Hi Dan, I would like to talk about the job.") && resend[0].html.includes("https://site.test/contact"));

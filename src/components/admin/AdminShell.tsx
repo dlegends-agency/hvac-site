@@ -120,7 +120,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="lg:flex">
       <aside className="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:py-6">
-          <Link to="/" aria-label="HVACHelp home"><Logo className="!h-8" /></Link>
+          <Link to="/" aria-label="Texas HVAC Network home"><Logo className="!h-8" /></Link>
           <p className="hidden lg:mt-1 lg:block">{name && <span className="block truncate text-sm font-semibold text-navy">{name}</span>}<span className="block truncate text-xs text-slate-500">{email}</span></p>
           <button onClick={signOut} className="flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-navy lg:hidden">
             <LogOut className="size-4" aria-hidden /> Sign out

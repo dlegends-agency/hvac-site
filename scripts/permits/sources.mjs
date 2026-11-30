@@ -3,7 +3,7 @@
 
 import { buildPerson, buildPermit, dedupe } from "./classify.mjs";
 
-const UA = "HVACHelpBot/1.0 (business directory research)";
+const UA = "TexasHVACNetworkBot/1.0 (business directory research)";
 
 async function soda(host, id, params) {
   const url = `https://${host}/resource/${id}.json?${new URLSearchParams(params).toString()}`;

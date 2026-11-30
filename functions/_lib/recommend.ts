@@ -78,7 +78,7 @@ export function renderConfirmEmail(businessName: string, link: string): { subjec
   const name = oneLine(businessName, 120);
   const subject = `Confirm your recommendation of ${name}`;
   const text = [
-    `Thanks for recommending ${name} on HVACHelp.`,
+    `Thanks for recommending ${name} on Texas HVAC Network.`,
     "",
     `Please confirm your email address by opening this link: ${link}`,
     "",
@@ -89,7 +89,7 @@ export function renderConfirmEmail(businessName: string, link: string): { subjec
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:28px"><tr><td>
 <h1 style="margin:0 0 16px;font-size:22px">Confirm your recommendation</h1>
-<p style="margin:0 0 20px;font-size:15px;line-height:1.5">Thanks for recommending <strong>${escapeHtml(name)}</strong> on HVACHelp. Please confirm your email address.</p>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.5">Thanks for recommending <strong>${escapeHtml(name)}</strong> on Texas HVAC Network. Please confirm your email address.</p>
 <a href="${escapeHtml(link)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">Confirm my email</a>
 <p style="margin:24px 0 0;font-size:12px;line-height:1.5;color:#64748b">After you confirm, the business reads your recommendation and decides whether to show it on its page. Your email address is never shown. If you did not write this, ignore this email and nothing will be published.</p>
 </td></tr></table></td></tr></table></body></html>`;

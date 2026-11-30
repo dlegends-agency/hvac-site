@@ -118,7 +118,7 @@ export function Recommendations({ listing, items }: { listing: Listing; items: R
       )}
       <p className="mt-3 text-xs text-slate-500">
         Recommendations are written by customers. The business reads each one and chooses which to show, and cannot edit them. &quot;Email confirmed&quot; means the
-        writer opened a link we emailed them. HVACHelp does not check that the work was done.
+        writer opened a link we emailed them. Texas HVAC Network does not check that the work was done.
       </p>
     </section>
   );

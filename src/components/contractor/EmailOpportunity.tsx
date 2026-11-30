@@ -34,7 +34,7 @@ export function EmailOpportunity({ kind, itemId, index, email, recipient, busine
       placeholder={project
         ? `Hello ${recipient.split(" ")[0] || ""},\n\nI am writing from ${businessName} about ${project}. We would like to submit our proposal…\n\n${businessName}`
         : `Hello ${recipient.split(" ")[0] || ""},\n\nI am writing from ${businessName}…\n\n${businessName}`}
-      note="Sent from HVACHelp. Replies come straight to your business email. Please only write about this job."
+      note="Sent from Texas HVAC Network. Replies come straight to your business email. Please only write about this job."
       onSend={async (subject, body) => {
         const res = await callApi<{ sent?: boolean; detail?: string }>("/api/opportunities/email", { kind, itemId, index, subject, body });
         if (res.status === 200 && res.data.sent) return { ok: true, message: `Sent to ${recipient}. If they reply, it comes straight to your business email.` };

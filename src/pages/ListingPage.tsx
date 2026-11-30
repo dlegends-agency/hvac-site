@@ -51,7 +51,7 @@ export default function ListingPage() {
           path: `/directory/${l.slug}`,
           jsonLd: jsonLd ?? undefined,
         }
-      : { title: loading ? "Loading… | HVACHelp" : "Listing not found", noindex: !loading },
+      : { title: loading ? "Loading… | Texas HVAC Network" : "Listing not found", noindex: !loading },
   );
 
   const viewedSlug = l?.slug;

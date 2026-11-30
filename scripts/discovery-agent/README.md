@@ -9,7 +9,7 @@ For each search (location + max results) it:
 1. **Plans**: geocodes the location with OpenStreetMap Nominatim.
 2. **Gathers leads**: HVAC businesses mapped on OpenStreetMap (Overpass API), plus web search results if `TAVILY_API_KEY` is set (free tier).
 3. **Skips** anything already in your directory, already a candidate, or previously rejected (matched by website, phone and name).
-4. **Checks each business's own website** (robots.txt respected, identifies itself as `HVACHelpBot`, about 1 request per second): reads structured data, `tel:` links, address and the services it offers, and whether it advertises 24/7 or emergency service.
+4. **Checks each business's own website** (robots.txt respected, identifies itself as `TexasHVACNetworkBot`, about 1 request per second): reads structured data, `tel:` links, address and the services it offers, and whether it advertises 24/7 or emergency service.
 5. **Decides**: drops directories, social pages, parts suppliers and sites that don't read like an HVAC contractor. Scores the rest (0-100 confidence). Details confirmed on the business's own site are marked **Verified**.
 6. **Reads the public contact email** from the business's own site: `mailto:` links, schema.org data, Cloudflare-protected addresses and plain text (also "info [at] name [dot] com"), checking up to two contact pages. Only an address on the business's own domain or a free mailbox such as Gmail counts, so a web designer's address is ignored; role boxes (`info@`, `office@`) rank first. It is a lead for an admin to check and is never emailed automatically.
 7. **Saves candidates** to Supabase and writes a run log you can read in the admin ("Agent activity").
@@ -74,7 +74,7 @@ SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/discovery-agent/inde
 
 ### Invariants
 
-- Website fetches go through `readSite`, which checks robots.txt (`allowedByRobots`) and identifies as `HVACHelpBot` (`UA`).
+- Website fetches go through `readSite`, which checks robots.txt (`allowedByRobots`) and identifies as `TexasHVACNetworkBot` (`UA`).
 - Candidates are upserted into `listing_candidates` with `onConflict: "external_id"` and `ignoreDuplicates`; the agent never publishes listings.
 - `--dry-run` uses `createMemoryDb` and needs no database credentials.
 - Model output is validated by `validateExtraction` before use.

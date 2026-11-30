@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { renderMessageEmail } from "../functions/_lib/email.ts";
 import { onRequestPost as emailMessage } from "../functions/api/messages/email.ts";
 
-const env = { RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "HVACHelp <onboarding@resend.dev>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
+const env = { RESEND_API_KEY: "re_test", NOTIFY_FROM_EMAIL: "Texas HVAC Network <onboarding@resend.dev>", SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "pub", VITE_SITE_URL: "https://site.test" };
 const LISTING = "22222222-2222-4222-8222-222222222222";
 const LEAD = "11111111-1111-4111-8111-111111111111";
 
@@ -70,7 +70,7 @@ let r = await call({ messageId: 7 });
 assert.deepEqual(r.data, { emailed: true });
 assert.equal(resend.length, 1);
 assert.deepEqual(resend[0].to, ["chelsea@yopmail.com"], "the customer's address is read on the server, never from the browser");
-assert.equal(resend[0].from, "Cool Air Houston via HVACHelp <onboarding@resend.dev>", "it shows the business name, sent from the site's own address");
+assert.equal(resend[0].from, "Cool Air Houston via Texas HVAC Network <onboarding@resend.dev>", "it shows the business name, sent from the site's own address");
 assert.equal(resend[0].subject, "Re: your AC request", "the subject the contractor wrote");
 assert.ok(resend[0].html.includes("Hi, I can come tomorrow."));
 assert.ok(resend[0].html.includes("https://site.test/account/messages?lead=" + LEAD + "&amp;listing=" + LISTING));
@@ -78,7 +78,7 @@ assert.deepEqual(marks(), [{ p_message: 7 }], "recorded as emailed");
 
 reset(); state.info[0].business_name = 'Bad "Name" <x@evil.com>, Inc'; state.info[0].subject = null;
 await call({ messageId: 7 });
-assert.equal(resend[0].from, "Bad Name x@evil.com Inc via HVACHelp <onboarding@resend.dev>", "a business name cannot inject another address into the From line");
+assert.equal(resend[0].from, "Bad Name x@evil.com Inc via Texas HVAC Network <onboarding@resend.dev>", "a business name cannot inject another address into the From line");
 assert.equal(resend[0].subject, 'New message from Bad "Name" <x@evil.com>, Inc about your HVAC request', "with no subject the default is used");
 reset(); state.info[0].listing_id = "99999999-9999-4999-8999-999999999999";
 assert.equal((await call({ messageId: 7 })).status, 404, "another business's message cannot be emailed from this account");

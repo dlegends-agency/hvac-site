@@ -123,7 +123,7 @@ export const onRequestPost = async ({ env, request }: { env: AssistantEnv; reque
   const more = extra.ok ? ((await extra.json()) as { license_number: string | null; license_verified_at: string | null; service_areas: string | null }[])[0] : undefined;
   const facts = [
     businessText(g.business),
-    more?.license_number ? `License: ${more.license_number}${more.license_verified_at ? " (verified by HVACHelp)" : " (not verified yet)"}` : "",
+    more?.license_number ? `License: ${more.license_number}${more.license_verified_at ? " (verified by Texas HVAC Network)" : " (not verified yet)"}` : "",
     more?.service_areas ? `Also serves: ${clip(more.service_areas, 300)}` : "",
   ].filter(Boolean).join("\n");
 

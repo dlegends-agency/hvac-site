@@ -101,7 +101,7 @@ export function leadItem(l: ContractorLead, plan: PlanId): HubItem {
     when: l.assigned_at,
     fact: l.urgency ? (urgent ? "Needs help now" : l.urgency) : null,
     unlocked: l.unlocked, price: l.unlocked ? 0 : unlockCost(plan, "lead"), tier: urgent ? "hot" : null, score: urgent ? 95 : 55, urgent, city: l.city,
-    subject: [l.first_name, l.last_name].filter(Boolean).join(" ") || "Customer request", blurb: l.issue, industry: "Residential and light commercial HVAC", trade: "HVAC repair and installation", value: null, source: "HVACHelp customer request",
+    subject: [l.first_name, l.last_name].filter(Boolean).join(" ") || "Customer request", blurb: l.issue, industry: "Residential and light commercial HVAC", trade: "HVAC repair and installation", value: null, source: "Texas HVAC Network customer request",
   };
 }
 

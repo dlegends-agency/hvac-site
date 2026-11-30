@@ -29,7 +29,7 @@ type Errors = Partial<Record<string, string>>;
 
 export default function AddBusinessPage() {
   usePageMeta({
-    title: "List Your HVAC Business Free | HVACHelp",
+    title: "List Your HVAC Business Free | Texas HVAC Network",
     description: "List your heating and cooling business in the HVAC contractor directory for free: business name, phone number and address. Go Featured to show more.",
     path: "/directory/add",
     jsonLd: [

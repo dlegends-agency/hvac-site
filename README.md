@@ -145,7 +145,7 @@ Importing a candidate creates a **pending** listing that you review and publish 
 4. In Stripe > Settings > Billing > Customer portal enable cancelling, switching plan (monthly and yearly) and updating the payment method.
 5. Test with card `4242 4242 4242 4242`: subscribe, then unlock a request, then switch Stripe to live mode and replace the keys and price IDs.
 
-**Emailing from the site.** An unlocked contact's email address (the customer on a request, the contractor on a permit, the contracting officer on a bid) is a button that opens an email window with To, From, Subject and the message (`src/components/contractor/EmailComposer.tsx`). Customers: the message is saved in their dashboard and emailed (`/api/messages/email`). Permits and bids: `/api/opportunities/email` sends it from "<Business> via HVACHelp" with Reply-To set to the business, so the answer goes straight to them. The browser only names the contact by position; the server reads the address from the lead, requires the lead to be unlocked, allows 2 emails per contact and 20 per business per day, and refuses any address in `email_optouts` (to stop all emails to someone: `insert into public.email_optouts (email) values ('someone@example.com');`). Every email is logged in `opportunity_emails`; each one ends with a note saying who sent it and how to ask not to be emailed. `npm run test:message-email` and `test:opportunity-email` check it offline. Run the latest `supabase/schema-messages.sql` and `schema-opportunities.sql` first.
+**Emailing from the site.** An unlocked contact's email address (the customer on a request, the contractor on a permit, the contracting officer on a bid) is a button that opens an email window with To, From, Subject and the message (`src/components/contractor/EmailComposer.tsx`). Customers: the message is saved in their dashboard and emailed (`/api/messages/email`). Permits and bids: `/api/opportunities/email` sends it from "<Business> via Texas HVAC Network" with Reply-To set to the business, so the answer goes straight to them. The browser only names the contact by position; the server reads the address from the lead, requires the lead to be unlocked, allows 2 emails per contact and 20 per business per day, and refuses any address in `email_optouts` (to stop all emails to someone: `insert into public.email_optouts (email) values ('someone@example.com');`). Every email is logged in `opportunity_emails`; each one ends with a note saying who sent it and how to ask not to be emailed. `npm run test:message-email` and `test:opportunity-email` check it offline. Run the latest `supabase/schema-messages.sql` and `schema-opportunities.sql` first.
 
 **Saved cards.** Contractors manage their cards under Account settings > Payment methods (`functions/api/stripe/cards.ts`, helpers in `functions/_lib/cards.ts`): add a card (typed in on Stripe's own page in setup mode, so the number never touches this site), choose the default card (used for plan renewals and one-click unlocking) and remove a card. Unlocking a request, permit or bid offers "Pay $5 with Visa •••• 4242" when a default card exists; it creates a one-off Stripe invoice (so it appears in payment history with a receipt) and pays it with that card, and falls back to the normal Checkout page if the card is declined. Cards paid with at Checkout are kept on file for next time. `npm run test:cards` checks it offline.
 
@@ -236,7 +236,7 @@ When a lead reaches a contractor, the database queues an email and pings `/api/n
 
 1. In Resend, add and verify your sending domain (it gives you DNS records to add), then create an API key with "Sending access". Without a verified domain Resend only delivers to your own address.
 2. Make up a long random secret (for example run `openssl rand -hex 24`). It is shared by the database, the site and the scheduled workflow so that only they can trigger sending.
-3. Cloudflare Pages > Settings > Variables and Secrets: add `RESEND_API_KEY` (Secret), `NOTIFY_SECRET` (Secret) and `NOTIFY_FROM_EMAIL` (for example `HVACHelp <leads@yourdomain.com>`; the domain must be the one verified in Resend). `SUPABASE_SERVICE_ROLE_KEY` must be there too. Redeploy afterwards.
+3. Cloudflare Pages > Settings > Variables and Secrets: add `RESEND_API_KEY` (Secret), `NOTIFY_SECRET` (Secret) and `NOTIFY_FROM_EMAIL` (for example `Texas HVAC Network <leads@yourdomain.com>`; the domain must be the one verified in Resend). `SUPABASE_SERVICE_ROLE_KEY` must be there too. Redeploy afterwards.
 4. Run `supabase/schema-contractors.sql` again, then run this once in the SQL Editor, with your own address and the same secret:
 
 ```sql
@@ -262,7 +262,7 @@ Optional env vars: `VITE_LEGAL_ENTITY` (registered business name) and `VITE_LEGA
 ## Logo and brand
 
 The logo files are `public/logo.png` (light backgrounds), `public/logo-light.png` (dark backgrounds), `public/favicon.png`, `public/apple-touch-icon.png` and the default share image `public/og-default.png`.
-The brand name is `siteConfig.brand.name` (HVACHelp). The homepage title keeps the keyword phrase "Emergency HVAC Repair | Find Local Heating and AC Help".
+The brand name is `siteConfig.brand.name` (Texas HVAC Network). The homepage title keeps the keyword phrase "Emergency HVAC Repair | Find Local Heating and AC Help".
 
 ## Motion
 

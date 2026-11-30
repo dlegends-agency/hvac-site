@@ -29,7 +29,7 @@ export function EmailCustomer({ leadId, listingId, businessName, customerName, i
       fromName={businessName}
       defaultSubject={defaultSubject(issue)}
       placeholder={`Hi ${customerName},\n\nThanks for your request. I can come by…\n\n${businessName}`}
-      note="Sent from HVACHelp, not from your own email. The customer replies in their dashboard."
+      note="Sent from Texas HVAC Network, not from your own email. The customer replies in their dashboard."
       onSend={async (subject, body) => {
         const { data, error } = await getSupabaseBrowser().rpc("send_message", { p_lead: leadId, p_listing: listingId, p_body: body, p_subject: subject });
         if (error) return { ok: false, error: sendError(error.message) };

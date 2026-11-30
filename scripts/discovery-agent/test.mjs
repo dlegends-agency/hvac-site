@@ -51,7 +51,7 @@ test("util: isDue", () => {
 });
 
 test("robots.txt rules", () => {
-  const g = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\n\nUser-agent: HVACHelpBot\nDisallow: /nobots\n");
+  const g = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\n\nUser-agent: TexasHVACNetworkBot\nDisallow: /nobots\n");
   assert.ok(!robotsAllows(g, "/nobots/x"));
   assert.ok(robotsAllows(g, "/private/x")); // bot-specific group replaces "*"
   const star = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\n");

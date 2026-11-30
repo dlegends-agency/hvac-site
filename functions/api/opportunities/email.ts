@@ -4,7 +4,7 @@
 //   - the business must have paid to unlock that lead;
 //   - at most 2 emails to the same address from one business per day, and 20 per business per day;
 //   - never to an address on the opt-out list (public.email_optouts).
-// The email goes out From "<Business> via HVACHelp" with Reply-To set to the business, so the answer goes straight to them.
+// The email goes out From "<Business> via Texas HVAC Network" with Reply-To set to the business, so the answer goes straight to them.
 // Without the email settings it answers 501.
 import { renderOutreachEmail, sendEmail } from "../../_lib/email";
 import { db, getUser, json, ownedListingId, siteOrigin, type Env } from "../../_lib/stripe";
@@ -57,7 +57,7 @@ export const onRequestPost = async ({ env, request }: { env: Env; request: Reque
     db(env, "rpc/log_opportunity_email", { method: "POST", body: JSON.stringify({ p_listing: listingId, p_kind: kind, p_item: input.itemId, p_to: target.to_email, p_subject: subject, p_body: body, p_error: error ?? null }) });
   try {
     // The business's own public email when it has one, otherwise the email it signs in with: the contact answers the business directly.
-    await sendEmail(env, { to: target.to_email, fromName: `${listing.business_name} via HVACHelp`, replyTo: listing.email || user.email || undefined, ...mail });
+    await sendEmail(env, { to: target.to_email, fromName: `${listing.business_name} via Texas HVAC Network`, replyTo: listing.email || user.email || undefined, ...mail });
   } catch (e) {
     await log(e instanceof Error ? e.message : "send failed");
     return json({ error: "The email could not be sent. Please try again.", detail: (e instanceof Error ? e.message : "send failed").slice(0, 300) }, 502);

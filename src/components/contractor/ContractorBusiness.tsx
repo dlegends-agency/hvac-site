@@ -136,7 +136,7 @@ function BusinessForm({ listing, reload }: { listing: Listing; reload: () => Pro
           {hasProfileColumns && input("license_number", "License number", listing.license_number, {
             optional: true,
             hint: listing.license_verified_at
-              ? "Verified by HVACHelp. If you change the number, it will need to be checked again."
+              ? "Verified by Texas HVAC Network. If you change the number, it will need to be checked again."
               : "Shown on your listing as \"License no. provided\". Texas A/C licenses are issued by TDLR (for example TACLB12345C). After we check the number with the state, the badge changes to \"License verified\".",
           })}
         </div>
@@ -209,7 +209,7 @@ function BusinessForm({ listing, reload }: { listing: Listing; reload: () => Pro
           <LockedPanel title="Service areas">List the other cities you serve and show up on their city pages.</LockedPanel>
           <LockedPanel title="Photos">Add a profile picture and a cover photo to your listing page.</LockedPanel>
           <LockedPanel title="Opening hours">Show when you are open, with an &quot;Open now&quot; label.</LockedPanel>
-          <LockedPanel title="Verified by HVACHelp badge">Featured listings with a confirmed owner get a Verified badge on the listing and in the directory.</LockedPanel>
+          <LockedPanel title="Verified by Texas HVAC Network badge">Featured listings with a confirmed owner get a Verified badge on the listing and in the directory.</LockedPanel>
           <LockedPanel title="Google reviews">Connect your Google listing to show your star rating and review count.</LockedPanel>
         </>
       )}

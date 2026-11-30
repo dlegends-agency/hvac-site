@@ -129,7 +129,7 @@ export interface Listing {
   /** Licence number typed by the business. Shown with a badge; "verified" only after an admin checked it (license_verified_at). */
   license_number?: string | null;
   license_verified_at?: string | null;
-  /** Set when an admin approved the owner's claim. "Verified by HVACHelp" also needs a paid plan. */
+  /** Set when an admin approved the owner's claim. "Verified by Texas HVAC Network" also needs a paid plan. */
   verified_at?: string | null;
   business_hours?: BusinessHours | null;
   /** Paths in the public "listing-images" bucket ("<listing id>/<file>"). Paid plan only. */

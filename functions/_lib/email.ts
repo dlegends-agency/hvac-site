@@ -105,7 +105,7 @@ export function renderLeadEmail(a: LeadAlert, siteUrl: string): { subject: strin
 
 /** Sends one email through Resend (https://resend.com). Throws with a short reason when it fails. */
 export async function sendEmail(env: Env, msg: { to: string; subject: string; html: string; text: string; fromName?: string; replyTo?: string }): Promise<void> {
-  // The site's own address always sends; fromName only changes the display name (for example "Cool Air Houston via HVACHelp").
+  // The site's own address always sends; fromName only changes the display name (for example "Cool Air Houston via Texas HVAC Network").
   const address = /<([^>]+)>/.exec(env.NOTIFY_FROM_EMAIL ?? "")?.[1] ?? env.NOTIFY_FROM_EMAIL;
   const from = msg.fromName ? `${msg.fromName.replace(/["<>,;\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80)} <${address}>` : env.NOTIFY_FROM_EMAIL;
   const res = await fetch("https://api.resend.com/emails", {
@@ -177,7 +177,7 @@ export interface MessageEmail {
 
 /**
  * The email a customer gets when a business sends them a message through the site. It carries the message itself and a link to read and
- * reply in their HVACHelp dashboard. It never contains the business's phone number or email address: replies stay on the site.
+ * reply in their Texas HVAC Network dashboard. It never contains the business's phone number or email address: replies stay on the site.
  */
 export function renderMessageEmail(a: MessageEmail, link: string): { subject: string; html: string; text: string } {
   const business = oneLine(a.business_name, 120);
@@ -193,7 +193,7 @@ export function renderMessageEmail(a: MessageEmail, link: string): { subject: st
     "",
     body,
     "",
-    `Read and reply in your HVACHelp dashboard: ${link}`,
+    `Read and reply in your Texas HVAC Network dashboard: ${link}`,
     "Sign in with this email address, or create a free account with it, to reply. Replies are sent through the site, not by email.",
   ].join("\n");
 
@@ -230,7 +230,7 @@ export function renderOutreachEmail(a: OutreachEmail): { subject: string; html: 
   const business = oneLine(a.business_name, 120);
   const subject = oneLine(a.subject, 150) || `A message from ${business}`;
   const body = a.body.trim().slice(0, 2000);
-  const footer = `Sent by ${business} through HVACHelp, a directory of HVAC contractors. Reply to this email to answer ${business} directly. If you do not want emails like this, let us know at ${a.contactUrl} and we will stop them.`;
+  const footer = `Sent by ${business} through Texas HVAC Network, a directory of HVAC contractors. Reply to this email to answer ${business} directly. If you do not want emails like this, let us know at ${a.contactUrl} and we will stop them.`;
 
   const text = [body, "", "--", footer].join("\n");
   const html = `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#14213d">
@@ -243,13 +243,13 @@ export function renderOutreachEmail(a: OutreachEmail): { subject: string; html: 
 /** A report the AI Assistant writes for a business, sent to that business's own email address. Plain text in the body, with a link back to the dashboard. */
 export function renderReportEmail(a: { business_name: string; subject: string; body: string }, siteUrl: string): { subject: string; html: string; text: string } {
   const business = oneLine(a.business_name, 120);
-  const subject = oneLine(a.subject, 150) || `Your HVACHelp report`;
+  const subject = oneLine(a.subject, 150) || `Your Texas HVAC Network report`;
   const body = a.body.trim().slice(0, 6000);
   const link = `${siteUrl}/contractor`;
-  const text = [`Hi ${business},`, "", body, "", "--", `Written by the AI Assistant in your HVACHelp dashboard. Check the details before you act on them: ${link}`].join("\n");
+  const text = [`Hi ${business},`, "", body, "", "--", `Written by the AI Assistant in your Texas HVAC Network dashboard. Check the details before you act on them: ${link}`].join("\n");
   const html = `<!doctype html><html><body style="margin:0;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#14213d">
 <div style="max-width:600px;margin:0 auto;padding:24px 16px"><div style="background:#ffffff;border-radius:12px;padding:24px;font-size:15px;line-height:1.55">
 <p style="margin:0 0 12px">Hi ${escapeHtml(business)},</p><div style="white-space:pre-line">${escapeHtml(body)}</div></div>
-<p style="font-size:12px;line-height:1.5;color:#64748b;margin:12px 4px">Written by the AI Assistant in your HVACHelp dashboard. Check the details before you act on them. <a href="${escapeHtml(link)}" style="color:#2563eb">Open your dashboard</a></p></div></body></html>`;
+<p style="font-size:12px;line-height:1.5;color:#64748b;margin:12px 4px">Written by the AI Assistant in your Texas HVAC Network dashboard. Check the details before you act on them. <a href="${escapeHtml(link)}" style="color:#2563eb">Open your dashboard</a></p></div></body></html>`;
   return { subject, html, text };
 }

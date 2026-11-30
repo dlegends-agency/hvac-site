@@ -38,7 +38,7 @@ const icsTime = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, ""
 /** An .ics calendar file for one booking, so it can go into Google, Apple or Outlook calendar. */
 export function bookingIcs(b: Booking): string {
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HVACHelp//Bookings//EN", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Texas HVAC Network//Bookings//EN", "BEGIN:VEVENT",
     `UID:${b.id}@hvachelp`, `DTSTAMP:${icsTime(new Date().toISOString())}`, `DTSTART:${icsTime(b.starts_at)}`, `DTEND:${icsTime(b.ends_at)}`,
     `SUMMARY:${icsText(b.title)}`, b.location ? `LOCATION:${icsText(b.location)}` : "", b.notes ? `DESCRIPTION:${icsText(b.notes)}` : "",
     "END:VEVENT", "END:VCALENDAR",

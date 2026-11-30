@@ -22,7 +22,7 @@ const phone = import.meta.env.VITE_CONTACT_PHONE || undefined;
 
 export const siteConfig: SiteConfig = {
   brand: {
-    name: "HVACHelp",
+    name: "Texas HVAC Network",
     tagline: "Find · Connect · Get it fixed",
     description:
       "A referral service that helps people with heating and cooling problems find independent local HVAC contractors, where suitable contractors are available.",
@@ -50,6 +50,6 @@ export const siteConfig: SiteConfig = {
       "Need emergency HVAC repair? Tell us about your heating or AC problem and location. We'll help you find suitable local HVAC repair options.",
   },
   legal: { privacyHref: "/privacy-policy", termsHref: "/terms-of-use", contactHref: "/contact" },
-  legalEntity: (import.meta.env.VITE_LEGAL_ENTITY as string | undefined) || "HVACHelp",
+  legalEntity: (import.meta.env.VITE_LEGAL_ENTITY as string | undefined) || "Texas HVAC Network",
   governingState: (import.meta.env.VITE_LEGAL_GOVERNING_STATE as string | undefined) || undefined,
 };
