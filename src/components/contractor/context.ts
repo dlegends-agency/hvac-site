@@ -10,6 +10,8 @@ export interface ContractorState {
   billing: ListingBilling | null;
   /** Whether new-request emails are switched on for this account. */
   notifyEmail: boolean;
+  /** The sign-up offer: days left of the Featured trial (0 once over) and whether the free permit/bid unlock is unused. */
+  trial: { endsAt: string; daysLeft: number; freeUnlock: boolean } | null;
   reload: () => Promise<void>;
 }
 

@@ -11,7 +11,7 @@ import { useContractor } from "./context";
 type Interval = "month" | "year";
 
 export default function ContractorBilling() {
-  const { listing, billing, reload } = useContractor();
+  const { listing, billing, reload, trial } = useContractor();
   const [params] = useSearchParams();
   const sessionId = params.get("session_id");
 
@@ -33,6 +33,7 @@ export default function ContractorBilling() {
   }
 
   const current = activePlan(listing);
+  const onTrial = Boolean(trial && trial.daysLeft > 0 && !["active", "trialing", "past_due"].includes(billing?.status ?? ""));
   const wantsPlan = params.get("plan");
 
   async function go(path: string, body: unknown, key: string) {
@@ -59,7 +60,7 @@ export default function ContractorBilling() {
         </p>
       )}
       <p className="mb-5 text-sm text-slate-700">
-        Current plan: <strong>{planName(current)}</strong>
+        Current plan: <strong>{planName(current)}{onTrial && ` (free trial, ends ${new Date(trial!.endsAt).toLocaleDateString()})`}</strong>
         {billing?.current_period_end && current !== "free" && <> · renews or ends {new Date(billing.current_period_end).toLocaleDateString()}</>}
         {" "}· {current === "premium" ? <>Every lead is unlocked for you.</> : <>Unlocking costs <strong>${unlockPrice.lead[current === "free" ? "free" : "paid"]}</strong> per customer request, <strong>${unlockPrice.permit[current === "free" ? "free" : "paid"]}</strong> per permit and <strong>${unlockPrice.bid[current === "free" ? "free" : "paid"]}</strong> per government bid.</>}
       </p>
@@ -75,7 +76,7 @@ export default function ContractorBilling() {
 
       <ul className="grid gap-5 lg:grid-cols-3">
         {plans.map((p) => {
-          const isCurrent = p.id === current;
+          const isCurrent = p.id === current && !(onTrial && p.id === "featured"); // a trial can still subscribe
           return (
             <li key={p.id} className={`flex flex-col rounded-2xl border bg-white p-5 shadow-sm ${p.id === wantsPlan && !isCurrent ? "border-primary ring-2 ring-primary/20" : "border-slate-200"}`}>
               <h2 className="text-lg font-bold text-navy">{p.name}</h2>
@@ -91,10 +92,10 @@ export default function ContractorBilling() {
               {isCurrent ? (
                 <p className="mt-5 rounded-full bg-green-50 py-2 text-center text-sm font-semibold text-green-800">Your current plan</p>
               ) : p.id === "free" ? (
-                <p className="mt-5 text-center text-xs text-slate-500">To go back to Free, cancel below. You keep your paid plan until the end of the period you paid for.</p>
+                <p className="mt-5 text-center text-xs text-slate-500">{onTrial ? "Your account returns to Free by itself when the trial ends. Nothing is charged." : "To go back to Free, cancel below. You keep your paid plan until the end of the period you paid for."}</p>
               ) : (
                 <Button onClick={() => go("/api/stripe/checkout", { plan: p.id, interval }, p.id)} disabled={busy !== null} className="mt-5 !rounded-full">
-                  {busy === p.id && <Loader2 className="size-4 animate-spin" aria-hidden />} {current !== "free" ? "Switch to" : "Get"} {p.name}, {interval === "month" ? "monthly" : "yearly"}
+                  {busy === p.id && <Loader2 className="size-4 animate-spin" aria-hidden />} {current !== "free" && !onTrial ? "Switch to" : "Get"} {p.name}, {interval === "month" ? "monthly" : "yearly"}
                 </Button>
               )}
             </li>
