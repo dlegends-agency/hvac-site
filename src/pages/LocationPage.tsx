@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
@@ -93,7 +94,7 @@ export default function LocationPage({ slug }: { slug: string }) {
             <div className="anim-fade-in relative mx-auto w-full max-w-xl py-4">
               <div aria-hidden className="absolute inset-x-6 inset-y-0 rotate-3 rounded-[2.5rem] bg-gradient-to-br from-sky-200/80 via-blue-100/60 to-white" />
               <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-blue-900/20 ring-[10px] ring-white">
-                <img src={loc.image} alt={loc.imageAlt} width={800} height={600} fetchPriority="high" decoding="async"
+                <Photo src={loc.image} alt={loc.imageAlt} width={800} height={600} fetchPriority="high" decoding="async"
                   className={`aspect-[4/3] w-full object-cover ${loc.imageFocus}`} />
               </div>
               <p className="anim-float absolute -bottom-1 left-4 z-10 flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 text-sm font-bold text-navy shadow-xl ring-1 ring-slate-100 backdrop-blur sm:left-8">
@@ -112,7 +113,7 @@ export default function LocationPage({ slug }: { slug: string }) {
                 <li key={p!.slug} {...reveal(i)}>
                   <Link to={servicePath(p!.slug)} className="group block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-blue-900/10">
                     <span className="block overflow-hidden">
-                      <img src={serviceImages[p!.slug] ?? "/images/svc-ac-repair.jpg"} alt="" width={800} height={500} loading="lazy" decoding="async"
+                      <Photo src={serviceImages[p!.slug] ?? "/images/svc-ac-repair.jpg"} alt="" width={800} height={500} loading="lazy" decoding="async"
                         className="aspect-[8/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     </span>
                     <span className="block p-4 font-semibold text-navy">
@@ -138,7 +139,7 @@ export default function LocationPage({ slug }: { slug: string }) {
             <div className="hidden lg:sticky lg:top-28 lg:block" {...reveal()}>
               <div className="relative mx-auto max-w-[360px]">
                 <div aria-hidden className="absolute -right-4 -bottom-4 h-full w-full rounded-3xl bg-sky-100" />
-                <img src="/images/faq-family.jpg" alt="Family relaxing on a sofa under a wall-mounted air conditioner" width={900} height={1350}
+                <Photo src="/images/faq-family.jpg" alt="Family relaxing on a sofa under a wall-mounted air conditioner" width={900} height={1350}
                   loading="lazy" decoding="async" className="relative w-full rounded-3xl shadow-xl ring-8 ring-white" />
               </div>
             </div>

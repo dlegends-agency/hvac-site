@@ -8,7 +8,6 @@ import HomePage from "@/pages/HomePage";
 import BlogIndexPage from "@/pages/BlogIndexPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import AdminLoginPage from "@/pages/AdminLoginPage";
 import DirectoryPage from "@/pages/DirectoryPage";
 import ListingPage from "@/pages/ListingPage";
 import AddBusinessPage from "@/pages/AddBusinessPage";
@@ -23,6 +22,7 @@ import { locations } from "@/config/locations";
 import { servicePages } from "@/config/serviceContent";
 
 // The admin area is split into its own chunk so public visitors never download it.
+const AdminLoginPage = lazy(() => import("@/pages/AdminLoginPage"));
 const PanelLayout = lazy(() => import("@/components/admin/PanelLayout"));
 const OverviewDashboard = lazy(() => import("@/components/admin/OverviewDashboard").then((m) => ({ default: m.OverviewDashboard })));
 const LeadsList = lazy(() => import("@/components/admin/LeadsList").then((m) => ({ default: m.LeadsList })));

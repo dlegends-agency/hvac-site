@@ -5,4 +5,4 @@ Disallow: /contractor
 Disallow: /account
 Disallow: /api/
 
-Sitemap: https://hvac-site-4i7.pages.dev/sitemap.xml
+Sitemap: https://texashvacnetwork.com/sitemap.xml

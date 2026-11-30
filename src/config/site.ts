@@ -5,7 +5,7 @@ export interface NavItem {
 
 export interface SiteConfig {
   brand: { name: string; tagline: string; description: string };
-  /** Production origin used for canonical URLs. Set NEXT_PUBLIC_SITE_URL. */
+  /** Production origin used for canonical URLs (override with VITE_SITE_URL). */
   url: string;
   contact: { phone?: string; phoneHref?: string; email?: string; address?: string };
   nav: NavItem[];
@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
     description:
       "A referral service that helps people with heating and cooling problems find independent local HVAC contractors, where suitable contractors are available.",
   },
-  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "http://localhost:3100").replace(/\/+$/, ""),
+  url: ((import.meta.env.VITE_SITE_URL as string | undefined) || (import.meta.env.DEV ? "http://localhost:3100" : "https://texashvacnetwork.com")).replace(/\/+$/, ""),
   // Click-to-call is hidden unless a real number is configured.
   contact: {
     phone,

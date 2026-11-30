@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { ArrowRight, Building2, Droplets, Fan, Flame, Power, Snowflake, Thermometer, Wrench, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { servicePath } from "@/config/serviceContent";
@@ -21,7 +22,7 @@ export function ServiceCard({ service, index = 0 }: { service: ServiceCategory; 
   return (
     <li {...reveal(index)} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-blue-900/10">
       <div className="relative overflow-hidden">
-        <img src={service.image} alt="" width={800} height={500} loading="lazy" decoding="async"
+        <Photo src={service.image} alt="" width={800} height={500} loading="lazy" decoding="async"
           className="aspect-[8/5] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span className="absolute bottom-3 left-4 grid size-11 place-items-center rounded-full bg-white text-primary shadow-lg ring-1 ring-slate-100 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-6" aria-hidden>
           <Icon className="size-5" />
