@@ -57,6 +57,7 @@ export default function PrivacyPage() {
       id: "storage", heading: "Cookies and local storage",
       content: (
         <>
+          <p>Our hosting provider, Cloudflare, also measures page visits and loading speed with Cloudflare Web Analytics.</p>
           <p>On our public pages we use Google Tag Manager and Google Analytics to measure how the site is used. Google may set cookies in your browser and receives information such as the pages you view, your device and browser, and your IP address; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>. You can block these cookies in your browser settings or with Google&apos;s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics opt-out add-on</a>.</p>
           <p>Your browser&apos;s local storage holds a random identifier used for our visitor counts. Site staff who sign in to the admin area also have a sign-in session stored in the browser. You can clear this at any time in your browser settings.</p>
           <p>Fonts and images are served from our own site.</p>
