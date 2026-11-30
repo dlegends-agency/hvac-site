@@ -3,30 +3,9 @@ import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { getSupabaseBrowser } from "@/lib/supabase";
 import { slugify } from "@/lib/directory";
+import { parseCsv } from "@/lib/csv";
 
 /** Parse CSV text (quoted cells, doubled quotes, newlines inside quotes) into rows of cells. */
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(cell); cell = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell); cell = "";
-      if (row.some((x) => x.trim())) rows.push(row);
-      row = [];
-    } else cell += c;
-  }
-  row.push(cell);
-  if (row.some((x) => x.trim())) rows.push(row);
-  return rows;
-}
 
 const digits = (p?: string | null) => (p ?? "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 const hostOf = (u?: string | null) => { try { return new URL(/^https?:\/\//i.test(u ?? "") ? (u as string) : `https://${u}`).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };

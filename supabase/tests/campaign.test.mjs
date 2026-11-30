@@ -21,6 +21,8 @@ for (const f of ["schema.sql", "schema-blog-analytics.sql", "schema-contact.sql"
 }
 await db.exec(read("update-2026-11-30-campaign.sql"));
 await db.exec(read("update-2026-11-30-campaign.sql")); // safe to run twice
+await db.exec(read("update-2026-11-30-campaign-log.sql"));
+await db.exec(read("update-2026-11-30-campaign-log.sql"));
 await db.exec("grant usage on schema auth, public to authenticated, anon, service_role; grant execute on function public.is_admin() to authenticated; grant select on public.listing_owners to authenticated");
 
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -57,4 +59,19 @@ assert.deepEqual(second.map((r) => r.email), ["b@x.com"], "no repeats");
 await as(admin, "authenticated", () => q("select public.admin_suppress_emails(array[' B@X.com '])"));
 assert.equal((await as(admin, "authenticated", () => q("select * from public.admin_campaign_export('other', 10)"))).length, 0, "unsubscribed never again");
 assert.deepEqual(await counts(), { waiting: 0, exported: 2, unsubscribed: 2 });
+// Picking businesses and the log.
+await listing("ff", "f@x.com");
+await listing("gg", "g@x.com");
+const asAdmin = (sql, p) => as(admin, "authenticated", () => q(sql, p));
+assert.deepEqual((await asAdmin("select email from public.admin_campaign_list('t', null, 'biz gg')")).map((r) => r.email), ["g@x.com"]);
+assert.equal((await as(someone, "authenticated", () => q("select * from public.admin_campaign_list('t')"))).length, 0);
+const picked = await asAdmin("select * from public.admin_campaign_export_selected('t', array['g@x.com', 'b@x.com'])");
+assert.deepEqual(picked.map((r) => r.email), ["g@x.com"], "only the picked, still eligible, one");
+await as(null, "anon", () => q("select public.campaign_click($1)", [picked[0].id]));
+assert.equal((await asAdmin("select public.admin_campaign_results('t', $1::jsonb) n", [JSON.stringify([{ email: "G@x.com", status: "bounced" }, { email: "nobody@x.com", status: "bounced" }, { email: "g@x.com", status: "junk" }])]))[0].n, 1);
+const log = (await asAdmin("select * from public.admin_campaign_log('t')")).find((r) => r.email === "g@x.com");
+assert.equal(log.status, "bounced");
+assert.ok(log.clicked_at && log.unsubscribed && !log.claimed);
+assert.equal((await q("select count(*)::int n from public.email_suppressions where email='nobody@x.com'"))[0].n, 0);
+await assert.rejects(as(someone, "authenticated", () => q("select public.admin_campaign_results('t', '[]'::jsonb)")), /Admins only/);
 console.log("Campaign tests passed");
