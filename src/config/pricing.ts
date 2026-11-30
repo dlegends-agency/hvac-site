@@ -48,7 +48,7 @@ export const plans: Plan[] = [
     id: "featured",
     name: "Featured",
     price: { month: 99, year: 990 },
-    blurb: "Stand out in the directory and pay half as much to unlock.",
+    blurb: "Free for your first 15 days. Stand out in the directory and pay half as much to unlock.",
     highlight: true,
     features: [
       "Everything in Free",
@@ -87,6 +87,10 @@ export const yearlySavingFor = (id: PlanId) => {
 };
 
 export const pricingFaq: { question: string; answer: string }[] = [
+  {
+    question: "Is there a free trial?",
+    answer: "Yes. When we approve your claim or your new business, you get the Featured plan free for 15 days, plus one free unlock of a building permit or government bid that matches your business. No card is needed and nothing is charged: after 15 days your account returns to Free unless you subscribe. One trial per business and per account. The free unlock does not cover customer requests, and stays available until you use it.",
+  },
   {
     question: "What do I see before I pay for a request?",
     answer: `The Free plan shows a customer's first name and the problem; Featured also shows the full name. Building permits and government bids show a short preview. To see the phone number, email, address and the rest, you unlock that lead: customer requests ${unlockPrice.lead.free} (Free) or ${unlockPrice.lead.paid} (Featured), building permits ${unlockPrice.permit.free} or ${unlockPrice.permit.paid}, government bids ${unlockPrice.bid.free} or ${unlockPrice.bid.paid}. Premium has every lead unlocked at no extra cost. You pay per lead, only for the ones you want.`,

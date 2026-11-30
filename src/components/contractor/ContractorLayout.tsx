@@ -76,17 +76,21 @@ export default function ContractorLayout() {
     const { data: owner } = await supabase.from("listing_owners").select("listing_id, notify_email").limit(1).maybeSingle();
     const ownerRow = owner as { listing_id: string; notify_email?: boolean } | null;
     const listingId = ownerRow?.listing_id;
-    const [listing, billing, claims] = await Promise.all([
+    const [listing, billing, claims, trialRow] = await Promise.all([
       listingId ? supabase.from("listings").select("*").eq("id", listingId).maybeSingle() : Promise.resolve({ data: null }),
       listingId ? supabase.from("listing_billing").select("*").eq("listing_id", listingId).maybeSingle() : Promise.resolve({ data: null }),
       supabase.from("listing_claims").select("*").order("created_at", { ascending: false }).limit(1),
+      // No row (or the table not created yet) simply means there is no trial to show.
+      listingId ? supabase.from("listing_trials").select("ends_at, free_unlock_at").eq("listing_id", listingId).maybeSingle() : Promise.resolve({ data: null }),
     ]);
+    const t = trialRow.data as { ends_at: string; free_unlock_at: string | null } | null;
     setState({
       email: user.email ?? "",
       notifyEmail: ownerRow?.notify_email ?? true,
       listing: (listing.data as Listing | null) ?? null,
       billing: (billing.data as ListingBilling | null) ?? null,
       claim: ((claims.data as ListingClaim[] | null) ?? [])[0] ?? null,
+      trial: t ? { endsAt: t.ends_at, daysLeft: Math.max(0, Math.ceil((new Date(t.ends_at).getTime() - Date.now()) / 86_400_000)), freeUnlock: !t.free_unlock_at } : null,
     });
   }, [navigate]);
 
@@ -196,9 +200,28 @@ export default function ContractorLayout() {
             </button>
           </div>
         </aside>
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10"><Outlet /></main>
+        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10">
+          <TrialBanner trial={value.trial} billing={value.billing} />
+          <Outlet />
+        </main>
         <AssistantBubble />
       </div>
     </ContractorContext.Provider>
+  );
+}
+
+/** What is left of the sign-up offer. Hidden once the business subscribes, or when the trial is over and the free unlock is used. */
+function TrialBanner({ trial, billing }: Pick<ContractorState, "trial" | "billing">) {
+  const subscribed = ["active", "trialing", "past_due"].includes(billing?.status ?? "");
+  if (!trial || (trial.daysLeft === 0 && !trial.freeUnlock) || subscribed) return null;
+  return (
+    <p role="status" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-slate-800">
+      <Sparkles className="size-4 shrink-0 text-amber-600" aria-hidden />
+      {trial.daysLeft > 0
+        ? <strong className="text-navy">Free Featured trial: {trial.daysLeft} {trial.daysLeft === 1 ? "day" : "days"} left (ends {new Date(trial.endsAt).toLocaleDateString()}).</strong>
+        : <strong className="text-navy">Your free Featured trial has ended.</strong>}
+      {trial.freeUnlock && <span>You have 1 free unlock for a <Link to="/contractor/leads" className="font-semibold text-primary underline">building permit or government bid</Link>.</span>}
+      <Link to="/contractor/billing" className="font-semibold text-primary underline">{trial.daysLeft > 0 ? "Keep Featured" : "Choose a plan"}</Link>
+    </p>
   );
 }

@@ -1,6 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import { Lock, X } from "lucide-react";
+import { ContractorContext } from "@/components/contractor/context";
 import { UnlockButtons } from "@/components/contractor/UnlockButtons";
+import { getSupabaseBrowser } from "@/lib/supabase";
 import { TIERS, type Tier } from "@/lib/permit-score";
 
 export const TIER_STYLE: Record<Tier, { bar: string; score: string; head: string }> = {
@@ -99,11 +101,34 @@ export interface UnlockInfo {
 
 /** The "pay to unlock" box. Phone numbers and emails stay hidden (they are not even sent to the browser) until the payment is done. */
 export function UnlockBox({ kind, itemId, price, what }: { kind: "permit" | "bid"; itemId: string; price: number; what: string }) {
+  const freeUnlock = useContext(ContractorContext)?.trial?.freeUnlock;
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function spendFreeUnlock() {
+    if (!window.confirm(`Use your one free unlock on this ${what}? You cannot move it to another lead afterwards.`)) return;
+    setBusy(true);
+    setError(null);
+    const { error: failed } = await getSupabaseBrowser().rpc("claim_free_unlock", { p_kind: kind, p_item: itemId });
+    if (!failed) return void window.location.assign(`/contractor/leads?open=${kind}:${itemId}`);
+    setBusy(false);
+    setError(failed.message);
+  }
+
   return (
     <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
       <p className="flex items-center gap-2 text-sm font-semibold text-navy"><Lock className="size-4 text-slate-500" aria-hidden /> Phone and email are locked</p>
       <p className="mt-1 text-sm text-slate-600">You can see everything else about this {what}. Unlock it to see {kind === "permit" ? "the contractor's phone number, email and website, and the city record" : "the contracting officer's phone number and email, and the full notice details"}.</p>
       <div className="mt-3">
+        {freeUnlock && (
+          <div className="mb-3">
+            <button type="button" onClick={spendFreeUnlock} disabled={busy} className="rounded-full bg-green-700 px-5 py-2 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-60">
+              {busy ? "Unlocking…" : "Use your free unlock"}
+            </button>
+            <p className="mt-1 text-xs text-slate-500">Included with your sign-up: one building permit or government bid. Or pay below and keep it for later.</p>
+            <div role="alert">{error && <p className="mt-1 text-sm font-medium text-red-700">{error}</p>}</div>
+          </div>
+        )}
         <UnlockButtons endpoint="/api/stripe/unlock-opportunity" body={{ kind, itemId }} price={price} returnTo={`/contractor/leads?unlocked=1&open=${kind}:${itemId}`} />
         <p className="mt-2 text-xs text-slate-500">One payment for this {what}. Not refundable.</p>
       </div>

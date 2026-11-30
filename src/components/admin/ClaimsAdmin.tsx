@@ -39,7 +39,7 @@ export function ClaimsAdmin() {
     }
     await supabase.from("listing_claims").update({ status: approve ? "approved" : "rejected" }).eq("id", c.id);
     setBusy(null);
-    setMsg({ ok: true, text: approve ? "Approved. The contractor can now manage this listing." : "Rejected." });
+    setMsg({ ok: true, text: approve ? "Approved. The contractor can now manage this listing. A new contractor also gets the 15-day Featured trial and one free unlock." : "Rejected." });
     void q.reload();
   }
 
