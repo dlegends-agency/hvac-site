@@ -142,7 +142,7 @@ export default function ContactPage() {
                   <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">Thanks for getting in touch. We&apos;ll reply to the email address you gave us if a reply is needed.</p>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} noValidate className="space-y-5">
+                <form data-clarity-mask="True" onSubmit={onSubmit} noValidate className="space-y-5">
                   <h2 className="text-xl font-bold text-navy">Send us a message</h2>
                   <div className="absolute -left-[9999px]" aria-hidden>
                     <label>Website<input name="website_url" tabIndex={-1} autoComplete="off" /></label>

@@ -3,6 +3,7 @@ import { locations } from "@/config/locations";
 import { Link } from "react-router-dom";
 import { countBy, dailyCounts, useLeads, useLiveQuery, usePageViews } from "@/lib/admin-hooks";
 import { getSupabaseBrowser } from "@/lib/supabase";
+import { GoogleAnalyticsPanel } from "./GoogleAnalyticsPanel";
 import { BarList, DailyChart, PageTitle, Panel, QueryState, StatCard } from "./widgets";
 
 const RANGES = [7, 30, 90] as const;
@@ -40,6 +41,9 @@ export function AnalyticsReport() {
         </div>
       </PageTitle>
 
+      <GoogleAnalyticsPanel days={days} />
+
+      <h2 className="mb-3 text-lg font-bold text-navy">Site counter and leads</h2>
       <QueryState loading={views.loading || leadsQ.loading} error={views.error || leadsQ.error}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Page views" value={views.data.length.toLocaleString()} />
