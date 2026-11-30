@@ -86,7 +86,7 @@ if (!process.argv.includes("--no-permits")) {
 let bids = [];
 {
   const file = arg("sam-file");
-  const source = file ? createReadStream(file) : (await fetch("https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv", { headers: { "User-Agent": "HVACHelpBot/1.0 (business directory research)" } })).body;
+  const source = file ? createReadStream(file) : (await fetch("https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv", { headers: { "User-Agent": "TexasHVACNetworkBot/1.0 (business directory research)" } })).body;
   let cols = null;
   const found = new Map();
   for await (const row of csvRows(source)) {

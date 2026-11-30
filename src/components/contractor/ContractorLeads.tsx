@@ -120,7 +120,7 @@ function LeadCard({ lead, price, onSaved }: { lead: ContractorLead; price: numbe
         </div>
       </div>
       <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2">
-        <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Concern</p>
+        <p className="text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Concern</p>
         <p className="text-sm text-slate-800">{lead.issue}</p>
       </div>
       {lead.unlocked ? <Details lead={lead} onSaved={onSaved} /> : <Locked lead={lead} price={price} />}
@@ -172,7 +172,7 @@ function LeadTile({ lead, onOpen }: { lead: ContractorLead; onOpen: () => void }
         {lead.city && <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" aria-hidden /> {lead.city}</span>}
       </span>
       <span className="mt-2 block border-t border-slate-100 pt-2">
-        <span className="block text-[11px] font-bold tracking-wide text-slate-500 uppercase">Concern</span>
+        <span className="block text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Concern</span>
         <span className="line-clamp-2 block text-sm text-slate-700">{lead.issue}</span>
       </span>
       <span className="mt-2 flex flex-wrap items-center gap-1.5"><Tags lead={lead} /></span>

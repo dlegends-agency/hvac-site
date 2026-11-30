@@ -96,7 +96,7 @@ export function AnalyticsReport() {
                     <tbody className="divide-y divide-slate-100">
                       {ls.top.map((t) => (
                         <tr key={t.slug}>
-                          <td className="py-2 pr-3"><Link to={`/directory/${t.slug}`} className="font-semibold text-navy hover:text-primary">{t.name}</Link>{t.featured && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">Featured</span>}<span className="block text-xs text-slate-500">{t.city}</span></td>
+                          <td className="py-2 pr-3"><Link to={`/directory/${t.slug}`} className="font-semibold text-navy hover:text-primary">{t.name}</Link>{t.featured && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[0.75rem] font-bold text-amber-900">Featured</span>}<span className="block text-xs text-slate-500">{t.city}</span></td>
                           <td className="px-3 text-right tabular-nums">{t.impressions}</td><td className="px-3 text-right font-semibold tabular-nums">{t.views}</td><td className="pl-3 text-right tabular-nums">{t.actions}</td>
                         </tr>
                       ))}

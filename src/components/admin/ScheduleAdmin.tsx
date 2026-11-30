@@ -296,7 +296,7 @@ export function ScheduleAdmin() {
             <section key={src} className={`rounded-2xl border bg-white p-4 shadow-sm ${failed ? "border-red-300" : "border-slate-200"}`} aria-label={`${SOURCE_LABEL[src]} at a glance`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Lead source {src === "permits" ? "1" : "2"}</p>
+                  <p className="text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Lead source {src === "permits" ? "1" : "2"}</p>
                   <h2 className="text-lg font-bold text-navy">{SOURCE_LABEL[src]}</h2>
                 </div>
                 <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${failed ? "bg-red-100 text-red-800" : sch.last_status === "success" ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-600"}`}>

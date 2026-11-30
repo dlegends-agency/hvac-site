@@ -209,7 +209,7 @@ export default function ContractorAnalytics() {
               <li key={f.label}>
                 <div className="flex items-baseline justify-between text-sm"><span className="text-slate-700">{f.label}</span><span className="font-bold text-navy tabular-nums">{n(f.value)}</span></div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100"><div className={`h-full rounded-full ${f.tone}`} style={{ width: `${(f.value / top) * 100}%` }} /></div>
-                {i > 0 && <p className="mt-0.5 text-[11px] text-slate-500">{pct(f.value, funnel[i - 1].value)} of the step above</p>}
+                {i > 0 && <p className="mt-0.5 text-[0.75rem] text-slate-500">{pct(f.value, funnel[i - 1].value)} of the step above</p>}
               </li>
             ))}
           </ul>

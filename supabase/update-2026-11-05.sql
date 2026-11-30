@@ -47,7 +47,7 @@ $$;
 -- Part 2: supabase/schema-profiles.sql
 -- ==================================================================================================
 -- Run AFTER schema-contractors.sql. Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
--- Adds richer business profiles: opening hours, a licence number with a "licence verified" mark, a "Verified by HVACHelp" mark,
+-- Adds richer business profiles: opening hours, a licence number with a "licence verified" mark, a "Verified by Texas HVAC Network" mark,
 -- and customer recommendations (the business decides which to show and can feature one above "About us").
 
 -- 1. Profile fields -------------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ $$;
 alter table public.listings add column if not exists license_number text check (char_length(license_number) <= 40);
 alter table public.listings add column if not exists license_verified_at timestamptz;
 -- Set when an admin approved this business's claim, so we know a real person for the business manages the listing.
--- The public "Verified by HVACHelp" mark needs this AND a paid plan.
+-- The public "Verified by Texas HVAC Network" mark needs this AND a paid plan.
 alter table public.listings add column if not exists verified_at timestamptz;
 -- Opening hours (paid plan): {"mon": {"open": "08:00", "close": "17:00"}, "sun": null, ...}. A missing or null day means closed.
 alter table public.listings add column if not exists business_hours jsonb;

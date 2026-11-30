@@ -126,7 +126,7 @@ export default function ContractorLayout() {
             <div className="mx-3 mb-3 hidden rounded-xl border border-slate-200 bg-slate-50 p-3 lg:block">
               <p className="truncate text-sm font-bold text-navy">{value.listing.business_name}</p>
               <p className="truncate text-xs text-slate-500">{value.email}</p>
-              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.75rem] font-semibold">
                 <span className={`rounded-full px-2 py-0.5 ${activePlan(value.listing) === "free" ? "bg-slate-200 text-slate-700" : "bg-amber-100 text-amber-900"}`}>{planName(activePlan(value.listing))} plan</span>
                 <span className={`rounded-full px-2 py-0.5 ${value.listing.status === "published" ? "bg-green-100 text-green-800" : "bg-sky-100 text-sky-800"}`}>{value.listing.status === "published" ? "Live" : value.listing.status}</span>
               </p>
@@ -135,11 +135,11 @@ export default function ContractorLayout() {
           <nav aria-label="Contractor" className="flex gap-3 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-5 lg:overflow-y-auto">
             {groups.map((g) => (
               <div key={g.title} className="flex shrink-0 gap-1 lg:flex-col">
-                <p className="hidden px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase lg:block">{g.title}</p>
+                <p className="hidden px-3 pb-1 text-[0.75rem] font-semibold tracking-wider text-slate-400 uppercase lg:block">{g.title}</p>
                 {g.items.map((item) => {
                   const badgeCount = (b?: BadgeKey) => (b === "messages" ? unread : b ? counts[b] : 0);
                   const linkClass = (active: boolean, extra = "") => `flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${extra} ${active ? "bg-blue-50 text-primary" : "text-slate-700 hover:bg-slate-50"}`;
-                  const pill = (n: number) => n > 0 && <span className="ml-auto rounded-full bg-emergency px-1.5 py-0.5 text-[11px] leading-none font-bold text-white tabular-nums" aria-label={`${n} waiting`}>{n > 99 ? "99+" : n}</span>;
+                  const pill = (n: number) => n > 0 && <span className="ml-auto rounded-full bg-emergency px-1.5 py-0.5 text-[0.75rem] leading-none font-bold text-white tabular-nums" aria-label={`${n} waiting`}>{n > 99 ? "99+" : n}</span>;
                   const isActive = (href: string) => (href === "/contractor" ? pathname === href : pathname.startsWith(href));
                   if (!item.children) {
                     const active = isActive(item.href);

@@ -280,7 +280,7 @@ grant execute on function public.finish_opportunity_digests(uuid[], jsonb) to se
 --   * only an UNLOCKED lead, and only an address that is on that lead (the browser sends which contact, never an address);
 --   * at most 2 emails to the same address from one business per day, and 20 per business per day;
 --   * never to an address on the opt-out list (email_optouts): add an address there to stop all emails to it.
--- Each email goes out From "<Business> via HVACHelp" with Reply-To set to the business, so the answer goes straight to them.
+-- Each email goes out From "<Business> via Texas HVAC Network" with Reply-To set to the business, so the answer goes straight to them.
 create table if not exists public.opportunity_emails (
   id         bigint generated always as identity primary key,
   created_at timestamptz not null default now(),

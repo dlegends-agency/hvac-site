@@ -29,7 +29,7 @@ export function ListingSidebar({ listing: l }: { listing: Listing }) {
       {l.unclaimed && (
         <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
           <p className="font-semibold">Unclaimed listing</p>
-          <p className="mt-1">This profile was created from public government vendor records. The business has not claimed it, and it is not an HVACHelp customer.</p>
+          <p className="mt-1">This profile was created from public government vendor records. The business has not claimed it, and it is not a Texas HVAC Network customer.</p>
           <Link to="/contractor/login" className="mt-2 inline-block font-semibold text-primary underline">Is this your business? Claim it</Link>
         </div>
       )}

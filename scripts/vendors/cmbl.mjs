@@ -12,7 +12,7 @@ export const CMBL_FILES = {
   vendors: "https://www.comptroller.texas.gov/auto-data/purchasing/web_name.csv",
   classes: "https://www.comptroller.texas.gov/auto-data/purchasing/vnr_clas.csv",
 };
-const UA = "HVACHelpBot/1.0 (business directory research)";
+const UA = "TexasHVACNetworkBot/1.0 (business directory research)";
 
 async function rowsOf(text) {
   const out = [];

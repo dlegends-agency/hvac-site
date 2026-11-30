@@ -64,7 +64,7 @@ function Card({ p, progress }: { p: Project; progress?: { done: number; total: n
           </p>
         </div>
         <div className="text-right">
-          <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Contract value</p>
+          <p className="text-[0.75rem] font-semibold tracking-wide text-slate-500 uppercase">Contract value</p>
           <p className="text-base font-bold text-navy">{usd(p.contract_value)}</p>
         </div>
       </div>

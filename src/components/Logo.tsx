@@ -9,10 +9,10 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
     <img
       src={light ? "/logo-light.png" : "/logo.png"}
       alt={siteConfig.brand.name}
-      width={1100}
+      width={1000}
       height={250}
       decoding="async"
-      className={`h-9 w-auto sm:h-11 ${className}`}
+      className={`h-9 w-auto sm:h-14 ${className}`}
     />
   );
 }

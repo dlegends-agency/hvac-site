@@ -40,7 +40,7 @@ export function ServiceAreaSection() {
             <li key={loc.slug} {...reveal(i)}>
               <Link to={loc.path} className={pill}>
                 <MapPin className="size-5 shrink-0 fill-primary text-white" aria-hidden />
-                <span className="flex-1 text-[13px] font-semibold text-navy">HVAC Contractors in {loc.name}</span>
+                <span className="flex-1 text-[0.8125rem] font-semibold text-navy">HVAC Contractors in {loc.name}</span>
                 <ArrowRight className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
               </Link>
             </li>
@@ -48,7 +48,7 @@ export function ServiceAreaSection() {
           <li {...reveal(locations.length)}>
             <Link to="/directory" className={pill}>
               <MapPin className="size-5 shrink-0 fill-primary text-white" aria-hidden />
-              <span className="flex-1 text-[13px] font-semibold text-navy">View More Locations</span>
+              <span className="flex-1 text-[0.8125rem] font-semibold text-navy">View More Locations</span>
               <ArrowRight className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
             </Link>
           </li>

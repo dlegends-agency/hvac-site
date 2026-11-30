@@ -12,7 +12,9 @@
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
+/* Base text size: 18px instead of the browser's 16px. Tailwind sizes are in rem, so all text and spacing scale with it. */
 html {
+  font-size: 112.5%;
   scroll-behavior: smooth;
 }
 

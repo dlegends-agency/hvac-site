@@ -80,7 +80,7 @@ export function LeadsList() {
                         <span className="block truncate text-sm text-slate-500">{l.city}, {l.state}</span>
                       </span>
                       <span className="min-w-0 md:border-l md:border-slate-100 md:pl-6">
-                        <span className="block text-[11px] font-bold tracking-wide text-slate-500 uppercase">Concern</span>
+                        <span className="block text-[0.75rem] font-bold tracking-wide text-slate-500 uppercase">Concern</span>
                         <span className="block text-sm text-slate-800 md:line-clamp-2">{l.issue}</span>
                         <span className="mt-1 inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{l.urgency}</span>
                       </span>

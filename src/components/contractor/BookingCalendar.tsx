@@ -94,7 +94,7 @@ export function BookingCalendar({ listingId, link, projectId, defaults }: {
           <p className="text-sm font-bold text-navy">{cursor.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</p>
           <button type="button" onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))} aria-label="Next month" className="rounded-lg p-1.5 hover:bg-slate-100"><ChevronRight className="size-4" aria-hidden /></button>
         </div>
-        <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-500">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span key={d}>{d}</span>)}</div>
+        <div className="grid grid-cols-7 gap-1 text-center text-[0.75rem] font-semibold text-slate-500">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span key={d}>{d}</span>)}</div>
         <div className="mt-1 grid grid-cols-7 gap-1">
           {grid.map((d) => {
             const k = dayKey(d);
@@ -110,7 +110,7 @@ export function BookingCalendar({ listingId, link, projectId, defaults }: {
             );
           })}
         </div>
-        <p className="mt-2 flex items-center gap-3 text-[11px] text-slate-500"><span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-full bg-emerald-500" /> This job</span><span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-slate-400" /> Other bookings</span></p>
+        <p className="mt-2 flex items-center gap-3 text-[0.75rem] text-slate-500"><span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-full bg-emerald-500" /> This job</span><span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-slate-400" /> Other bookings</span></p>
         <div className="mt-3 border-t border-slate-100 pt-3">
           <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">{dateLabel(`${picked}T12:00`)}</p>
           {dayRows.length === 0 ? <p className="mt-1 text-sm text-slate-500">Nothing booked. This day is free.</p> : (
@@ -161,7 +161,7 @@ export function BookingCalendar({ listingId, link, projectId, defaults }: {
                 <li key={b.id} className={`rounded-lg border p-2 text-sm ${b.status === "cancelled" ? "border-slate-200 bg-slate-50 text-slate-500" : "border-emerald-200 bg-emerald-50/50"}`}>
                   <p className="flex flex-wrap items-center justify-between gap-2">
                     <span className={`font-semibold ${b.status === "cancelled" ? "line-through" : "text-navy"}`}>{b.title}</span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200">{b.status === "scheduled" ? BOOKING_TYPE_LABEL[b.type] : b.status}</span>
+                    <span className="rounded-full bg-white px-2 py-0.5 text-[0.75rem] font-semibold text-slate-700 ring-1 ring-slate-200">{b.status === "scheduled" ? BOOKING_TYPE_LABEL[b.type] : b.status}</span>
                   </p>
                   <p className="text-xs text-slate-600">{dateLabel(b.starts_at)}, {timeLabel(b.starts_at)} to {timeLabel(b.ends_at)}</p>
                   {b.location && <p className="flex items-center gap-1 text-xs text-slate-600"><MapPin className="size-3" aria-hidden /> {b.location}</p>}
