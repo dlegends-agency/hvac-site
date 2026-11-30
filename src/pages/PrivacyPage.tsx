@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { LegalLayout, type LegalSection } from "@/components/LegalLayout";
 import { siteConfig } from "@/config/site";
 
-export const LEGAL_UPDATED = "October 28, 2026";
+export const LEGAL_UPDATED = "November 30, 2026";
 
 export default function PrivacyPage() {
   const { brand, contact } = siteConfig;
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
         <>
           <p><strong>Independent contractors.</strong> {brand.name} is a referral service. To help you, we may share your name and the problem you describe with up to three independent contractors near you, and they can see your phone number, email, address and message if they pay to unlock your request, so they can contact you about it. You acknowledge this when you submit the form. Contractors are separate businesses with their own privacy practices, and once they receive your information they are responsible for how they use it.</p>
           <p><strong>Contractor accounts and payments.</strong> If you are a contractor and create an account, we store your email address, your login, your business listing details, any claim request you send and the status of your plan. Paid plans are processed by Stripe: we receive your plan status and a customer reference, but we never see or store your full card number. If you connect a Google listing, we store only its Google place ID and look up its public rating when your listing page is viewed. Customer requests assigned to you are visible only to you and to us (you see the customer's name and problem first, and the rest of their details after you pay to unlock the request), and you must use them only to respond to that request. We email your account address to tell you a request has arrived (without the customer's details); you can switch these emails off in your dashboard, and we use an email service provider to send them.</p>
-          <p><strong>Service providers.</strong> We use providers to run the site, including database and authentication hosting (Supabase) and website hosting and delivery (Cloudflare). They process information on our behalf to provide those services.</p>
+          <p><strong>Service providers.</strong> We use providers to run the site, including database and authentication hosting (Supabase), website hosting and delivery (Cloudflare), and website measurement (Google). They process information on our behalf to provide those services.</p>
           <p><strong>Legal and safety.</strong> We may disclose information when required by law or to protect rights, safety and security, and as part of a business transaction such as a merger or sale.</p>
           <p>Published business listings are visible to everyone, including search engines.</p>
         </>
@@ -57,7 +57,8 @@ export default function PrivacyPage() {
       id: "storage", heading: "Cookies and local storage",
       content: (
         <>
-          <p>We do not use advertising or third-party tracking cookies on this site. Your browser&apos;s local storage holds a random identifier used for our visitor counts. Site staff who sign in to the admin area also have a sign-in session stored in the browser. You can clear this at any time in your browser settings.</p>
+          <p>On our public pages we use Google Tag Manager and Google Analytics to measure how the site is used. Google may set cookies in your browser and receives information such as the pages you view, your device and browser, and your IP address; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>. You can block these cookies in your browser settings or with Google&apos;s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics opt-out add-on</a>.</p>
+          <p>Your browser&apos;s local storage holds a random identifier used for our visitor counts. Site staff who sign in to the admin area also have a sign-in session stored in the browser. You can clear this at any time in your browser settings.</p>
           <p>Fonts and images are served from our own site.</p>
         </>
       ),
