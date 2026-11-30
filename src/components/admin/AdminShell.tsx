@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Activity, BarChart3, CalendarClock, Settings, Building2, ClipboardCheck, ExternalLink, FileText, Landmark, HardHat, MessageSquare, LayoutDashboard, Loader2, LogOut, Users } from "lucide-react";
+import { Activity, BarChart3, CalendarClock, Settings, Building2, ClipboardCheck, ExternalLink, FileText, Landmark, HardHat, MessageSquare, LayoutDashboard, Loader2, LogOut, Users, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/Logo";
 import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
@@ -37,6 +37,7 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Grow",
     items: [
+      { href: "/admin/campaigns", label: "Campaigns", icon: Mail },
       { href: "/admin/blog", label: "Blog", icon: FileText },
       { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
       { href: "/admin/seo-audit", label: "SEO Audit", icon: ClipboardCheck },

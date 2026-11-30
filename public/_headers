@@ -22,5 +22,7 @@
   X-Robots-Tag: noindex, nofollow
 /account/*
   X-Robots-Tag: noindex, nofollow
+/unsubscribe
+  X-Robots-Tag: noindex, nofollow
 /api/*
   Cache-Control: no-store

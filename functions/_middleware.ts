@@ -6,7 +6,7 @@
 
 const DOMAIN = "texashvacnetwork.com";
 const PAGES_HOST = "hvac-site-4i7.pages.dev";
-const APP_SHELL = /^\/(?:(?:directory|blog)\/(?!add\/?$)[^/]+\/?$|(?:admin|contractor|account)(?:\/|$))/;
+const APP_SHELL = /^\/(?:(?:directory|blog)\/(?!add\/?$)[^/]+\/?$|(?:admin|contractor|account|unsubscribe)(?:\/|$))/;
 
 type Rewritable = { setAttribute(name: string, value: string): void; setInnerContent(content: string): void; remove(): void };
 declare const HTMLRewriter: new () => {

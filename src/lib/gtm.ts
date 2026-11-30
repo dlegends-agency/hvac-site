@@ -1,7 +1,7 @@
 // Google Tag Manager. Loaded from the site's own code (the Content-Security-Policy blocks inline scripts), only on the live domain
 // and never on the signed-in areas, whose pages show customer details. Add Google Analytics inside the container.
 const CONTAINER = "GTM-WMM3SQL4";
-const PRIVATE = /^\/(admin|contractor|account)(\/|$)/;
+const PRIVATE = /^\/(admin|contractor|account|unsubscribe)(\/|$)/;
 
 export function loadTagManager() {
   if (location.hostname !== "texashvacnetwork.com" || PRIVATE.test(location.pathname)) return;
