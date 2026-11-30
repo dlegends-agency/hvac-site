@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
     { label: "Home", href: "/" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Services", href: "/#services" },
-    { label: "Directories", href: "/directory" },
+    { label: "Directory", href: "/directory" },
     { label: "FAQ", href: "/#faq" },
     { label: "Blog", href: "/blog" },
     { label: "For Contractors", href: "/pricing" },
