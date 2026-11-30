@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { useLiveQuery } from "@/lib/admin-hooks";
 import { DEFAULT_MESSAGE, render, toCsv, type Message, type Recipient } from "@/lib/campaign";
+import { CampaignLog } from "./CampaignLog";
 import { getSupabaseBrowser } from "@/lib/supabase";
 import { PageTitle, Panel, StatCard } from "./widgets";
 
@@ -23,7 +24,9 @@ export function CampaignAdmin() {
   const supabase = getSupabaseBrowser();
   const [message, setMessage] = useState(savedMessage);
   const [city, setCity] = useState("");
-  const [size, setSize] = useState(100);
+  const [search, setSearch] = useState("");
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [stop, setStop] = useState("");
@@ -44,17 +47,30 @@ export function CampaignAdmin() {
     URL.revokeObjectURL(a.href);
   }
 
-  async function exportBatch() {
+  const list = useLiveQuery<{ email: string; business_name: string; city: string; source: string | null }[]>(
+    [], () => supabase.rpc("admin_campaign_list", { p_campaign: CAMPAIGN, p_city: city || null, p_search: search || null }), { key: `campaign-list-${city}-${search}-${version}`, intervalMs: null });
+
+  function toggle(email: string) {
+    setPicked((old) => {
+      const next = new Set(old);
+      if (!next.delete(email)) next.add(email);
+      return next;
+    });
+  }
+
+  async function exportPicked() {
     if (!message.address.trim()) return setNote({ ok: false, text: "Add your postal address first: the law requires it in every email." });
-    if (!window.confirm(`Export up to ${size} businesses? They are marked as contacted and will not be exported again for this campaign.`)) return;
+    if (!window.confirm(`Export ${picked.size} selected ${picked.size === 1 ? "business" : "businesses"}? They are logged as contacted and will not be exported again for this campaign.`)) return;
     setBusy(true);
-    const { data, error } = await supabase.rpc("admin_campaign_export", { p_campaign: CAMPAIGN, p_limit: size, p_city: city || null });
+    const { data, error } = await supabase.rpc("admin_campaign_export_selected", { p_campaign: CAMPAIGN, p_emails: [...picked] });
     setBusy(false);
     if (error) return setNote({ ok: false, text: `Export failed: ${error.message}` });
     const rows = (data ?? []) as Recipient[];
-    if (rows.length === 0) return setNote({ ok: false, text: "No one left to export for this choice." });
+    if (rows.length === 0) return setNote({ ok: false, text: "None of those can be emailed any more." });
     download(rows, `${CAMPAIGN}-${new Date().toISOString().slice(0, 10)}-${rows.length}.csv`);
-    setNote({ ok: true, text: `${rows.length} businesses exported. Import the file into your sending tool.` });
+    setNote({ ok: true, text: `${rows.length} businesses exported. Import the file into your sending tool; they now appear in the log below.` });
+    setPicked(new Set());
+    setVersion((v) => v + 1);
     void counts.reload();
   }
 
@@ -72,10 +88,10 @@ export function CampaignAdmin() {
       if ((data?.length ?? 0) < 1000) break;
     }
     for (let from = 0; !failed; from += 1000) {
-      const { data, error } = await supabase.from("campaign_recipients").select("email,token,listings(business_name,city,slug)").eq("campaign", CAMPAIGN).order("exported_at").order("id").range(from, from + 999);
+      const { data, error } = await supabase.from("campaign_recipients").select("id,email,token,listings(business_name,city,slug)").eq("campaign", CAMPAIGN).order("exported_at").order("id").range(from, from + 999);
       if (error) failed = error.message;
-      for (const r of (data ?? []) as unknown as { email: string; token: string; listings: { business_name: string; city: string; slug: string } | null }[]) {
-        if (r.listings && !stopped.has(r.email)) rows.push({ email: r.email, token: r.token, ...r.listings });
+      for (const r of (data ?? []) as unknown as { id: string; email: string; token: string; listings: { business_name: string; city: string; slug: string } | null }[]) {
+        if (r.listings && !stopped.has(r.email)) rows.push({ id: r.id, email: r.email, token: r.token, ...r.listings });
       }
       if ((data?.length ?? 0) < 1000) break;
     }
@@ -96,11 +112,11 @@ export function CampaignAdmin() {
     void counts.reload();
   }
 
-  const preview = render({ email: "owner@example.com", business_name: "Lone Star Air", city: city || "Austin", slug: "lone-star-air", token: "preview" }, message);
+  const preview = render({ email: "owner@example.com", business_name: "Lone Star Air", city: city || "Austin", slug: "lone-star-air", token: "preview", id: "preview" }, message);
 
   return (
     <div>
-      <PageTitle title="Campaigns" description="Announce the 15-day free Featured trial to businesses that have not claimed their listing. Download a batch here and send it with an outreach tool from a separate sending domain." />
+      <PageTitle title="Campaigns" description="Announce the 15-day free Featured trial to businesses that have not claimed their listing. Pick the businesses, download them and send the file with an outreach tool from a separate sending domain." />
       {counts.error && <p className="mb-4 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-orange-900">Run <code>supabase/update-2026-11-30-campaign.sql</code> in the Supabase SQL Editor first.</p>}
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Waiting to be contacted" value={counts.data?.waiting.toLocaleString() ?? "…"} hint={city ? `In ${city}` : "One per email address"} />
@@ -129,21 +145,40 @@ export function CampaignAdmin() {
         </Panel>
       </div>
 
-      <Panel title="Download a batch" className="mt-6">
+      <Panel title="Choose who to email" className="mt-6">
+        {list.error && <p className="mb-3 text-sm text-orange-900">Run <code>supabase/update-2026-11-30-campaign-log.sql</code> in the Supabase SQL Editor first.</p>}
         <div className="flex flex-wrap items-end gap-3">
+          <label className="text-sm font-semibold text-navy">Search name or email
+            <input className={`${inputClass} mt-1`} value={search} onChange={(e) => setSearch(e.target.value)} />
+          </label>
           <label className="text-sm font-semibold text-navy">City (empty for all)
             <input className={`${inputClass} mt-1`} value={city} onChange={(e) => setCity(e.target.value)} />
           </label>
-          <label className="text-sm font-semibold text-navy">Batch size
-            <select className={`${inputClass} mt-1`} value={size} onChange={(e) => setSize(Number(e.target.value))}>
-              {[25, 50, 100, 250, 500, 1000].map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
-          </label>
-          <Button onClick={exportBatch} disabled={busy}><Download className="size-4" aria-hidden /> Download next batch</Button>
+          {[25, 50, 100].map((n) => (
+            <button key={n} type="button" onClick={() => setPicked(new Set(list.data.slice(0, n).map((b) => b.email)))} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-navy hover:bg-slate-50">Select first {n}</button>
+          ))}
+          <button type="button" onClick={() => setPicked(new Set())} disabled={picked.size === 0} className="text-sm font-semibold text-primary underline disabled:opacity-50">Clear</button>
+        </div>
+        <ul className="mt-3 max-h-96 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200">
+          {list.data.map((b) => (
+            <li key={b.email}>
+              <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm hover:bg-slate-50">
+                <input type="checkbox" checked={picked.has(b.email)} onChange={() => toggle(b.email)} />
+                <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-navy">{b.business_name}</span><span className="block truncate text-xs text-slate-500">{b.email} · {b.city}</span></span>
+              </label>
+            </li>
+          ))}
+          {list.data.length === 0 && <li className="px-3 py-6 text-center text-sm text-slate-500">{list.loading ? "Loading…" : "No businesses to show."}</li>}
+        </ul>
+        {list.data.length === 1000 && <p className="mt-1 text-xs text-slate-500">Showing the first 1,000. Search or pick a city to find others.</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <Button onClick={exportPicked} disabled={busy || picked.size === 0}><Download className="size-4" aria-hidden /> Download selected ({picked.size})</Button>
           <button type="button" onClick={exportAgain} disabled={busy} className="text-sm font-semibold text-primary underline disabled:opacity-60">Download already exported again</button>
         </div>
         <p className="mt-3 text-xs text-slate-500">Start small (25 to 50 a day) and grow slowly, so your sending domain is not marked as spam.</p>
       </Panel>
+
+      <CampaignLog campaign={CAMPAIGN} version={version} onResults={() => { setVersion((v) => v + 1); void counts.reload(); }} />
 
       <Panel title="Do not email" className="mt-6">
         <p className="mb-2 text-sm text-slate-600">Paste addresses that replied &quot;stop&quot;, bounced or complained. The unsubscribe link adds people here by itself.</p>

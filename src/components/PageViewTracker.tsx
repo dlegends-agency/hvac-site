@@ -28,6 +28,9 @@ export function PageViewTracker() {
 
   useEffect(() => {
     noteRoute();
+    // A link from a campaign email: note it in the campaign log (once is enough; the database keeps the first time).
+    const clicked = new URLSearchParams(location.search).get("ct");
+    if (clicked && isSupabaseConfigured) void getSupabaseBrowser().rpc("campaign_click", { p_id: clicked }).then(() => {});
     syncHeatmap(pathname);
     if (!isSupabaseConfigured || pathname.startsWith("/admin") || pathname.startsWith("/contractor") || location.search.includes("seo_audit=1") || navigator.doNotTrack === "1") return;
     if (lastTracked === pathname) return;
