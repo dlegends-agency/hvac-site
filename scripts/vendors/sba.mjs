@@ -134,7 +134,7 @@ export async function fetchSam(map, { apiKey, state = "TX", naics = "238220", ma
   let total = 0;
   for (let page = 0; page < maxPages; page++) {
     const url = `https://api.sam.gov/entity-information/v3/entities?api_key=${encodeURIComponent(apiKey)}&registrationStatus=A&physicalAddressStateOrProvinceCode=${state}&naicsCode=${naics}&includeSections=entityRegistration,coreData,assertions&page=${page}&size=10`;
-    const res = await fetchFn(url, { headers: { "User-Agent": "HVACHelpBot/1.0 (business directory research)" }, signal: AbortSignal.timeout(60_000) });
+    const res = await fetchFn(url, { headers: { "User-Agent": "TexasHVACNetworkBot/1.0 (business directory research)" }, signal: AbortSignal.timeout(60_000) });
     if (res.status === 429) {
       log("SAM.gov rate limit reached; stopping here and continuing on the next sync.");
       break;
