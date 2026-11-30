@@ -1,7 +1,7 @@
 // Microsoft Clarity: click and scroll heatmaps and session replays, viewed at clarity.microsoft.com. The project id is public (it is in every page that uses it); VITE_CLARITY_ID overrides it.
 // Only on the live domain, never recording the signed-in areas (customer details); public forms carry data-clarity-mask.
 export const CLARITY_ID = ((import.meta.env.VITE_CLARITY_ID as string | undefined) || "zlq9jykub5").replace(/[^a-z0-9]/gi, "");
-const PRIVATE = /^\/(admin|contractor|account)(\/|$)/;
+const PRIVATE = /^\/(admin|contractor|account|unsubscribe)(\/|$)/;
 
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[][] };
 let loaded = false;

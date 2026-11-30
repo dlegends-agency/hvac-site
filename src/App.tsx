@@ -23,6 +23,8 @@ import { servicePages } from "@/config/serviceContent";
 
 // The admin area is split into its own chunk so public visitors never download it.
 const AdminLoginPage = lazy(() => import("@/pages/AdminLoginPage"));
+const CampaignAdmin = lazy(() => import("@/components/admin/CampaignAdmin").then((m) => ({ default: m.CampaignAdmin })));
+const UnsubscribePage = lazy(() => import("@/pages/UnsubscribePage"));
 const PanelLayout = lazy(() => import("@/components/admin/PanelLayout"));
 const OverviewDashboard = lazy(() => import("@/components/admin/OverviewDashboard").then((m) => ({ default: m.OverviewDashboard })));
 const LeadsList = lazy(() => import("@/components/admin/LeadsList").then((m) => ({ default: m.LeadsList })));
@@ -113,9 +115,11 @@ export default function App() {
             <Route path="billing" element={<ContractorBilling />} />
             <Route path="account" element={<ContractorAccount />} />
           </Route>
+          <Route path="/unsubscribe" element={<UnsubscribePage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin" element={<PanelLayout />}>
             <Route index element={<OverviewDashboard />} />
+            <Route path="campaigns" element={<CampaignAdmin />} />
             <Route path="leads" element={<LeadsList />} />
             <Route path="leads/:id" element={<LeadDetail />} />
             <Route path="blog" element={<PostsList />} />
