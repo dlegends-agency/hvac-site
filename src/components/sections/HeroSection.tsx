@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Check, MapPin, Play, Snowflake, Wrench } from "lucide-react";
 import { OpenFormButton } from "@/components/OpenFormButton";
@@ -60,7 +61,7 @@ export function HeroSection() {
             {Array.from({ length: 25 }, (_, i) => <circle key={i} cx={10 + (i % 5) * 19} cy={10 + Math.floor(i / 5) * 19} r="2.4" />)}
           </svg>
           <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-blue-900/20 ring-[10px] ring-white">
-            <img src="/images/hero.jpg" alt="Technician servicing an outdoor air conditioning unit at a home" width={1400} height={1186}
+            <Photo src="/images/hero.jpg" alt="Technician servicing an outdoor air conditioning unit at a home" width={1400} height={1186}
               fetchPriority="high" decoding="async" className="aspect-[1400/1186] w-full object-cover" />
           </div>
           <FloatCard icon={MapPin} title="Local Contractors" text="Search by your area" className="top-12 -left-3 lg:-left-8" d={0} />

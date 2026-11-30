@@ -1,5 +1,5 @@
 // Prerenders public routes to static HTML after `vite build` and `vite build --ssr`.
-// Output: dist/<route>/index.html with real content, title, description, canonical, Open Graph and JSON-LD.
+// Output: dist/<route>.html with real content, title, description, canonical, Open Graph and JSON-LD.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -45,7 +45,7 @@ for (const route of prerenderRoutes) {
   if (!meta) throw new Error(`No SEO metadata recorded for ${route}`);
   let page = template.replace(seoBlock, `<!--seo:start-->\n    ${head(meta)}\n    <!--seo:end-->`);
   page = page.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-  const file = route === "/" ? join(dist, "index.html") : join(dist, route.slice(1), "index.html");
+  const file = route === "/" ? join(dist, "index.html") : join(dist, `${route.slice(1)}.html`);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, page);
   count++;

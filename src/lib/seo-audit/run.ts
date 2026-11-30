@@ -99,7 +99,7 @@ async function siteChecks(ctx: AuditContext, expectedPaths: string[]): Promise<I
 
   // Site URL
   if (/localhost|127\.0\.0\.1/.test(ctx.siteUrl)) {
-    add("site-url", ctx.isDev ? "info" : "error", "VITE_SITE_URL isn't set, so canonical URLs and the sitemap use localhost.", ctx.siteUrl);
+    add("site-url", ctx.isDev ? "info" : "error", "The site address is localhost, so canonical URLs and the sitemap use it (expected only in development).", ctx.siteUrl);
   } else if (ctx.siteUrl.startsWith("http://")) {
     add("site-url", "warning", "Site URL uses http, not https.", ctx.siteUrl);
   }
