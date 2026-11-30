@@ -117,7 +117,7 @@ export default function AddBusinessPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <form data-clarity-mask="True" onSubmit={onSubmit} noValidate className="mt-8 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               {/* Honeypot: hidden from people, tempting for bots */}
               <div className="absolute -left-[9999px]" aria-hidden>
                 <label>Fax number<input name="fax_number" tabIndex={-1} autoComplete="off" /></label>

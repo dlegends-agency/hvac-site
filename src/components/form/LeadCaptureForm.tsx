@@ -73,7 +73,7 @@ export function LeadCaptureForm({
               ))}
             </ol>
 
-            <form onSubmit={step === last ? submit : (e) => { e.preventDefault(); void next(); }} noValidate className="mt-7">
+            <form data-clarity-mask="True" onSubmit={step === last ? submit : (e) => { e.preventDefault(); void next(); }} noValidate className="mt-7">
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <h3 ref={headingRef} tabIndex={-1} className="text-lg font-bold text-navy outline-none">{stepHeadings[step]}</h3>
                 <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary">Step {step + 1} of {stepTitles.length}</span>

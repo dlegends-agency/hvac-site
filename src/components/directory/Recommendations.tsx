@@ -48,7 +48,7 @@ function RecommendForm({ listing }: { listing: Listing }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+    <form data-clarity-mask="True" onSubmit={submit} className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="rec-name" label="Your name" hint="Shown as first name and last initial, for example Maria L.">
           {(a) => <input id="rec-name" name="name" required minLength={2} maxLength={60} autoComplete="name" className={inputClass} {...a} />}
