@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Activity, BarChart3, CalendarClock, Settings, Building2, ClipboardCheck, ExternalLink, FileText, Landmark, HardHat, MessageSquare, LayoutDashboard, Loader2, LogOut, Users, Mail } from "lucide-react";
+import { Activity, BarChart3, CalendarClock, Settings, Building2, ClipboardCheck, ExternalLink, FileText, Landmark, HardHat, MessageSquare, LayoutDashboard, Loader2, LogOut, Users, Mail, UserCog } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/Logo";
 import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
@@ -43,7 +43,7 @@ const groups: { title: string; items: NavItem[] }[] = [
       { href: "/admin/seo-audit", label: "SEO Audit", icon: ClipboardCheck },
     ],
   },
-  { title: "System", items: [{ href: "/admin/logs", label: "Logs", icon: Activity }, { href: "/admin/account", label: "Account settings", icon: Settings }] },
+  { title: "System", items: [{ href: "/admin/logs", label: "Logs", icon: Activity }, { href: "/admin/team", label: "Team", icon: UserCog }, { href: "/admin/account", label: "Account settings", icon: Settings }] },
 ];
 
 type State = "loading" | "unconfigured" | "forbidden" | "ready";

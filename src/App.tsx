@@ -25,6 +25,7 @@ import { servicePages } from "@/config/serviceContent";
 const AdminLoginPage = lazy(() => import("@/pages/AdminLoginPage"));
 const CampaignAdmin = lazy(() => import("@/components/admin/CampaignAdmin").then((m) => ({ default: m.CampaignAdmin })));
 const UnsubscribePage = lazy(() => import("@/pages/UnsubscribePage"));
+const TeamAdmin = lazy(() => import("@/components/admin/TeamAdmin").then((m) => ({ default: m.TeamAdmin })));
 const PanelLayout = lazy(() => import("@/components/admin/PanelLayout"));
 const OverviewDashboard = lazy(() => import("@/components/admin/OverviewDashboard").then((m) => ({ default: m.OverviewDashboard })));
 const LeadsList = lazy(() => import("@/components/admin/LeadsList").then((m) => ({ default: m.LeadsList })));
@@ -120,6 +121,7 @@ export default function App() {
           <Route path="/admin" element={<PanelLayout />}>
             <Route index element={<OverviewDashboard />} />
             <Route path="campaigns" element={<CampaignAdmin />} />
+            <Route path="team" element={<TeamAdmin />} />
             <Route path="leads" element={<LeadsList />} />
             <Route path="leads/:id" element={<LeadDetail />} />
             <Route path="blog" element={<PostsList />} />
