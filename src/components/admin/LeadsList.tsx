@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, Download, RefreshCw, Search } from "lucide-react";
+import { ChevronRight, Download, RefreshCw, Search, Trash2 } from "lucide-react";
 import { downloadCsv } from "@/lib/csv-export";
 import { Button } from "@/components/ui/Button";
 import { useLeads } from "@/lib/admin-hooks";
 import { LEAD_STATUSES, type LeadStatus } from "@/lib/types";
 import { inputClass } from "@/components/ui/Field";
-import { PageTitle, QueryState, StatusBadge } from "./widgets";
+import { deleteLeads, setLeadStatus } from "@/lib/lead-actions";
+import { PageTitle, QueryState } from "./widgets";
 
 export function LeadsList() {
   const { data: leads, loading, error, reload } = useLeads();
   const [filter, setFilter] = useState<LeadStatus | "all">("all");
   const [q, setQ] = useState("");
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const [now] = useState(() => Date.now());
   const today = leads.filter((l) => now - Date.parse(l.created_at) < 86_400_000).length;
@@ -24,6 +28,32 @@ export function LeadsList() {
       (filter === "all" || l.status === filter) &&
       (!term || [l.first_name, l.last_name, l.email, l.phone, l.city, l.issue].join(" ").toLowerCase().includes(term)),
   );
+
+  // Only what is on screen can be acted on: a selection never reaches leads hidden by the filter or search.
+  const chosen = shown.filter((l) => picked.has(l.id)).map((l) => l.id);
+  const allShown = shown.length > 0 && chosen.length === shown.length;
+
+  function toggle(id: string) {
+    setPicked((old) => {
+      const next = new Set(old);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+
+  async function run(work: Promise<{ ok: boolean; text: string }>, clear = false) {
+    setBusy(true);
+    const result = await work;
+    setBusy(false);
+    setNote(result);
+    if (result.ok && clear) setPicked(new Set());
+    reload();
+  }
+
+  function remove(ids: string[]) {
+    if (!window.confirm(`Permanently delete ${ids.length} ${ids.length === 1 ? "lead" : "leads"}? This also removes who received ${ids.length === 1 ? "it" : "them"}, any unlocks, messages and history. It cannot be undone. (Export CSV first if you want a copy.)`)) return;
+    void run(deleteLeads(ids), true);
+  }
 
   return (
     <>
@@ -64,15 +94,40 @@ export function LeadsList() {
         </div>
       </div>
 
-      <div className="mt-5">
+      {note && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${note.ok ? "border-green-200 bg-green-50 text-green-900" : "border-orange-200 bg-orange-50 text-orange-900"}`}>{note.text}</p>}
+
+      {shown.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm">
+          <label className="flex cursor-pointer items-center gap-2 font-semibold text-navy">
+            <input type="checkbox" checked={allShown} onChange={() => setPicked(allShown ? new Set() : new Set(shown.map((l) => l.id)))} />
+            Select all shown
+          </label>
+          <span className="text-slate-600">{chosen.length} selected</span>
+          <span className="ml-auto flex flex-wrap items-center gap-2">
+            <label htmlFor="bulk-status" className="sr-only">Set status of selected leads</label>
+            <select id="bulk-status" value="" disabled={busy || chosen.length === 0} onChange={(e) => e.target.value && void run(setLeadStatus(chosen, e.target.value as LeadStatus), true)}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 disabled:opacity-50">
+              <option value="">Set status…</option>
+              {LEAD_STATUSES.map((s) => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
+            </select>
+            <button type="button" disabled={busy || chosen.length === 0} onClick={() => remove(chosen)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3 py-1.5 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">
+              <Trash2 className="size-4" aria-hidden /> Delete selected
+            </button>
+          </span>
+        </div>
+      )}
+
+      <div className="mt-3">
         <QueryState loading={loading} error={error}>
           {shown.length === 0 ? (
             <p className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600">No leads to show.</p>
           ) : (
             <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               {shown.map((l) => (
-                <li key={l.id}>
-                  <Link to={`/admin/leads/${l.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-slate-50">
+                <li key={l.id} className="flex flex-wrap items-center gap-x-3 px-5 hover:bg-slate-50 sm:flex-nowrap">
+                  <input type="checkbox" checked={picked.has(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.first_name} ${l.last_name}`} />
+                  <Link to={`/admin/leads/${l.id}`} className="flex min-w-0 flex-1 items-center gap-4 py-4 pr-2">
                     <span className="grid min-w-0 flex-1 gap-x-6 gap-y-2 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                       <span className="min-w-0">
                         <span className="flex items-center gap-2 truncate font-semibold text-navy">{l.status === "new" && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="New" />}{l.first_name} {l.last_name}</span>
@@ -86,9 +141,17 @@ export function LeadsList() {
                       </span>
                     </span>
                     <span className="hidden text-sm text-slate-500 sm:block">{new Date(l.created_at).toLocaleDateString()}</span>
-                    <StatusBadge status={l.status} />
                     <ChevronRight className="size-5 shrink-0 text-slate-400" aria-hidden />
                   </Link>
+                  <span className="flex w-full items-center justify-end gap-2 pb-3 sm:w-auto sm:pb-0">
+                    <select value={l.status} disabled={busy} onChange={(e) => void run(setLeadStatus([l.id], e.target.value as LeadStatus))} aria-label={`Status of ${l.first_name} ${l.last_name}`}
+                      className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-navy capitalize">
+                      {LEAD_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                    <button type="button" disabled={busy} onClick={() => remove([l.id])} aria-label={`Delete ${l.first_name} ${l.last_name}`} className="rounded-lg p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700">
+                      <Trash2 className="size-4" aria-hidden />
+                    </button>
+                  </span>
                 </li>
               ))}
             </ul>

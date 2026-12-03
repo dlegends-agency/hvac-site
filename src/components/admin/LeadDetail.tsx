@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { LeadTimeline } from "./LeadTimeline";
 import { Link } from "react-router-dom";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { getSupabaseBrowser } from "@/lib/supabase";
+import { deleteLeads } from "@/lib/lead-actions";
 import { activePlan } from "@/lib/plans";
 import { LEAD_STATUSES, type Lead, type LeadStatus, type Listing } from "@/lib/types";
 
@@ -33,6 +34,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 
 export function LeadDetail() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [lead, setLead] = useState<Lead | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -100,6 +102,15 @@ export function LeadDetail() {
     if (error) return setMsg("Could not save. Please try again.");
     setLead((l) => (l ? { ...l, ...patch } : l));
     setMsg("Saved.");
+  }
+
+  async function remove() {
+    if (!id || !window.confirm("Permanently delete this lead? This also removes who received it, any unlocks, messages and history. It cannot be undone.")) return;
+    setSaving(true);
+    const result = await deleteLeads([id]);
+    setSaving(false);
+    if (!result.ok) return setMsg(result.text);
+    navigate("/admin/leads");
   }
 
   async function addContractor(listingId: string) {
@@ -206,6 +217,7 @@ export function LeadDetail() {
                     className={`${inputClass} capitalize`}>
                     {LEAD_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
+                  <button type="button" onClick={remove} disabled={saving} className="mt-3 text-sm font-semibold text-red-700 underline disabled:opacity-50">Delete this lead</button>
                 </Panel>
                 <Panel title={`Sent to contractors (${assignments.length})`}>
                   {assignments.length === 0 ? (
