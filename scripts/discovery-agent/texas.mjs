@@ -80,7 +80,7 @@ if (!process.argv.includes("--no-email")) {
   let done = 0;
   await mapConcurrent(rows, 3, async (l) => {
     if (!l.website) return;
-    const site = await withTimeout(readSite(l.website), 60_000).catch(() => null);
+    const site = await withTimeout(readSite(l.website), 150_000).catch(() => null);
     if (++done % 100 === 0) console.log(`  read ${done} websites, ${rows.filter((r) => r.email).length} emails so far`);
     if (site?.ok) { l.email = site.email ?? null; l.services = site.services ?? []; }
   });

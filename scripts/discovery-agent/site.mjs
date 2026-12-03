@@ -2,6 +2,7 @@
 
 import * as cheerio from "cheerio";
 import { bestEmail, collectEmails } from "./email.mjs";
+import { firecrawlConfig, renderPage } from "./firecrawl.mjs";
 import { BOT_NAME, STATES, UA, formatPhone, phoneDigits, sleep } from "./util.mjs";
 
 // ---------------------------------------------------------------- robots.txt
@@ -71,7 +72,7 @@ async function fetchHtml(url) {
     if (!res.ok) return { error: `HTTP ${res.status}` };
     if (!/text\/html|application\/xhtml/i.test(res.headers.get("content-type") ?? "")) return { error: "not an HTML page" };
     const buf = await res.arrayBuffer();
-    return { html: new TextDecoder().decode(buf.slice(0, 1_500_000)), finalUrl: res.url };
+    return { html: new TextDecoder().decode(buf.slice(0, 1_500_000)), finalUrl: res.url || url };
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
@@ -181,15 +182,59 @@ export function extractFromHtml(html) {
   return { title, h1, text, phone, address, emails, ldName: ld?.name ?? null, hasJsonLd: Boolean(ld), services, emergency, score: hvacScore(text, `${title} ${h1}`), contactLink };
 }
 
+/** A refusal (not signed in, forbidden, slow down, legally blocked) is the site's answer: it is never retried another way. */
+const REFUSED = /^HTTP (401|403|429|451)$/;
+
+/** Adds what a second read of the same site found to the first. */
+function merge(page, more) {
+  page.phone ??= more.phone;
+  page.address ??= more.address;
+  page.contactLink ??= more.contactLink;
+  page.emails = [...page.emails, ...more.emails];
+  page.text = `${page.text} ${more.text}`.slice(0, 60_000);
+  const merged = deriveServices(page.text);
+  page.services = merged.services;
+  page.emergency = merged.emergency;
+  page.score = Math.max(page.score, more.score);
+}
+
+/** When phone or email is still missing, reads the home page and the contact page again with Firecrawl (if configured). */
+async function renderMissing(page, base, pages) {
+  const config = firecrawlConfig();
+  if (!config) return false;
+  let rendered = false;
+  for (const link of [base, null]) {
+    if (page.phone && bestEmail(page.emails, base)) break;
+    try {
+      const next = new URL(link ?? page.contactLink ?? "/contact", base);
+      if (next.origin !== new URL(base).origin || (link === null && next.href === base)) continue;
+      if (!(await allowedByRobots(next.href))) continue;
+      const got = await renderPage(next.href, config);
+      if (!got.html) continue;
+      merge(page, extractFromHtml(got.html));
+      if (!pages.includes(next.href)) pages.push(next.href);
+      rendered = true;
+    } catch {
+      // a bad link, or the site cannot be rendered: keep what the plain read found
+    }
+  }
+  return rendered;
+}
+
 /** Visits the homepage (and up to two contact pages when the phone, address or email is missing) and merges what it finds. */
 export async function readSite(url, { politeMs = 800 } = {}) {
   const first = await fetchHtml(url);
   if (first.blocked) return { ok: false, reason: "robots.txt disallows reading this site" };
-  if (!first.html) return { ok: false, reason: first.error ?? "could not be fetched" };
-  const page = extractFromHtml(first.html);
-  const pages = [first.finalUrl ?? url];
-
-  const base = first.finalUrl ?? url;
+  let start = first;
+  if (!first.html) {
+    // The plain read failed for a technical reason (timeout, odd server): a browser-like read may still work.
+    const config = REFUSED.test(first.error ?? "") ? null : firecrawlConfig();
+    start = config ? await renderPage(url, config) : first;
+    if (!start.html) return { ok: false, reason: first.error ?? "could not be fetched" };
+  }
+  const page = extractFromHtml(start.html);
+  const base = start.finalUrl || url;
+  const pages = [base];
   const missing = () => !page.phone || !page.address || !bestEmail(page.emails, base);
   if (missing()) {
     // The contact link on the page first, then the usual contact page addresses. Same site only, and never more than two extra pages.
@@ -218,5 +263,6 @@ export async function readSite(url, { politeMs = 800 } = {}) {
       }
     }
   }
-  return { ok: true, pages, email: bestEmail(page.emails, base), ...page };
+  const rendered = await renderMissing(page, base, pages);
+  return { ok: true, pages, rendered, email: bestEmail(page.emails, base), ...page };
 }
