@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "discover": "node scripts/discovery-agent/index.mjs",
+    "firecrawl:test": "node scripts/discovery-agent/test-firecrawl.mjs",
     "discover:test": "node scripts/discovery-agent/test.mjs",
     "permits": "node scripts/permits/index.mjs",
     "test:opportunity-email": "node --import ./scripts/ts-resolve.mjs scripts/test-opportunity-email.mjs",

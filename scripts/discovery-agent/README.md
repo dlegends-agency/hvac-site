@@ -100,3 +100,11 @@ SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/discovery-agent/inde
 ### Verification
 
 - Run: `npm run discover:test`
+
+## Firecrawl (optional)
+
+`firecrawl.mjs` reads a business website again with a [Firecrawl](https://github.com/firecrawl/firecrawl) v2 API when the plain read
+failed or found no phone or email (usually a page built with JavaScript). Off unless `FIRECRAWL_API_KEY` (cloud) or `FIRECRAWL_API_URL`
+(self-hosted, or `firecrawl-local serve` on `http://localhost:3002`) is set; `FIRECRAWL_MAX_PAGES` (default 200) caps one run.
+robots.txt is checked first, and a site that answers 401, 403, 429 or 451 is left alone. Permits, bids and vendor files come from
+official data feeds and do not use it. Test: `npm run firecrawl:test`.
