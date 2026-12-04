@@ -74,7 +74,7 @@ async function fetchHtml(url) {
     const buf = await res.arrayBuffer();
     return { html: new TextDecoder().decode(buf.slice(0, 1_500_000)), finalUrl: res.url || url };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : String(e) };
+    return { error: e instanceof Error ? e.message : String(e), noSite: e?.cause?.code === "ENOTFOUND" };
   }
 }
 
@@ -184,6 +184,8 @@ export function extractFromHtml(html) {
 
 /** A refusal (not signed in, forbidden, slow down, legally blocked) is the site's answer: it is never retried another way. */
 const REFUSED = /^HTTP (401|403|429|451)$/;
+/** The page is not there, so a second way of reading it would only spend a credit. */
+const GONE = /^HTTP (404|410)$/;
 
 /** Adds what a second read of the same site found to the first. */
 function merge(page, more) {
@@ -228,7 +230,7 @@ export async function readSite(url, { politeMs = 800 } = {}) {
   let start = first;
   if (!first.html) {
     // The plain read failed for a technical reason (timeout, odd server): a browser-like read may still work.
-    const config = REFUSED.test(first.error ?? "") ? null : firecrawlConfig();
+    const config = first.noSite || REFUSED.test(first.error ?? "") || GONE.test(first.error ?? "") ? null : firecrawlConfig();
     start = config ? await renderPage(url, config) : first;
     if (!start.html) return { ok: false, reason: first.error ?? "could not be fetched" };
   }

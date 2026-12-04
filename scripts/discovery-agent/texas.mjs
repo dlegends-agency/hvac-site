@@ -12,6 +12,7 @@ if (!process.env.GOOGLE_PLACES_API_KEY && existsSync(".env")) {
 }
 import { findGoogle } from "./sources.mjs";
 import { readSite } from "./site.mjs";
+import { firecrawlSummary } from "./firecrawl.mjs";
 import { hostOf, mapConcurrent, phoneDigits } from "./util.mjs";
 
 // Largest Texas metros and cities first, so --cities N takes the biggest N.
@@ -32,6 +33,7 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeo
 
 const key = process.env.GOOGLE_PLACES_API_KEY;
 if (!key) { console.error("Set GOOGLE_PLACES_API_KEY (Google Cloud > Places API (New), billing enabled)."); process.exit(1); }
+process.on("exit", () => console.log(firecrawlSummary()));
 
 const cities = TEXAS_CITIES.slice(0, Number(arg("cities", TEXAS_CITIES.length)));
 const queries = arg("queries", "HVAC contractor").split(",").map((s) => s.trim()).filter(Boolean);
