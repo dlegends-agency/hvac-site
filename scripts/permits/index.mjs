@@ -12,6 +12,7 @@
 // Saving needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. The same permit is never saved twice, and anything that is not HVAC is removed.
 
 import { createClient } from "@supabase/supabase-js";
+import { firecrawlSummary } from "../discovery-agent/firecrawl.mjs";
 import { SOURCES } from "./sources.mjs";
 import { digits10, enrichPermits, isCompletePerson, keepComplete, makeSearch, NO_CONTRACTOR_SOURCES, plainCompany } from "./contacts.mjs";
 
@@ -27,6 +28,9 @@ const skipEmails = process.argv.includes("--no-emails");
 const cities = (arg("cities") ?? Object.keys(SOURCES).join(",")).split(",").map((c) => c.trim().toLowerCase()).filter(Boolean);
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 const sb = SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
+
+// Printed however the run ends.
+process.on("exit", () => console.log(firecrawlSummary()));
 
 const all = [];
 for (const key of cities) {

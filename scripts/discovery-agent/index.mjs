@@ -6,6 +6,7 @@
 
 import { runBackfill, runJob } from "./agent.mjs";
 import { buildKnown, createMemoryDb, createSupabaseDb } from "./db.mjs";
+import { firecrawlSummary } from "./firecrawl.mjs";
 import { isDue } from "./util.mjs";
 
 function arg(name) {
@@ -16,6 +17,8 @@ const flag = (name) => process.argv.includes(`--${name}`);
 
 const env = process.env;
 const log = (m) => console.log(m);
+// Printed however the run ends.
+process.on("exit", () => log(firecrawlSummary()));
 
 if (flag("dry-run")) {
   const location = arg("location");

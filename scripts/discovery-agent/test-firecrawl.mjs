@@ -1,6 +1,6 @@
 // Offline test of the optional Firecrawl fallback: off by default, only for missing details, robots.txt and refusals respected, page cap.
 import assert from "node:assert/strict";
-import { firecrawlConfig, renderPage, resetFirecrawlBudget } from "./firecrawl.mjs";
+import { firecrawlConfig, firecrawlSummary, renderPage, resetFirecrawlBudget } from "./firecrawl.mjs";
 import { readSite } from "./site.mjs";
 
 assert.equal(firecrawlConfig({}), null);
@@ -43,6 +43,17 @@ assert.equal(calls.length, 0, "no credits spent when the plain read found everyt
 assert.equal((await readSite("https://no.test/", { politeMs: 0 })).ok, false);
 assert.equal((await readSite("https://robots.test/", { politeMs: 0 })).ok, false);
 assert.equal(calls.length, 0, "a refusal or robots.txt is never worked around");
+assert.equal((await readSite("https://gone.test/", { politeMs: 0 })).ok, false);
+const mocked = globalThis.fetch;
+globalThis.fetch = async (url, init) => { if (String(url).startsWith("https://nodns.test")) throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ENOTFOUND" } }); return mocked(url, init); };
+assert.equal((await readSite("https://nodns.test/", { politeMs: 0 })).reason, "fetch failed");
+globalThis.fetch = mocked;
+assert.equal(calls.length, 0, "no credits spent on an address that does not exist");
+
+const env = { FIRECRAWL_API_KEY: "fc-secret" };
+resetFirecrawlBudget();
+assert.match(firecrawlSummary({}), /off/);
+assert.match(firecrawlSummary(env), /0 pages sent/);
 
 resetFirecrawlBudget();
 const config = { url: "https://fc.test", key: null, max: 1 };
@@ -54,4 +65,7 @@ const broke = async () => { asked++; return new Response("pay", { status: 402 })
 await renderPage("https://js.test/", { ...config, max: 10 }, broke);
 await renderPage("https://js.test/", { ...config, max: 10 }, broke);
 assert.equal(asked, 1, "out of credits stops the run's requests");
+const summary = firecrawlSummary(env);
+assert.match(summary, /1 pages sent, 0 read, 1 not read \(last problem: Firecrawl HTTP 402\)\. Stopped early/);
+assert.doesNotMatch(summary, /fc-secret/);
 console.log("Firecrawl fallback tests passed");
