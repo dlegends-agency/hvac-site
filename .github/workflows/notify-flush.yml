@@ -33,3 +33,17 @@ jobs:
           echo "HTTP $status: $(cat /tmp/out.json 2>/dev/null)"
           # 501 means email is not configured on the site yet; that is not a failure of this job.
           if [ "$status" != "200" ] && [ "$status" != "501" ]; then exit 1; fi
+      - name: Ask the site to send due review requests and campaigns
+        env:
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$NOTIFY_SECRET" ] || [ -z "$SITE_URL" ]; then exit 0; fi
+          # A batch is 20 messages; keep going while the site says there may be more.
+          for i in 1 2 3 4 5 6; do
+            status=$(curl -sS -o /tmp/reviews.json -w "%{http_code}" -X POST -H "X-Notify-Secret: $NOTIFY_SECRET" "${SITE_URL%/}/api/reviews/send" || true)
+            echo "HTTP $status: $(cat /tmp/reviews.json 2>/dev/null)"
+            if [ "$status" = "501" ]; then exit 0; fi
+            if [ "$status" != "200" ]; then exit 1; fi
+            if ! grep -q '"more":true' /tmp/reviews.json; then break; fi
+          done

@@ -34,6 +34,36 @@ export function parseRating(data: unknown): Rating | null {
   return { rating: Math.round(d.rating * 10) / 10, count, url };
 }
 
+export interface Review {
+  author: string;
+  authorUrl: string | null;
+  authorPhoto: string | null;
+  rating: number;
+  text: string;
+  /** As Google writes it, for example "2 weeks ago". */
+  when: string;
+  url: string | null;
+}
+
+const googleUrl = (v: unknown): string | null => (typeof v === "string" && /^https:\/\/([a-z0-9-]+\.)*(google\.com|googleusercontent\.com)\//i.test(v) ? v : null);
+
+/** Up to five reviews from a Place Details response, in Google's own order. Google gives no more than five. */
+export function parseReviews(data: unknown): Review[] {
+  type Raw = { rating?: unknown; text?: { text?: unknown }; originalText?: { text?: unknown }; relativePublishTimeDescription?: unknown; googleMapsUri?: unknown; authorAttribution?: { displayName?: unknown; uri?: unknown; photoUri?: unknown } };
+  const list = (data as { reviews?: Raw[] } | null)?.reviews;
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 5).flatMap((r) => {
+    const author = r.authorAttribution?.displayName;
+    if (typeof author !== "string" || !author || typeof r.rating !== "number" || !(r.rating >= 1 && r.rating <= 5)) return [];
+    const text = r.text?.text ?? r.originalText?.text;
+    return [{
+      author: author.slice(0, 100), authorUrl: googleUrl(r.authorAttribution?.uri), authorPhoto: googleUrl(r.authorAttribution?.photoUri),
+      rating: Math.round(r.rating), text: typeof text === "string" ? text.slice(0, 5000) : "",
+      when: typeof r.relativePublishTimeDescription === "string" ? r.relativePublishTimeDescription.slice(0, 60) : "", url: googleUrl(r.googleMapsUri),
+    }];
+  });
+}
+
 /** Same rule as the site: a paid plan counts only until plan_until. */
 export function isPaidNow(listing: { plan?: string | null; plan_until?: string | null }, now = Date.now()): boolean {
   if (!listing.plan || listing.plan === "free") return false;
@@ -94,12 +124,15 @@ export async function photoUri(env: Env, name: string): Promise<string | null> {
   return typeof uri === "string" && /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|ggpht\.com|google\.com)\//i.test(uri) ? uri : null;
 }
 
-/** Rating, opening hours and the first photo's name in one Place Details request (one billed call). Nothing is stored. */
-export async function placeLive(env: Env, placeId: string): Promise<{ rating: Rating | null; hours: LiveHours | null; photo: LivePhoto | null }> {
+/**
+ * Rating, opening hours and the first photo's name in one Place Details request (one billed call). Nothing is stored.
+ * Reviews are asked for only where they are shown, because Google charges more for a request that includes them.
+ */
+export async function placeLive(env: Env, placeId: string, withReviews = false): Promise<{ rating: Rating | null; hours: LiveHours | null; photo: LivePhoto | null; reviews?: Review[] }> {
   const res = await fetch(`${BASE}/places/${encodeURIComponent(placeId)}`, {
-    headers: { "X-Goog-Api-Key": env.GOOGLE_PLACES_API_KEY ?? "", "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,regularOpeningHours,photos" },
+    headers: { "X-Goog-Api-Key": env.GOOGLE_PLACES_API_KEY ?? "", "X-Goog-FieldMask": `rating,userRatingCount,googleMapsUri,regularOpeningHours,photos${withReviews ? ",reviews" : ""}` },
   });
   if (!res.ok) throw new Error(`Places details ${res.status}`);
   const data = await res.json();
-  return { rating: parseRating(data), hours: parseHours(data), photo: parsePhoto(data) };
+  return { rating: parseRating(data), hours: parseHours(data), photo: parsePhoto(data), ...(withReviews ? { reviews: parseReviews(data) } : {}) };
 }

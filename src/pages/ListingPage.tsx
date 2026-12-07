@@ -1,22 +1,20 @@
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Globe, Mail, MapPin, Phone, Siren, ThumbsUp } from "lucide-react";
+import { ArrowLeft, Globe, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { Header } from "@/components/Header";
 import { ShareListing } from "@/components/contractor/ShareListing";
 import { Footer } from "@/components/Footer";
-import { FeaturedRecommendation } from "@/components/directory/FeaturedRecommendation";
 import { OpenNow } from "@/components/directory/Hours";
 import { ListingSidebar } from "@/components/directory/ListingSidebar";
 import { telHref } from "@/components/directory/ListingCard";
 import { FeaturedBadge, GoogleReviews, LicenseBadge, VerifiedBadge } from "@/components/directory/Rating";
-import { Recommendations } from "@/components/directory/Recommendations";
+import { GoogleReviewList } from "@/components/directory/GoogleReviewList";
 import { SimilarBusinesses } from "@/components/directory/SimilarBusinesses";
 import { DAYS, cleanHours } from "@/lib/hours";
 import { buttonClass } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { safeUrl, usePublishedListing } from "@/lib/directory";
 import { imageUrl } from "@/lib/listing-images";
-import { useListingRecommendations } from "@/lib/recommendations";
 import { useGooglePhoto } from "@/lib/use-google-photo";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { trackListing } from "@/lib/track-listing";
@@ -62,7 +60,6 @@ export default function ListingPage() {
   const website = safeUrl(l?.website);
   const cover = imageUrl(l?.cover_image_path);
   const avatar = imageUrl(l?.avatar_path);
-  const recommendations = useListingRecommendations(l?.id);
   // Without an uploaded profile picture, a paid listing connected to Google shows its Google photo.
   const googlePhoto = useGooglePhoto(l, !avatar);
   const picture = avatar ?? googlePhoto?.src ?? null;
@@ -123,11 +120,8 @@ export default function ListingPage() {
                     <Globe className="size-4" aria-hidden /> Website
                   </a>
                 )}
-                <a href="#recommendations" className={buttonClass("secondary")}><ThumbsUp className="size-4" aria-hidden /> Recommend</a>
                 <ShareListing slug={l.slug} name={l.business_name} label="Share" visitor className={buttonClass("secondary")} />
               </div>
-
-              <FeaturedRecommendation listing={l} items={recommendations} />
 
               {l.description && (
                 <section className="mt-8">
@@ -150,7 +144,7 @@ export default function ListingPage() {
                   <p className="mt-2 text-slate-700">{l.service_areas}</p>
                 </section>
               )}
-              <Recommendations listing={l} items={recommendations} />
+              <GoogleReviewList listing={l} />
               <SimilarBusinesses listing={l} />
 
               <p className="mt-8 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">

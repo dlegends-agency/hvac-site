@@ -36,13 +36,13 @@ export const plans: Plan[] = [
     blurb: "Get listed and see what is out there.",
     features: [
       "Directory listing with your business name, phone number and address",
-      "About us, an emergency-service label, license badge and customer recommendations",
+      "About us, an emergency-service label, and license badge",
       "One Leads page with customer requests, building permits and government bids near you",
       "See a customer's first name and the problem; permits and bids show a short preview",
       "Save leads to My Leads and track your projects and bids",
       `Unlock the full details: $${unlockPrice.lead.free} per customer request, $${unlockPrice.permit.free} per permit, $${unlockPrice.bid.free} per government bid`,
     ],
-    locked: ["Customer's full name", "List of services, service areas, opening hours and photos", "Verified by Texas HVAC Network badge", "Google star rating and reviews"],
+    locked: ["Customer's full name", "List of services, service areas, opening hours and photos", "Verified by Texas HVAC Network badge", "Google star rating and reviews", "Automated review requests and customer campaigns"],
   },
   {
     id: "featured",
@@ -56,7 +56,8 @@ export const plans: Plan[] = [
       "Featured badge and placement above free listings",
       "Services, service areas, website and email shown on your directory listing",
       "Opening hours with an \"Open now\" label, photos and the Verified by Texas HVAC Network badge",
-      "Feature one recommendation and connect your Google reviews",
+      "Connect Google to show your real star rating and reviews",
+      "Automated Google review requests and email and text campaigns to your customers",
       "Customer requests are sent to paid listings first",
       `Unlock for half price: $${unlockPrice.lead.paid} per customer request, $${unlockPrice.permit.paid} per permit, $${unlockPrice.bid.paid} per government bid`,
     ],
@@ -101,15 +102,15 @@ export const pricingFaq: { question: string; answer: string }[] = [
   },
   {
     question: "What does the Free plan show about my business?",
-    answer: "Your business name, phone number, address, license number (if you add one), your About us, an emergency-service label if you offer it, and any customer recommendations you choose to show. Your list of services, service areas, opening hours, photos, website, email and Google star rating are only shown on the directory for paid (Featured) listings.",
+    answer: "Your business name, phone number, address, license number (if you add one), your About us, and an emergency-service label if you offer it. Your list of services, service areas, opening hours, photos, website, email, Google star rating and Google reviews are only shown on the directory for paid (Featured) listings.",
   },
   {
     question: "What do the badges mean?",
     answer: "\"Verified by Texas HVAC Network\" means you have a Featured plan and we confirmed that you manage the listing when we approved your claim. It does not mean we checked your licensing, insurance or work. \"License no. provided\" means you gave us a license number. It changes to \"License verified\" after we check the number with the state.",
   },
   {
-    question: "How do recommendations work?",
-    answer: "Customers write a recommendation on your listing page. It is saved, and you decide in your dashboard whether to show it. You cannot edit what a customer wrote, and your page says that the business chooses which recommendations to show. On the Featured plan you can feature one recommendation above About us. When email sending is set up, customers also confirm their email address, and the recommendation is marked \"Email confirmed\". We cannot confirm that the work was done.",
+    question: "How do Google reviews and review requests work?",
+    answer: "On the Featured plan you connect your Google listing, and your page shows your Google rating, review count and up to five reviews exactly as Google provides them. You cannot choose or edit them. You can also ask your own customers for a Google review by email or text, automatically after you mark a project completed, and send them offers. Customers can opt out at any time, and text messages go only to customers who agreed to receive them. Monthly sending limits apply.",
   },
   {
     question: "Is Featured placement advertising?",
