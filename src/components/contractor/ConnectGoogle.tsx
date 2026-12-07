@@ -44,7 +44,7 @@ export function ConnectGoogle({ listing, reload }: { listing: Listing; reload: (
       {connected ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-sm font-medium text-slate-800">
-            <CheckCircle2 className="size-5 text-green-600" aria-hidden /> Connected to your Google listing. Your star rating and review count show on your listing page.
+            <CheckCircle2 className="size-5 text-green-600" aria-hidden /> Connected to your Google listing. Your star rating and reviews show on your listing page.
           </p>
           <Button variant="secondary" onClick={() => link(null)} disabled={busy !== null} className="!rounded-full !px-4 !py-1.5 text-sm">
             {busy === "unlink" && <Loader2 className="size-4 animate-spin" aria-hidden />} Disconnect

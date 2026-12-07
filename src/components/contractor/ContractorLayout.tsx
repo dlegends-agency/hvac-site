@@ -1,7 +1,7 @@
 import { ShareListing } from "./ShareListing";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { BarChart3, BookmarkCheck, ChevronDown, ClipboardList, CreditCard, ExternalLink, FileCheck2, LayoutDashboard, Loader2, LogOut, MessageSquare, Search, Settings, Sparkles, ThumbsUp, UserCog, Users } from "lucide-react";
+import { BarChart3, BookmarkCheck, ChevronDown, ClipboardList, CreditCard, ExternalLink, FileCheck2, LayoutDashboard, Loader2, LogOut, MessageSquare, Search, Send, Settings, Sparkles, Star, UserCog, Users } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { planName } from "@/config/pricing";
 import { activePlan } from "@/lib/plans";
@@ -48,7 +48,8 @@ const groups: { title: string; items: NavItem[] }[] = [
     title: "My business",
     items: [
       { href: "/contractor/business", label: "Company Profile", icon: UserCog },
-      { href: "/contractor/recommendations", label: "Recommendations", icon: ThumbsUp },
+      { href: "/contractor/reviews", label: "Google Reviews", icon: Star },
+      { href: "/contractor/customers", label: "Review Requests", icon: Send },
       { href: "/contractor/billing", label: "Subscription & Billing", icon: CreditCard },
     ],
   },

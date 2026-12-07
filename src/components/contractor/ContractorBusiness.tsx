@@ -197,7 +197,7 @@ function BusinessForm({ listing, reload }: { listing: Listing; reload: () => Pro
 
           <Panel title="Google reviews">
             <p className="text-sm text-slate-600">
-              Show your Google star rating and review count on your listing and in the directory, taken live from Google. You don&apos;t type anything in. We search Google using your business name, city and state, so make sure those are right and saved first.
+              Show your Google star rating and reviews on your listing, taken live from Google. You don&apos;t type anything in. We search Google using your business name, city and state, so make sure those are right and saved first.
             </p>
             <ConnectGoogle listing={listing} reload={reload} />
           </Panel>
@@ -210,7 +210,7 @@ function BusinessForm({ listing, reload }: { listing: Listing; reload: () => Pro
           <LockedPanel title="Photos">Add a profile picture and a cover photo to your listing page.</LockedPanel>
           <LockedPanel title="Opening hours">Show when you are open, with an &quot;Open now&quot; label.</LockedPanel>
           <LockedPanel title="Verified by Texas HVAC Network badge">Featured listings with a confirmed owner get a Verified badge on the listing and in the directory.</LockedPanel>
-          <LockedPanel title="Google reviews">Connect your Google listing to show your star rating and review count.</LockedPanel>
+          <LockedPanel title="Google reviews">Connect your Google listing to show your star rating and reviews.</LockedPanel>
         </>
       )}
 

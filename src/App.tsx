@@ -57,7 +57,8 @@ const ContractorAnalytics = lazy(() => import("@/components/contractor/Contracto
 const ContractorBusiness = lazy(() => import("@/components/contractor/ContractorBusiness"));
 const ContractorBilling = lazy(() => import("@/components/contractor/ContractorBilling"));
 const ContractorAccount = lazy(() => import("@/components/contractor/ContractorAccount"));
-const ContractorRecommendations = lazy(() => import("@/components/contractor/ContractorRecommendations"));
+const ContractorReviews = lazy(() => import("@/components/contractor/ContractorReviews"));
+const ContractorCustomers = lazy(() => import("@/components/contractor/ContractorCustomers"));
 const ClaimsAdmin = lazy(() => import("@/components/admin/ClaimsAdmin").then((m) => ({ default: m.ClaimsAdmin })));
 const OpportunityMatches = lazy(() => import("@/components/admin/OpportunityMatches").then((m) => ({ default: m.OpportunityMatches })));
 const VendorsAdmin = lazy(() => import("@/components/admin/VendorsAdmin").then((m) => ({ default: m.VendorsAdmin })));
@@ -111,7 +112,9 @@ export default function App() {
             <Route path="messages" element={<ContractorMessages />} />
             <Route path="opportunities" element={<Navigate to="/contractor/leads" replace />} />
             <Route path="business" element={<ContractorBusiness />} />
-            <Route path="recommendations" element={<ContractorRecommendations />} />
+            <Route path="reviews" element={<ContractorReviews />} />
+            <Route path="customers" element={<ContractorCustomers />} />
+            <Route path="recommendations" element={<Navigate to="/contractor/reviews" replace />} />
             <Route path="profile" element={<Navigate to="/contractor/business" replace />} />
             <Route path="billing" element={<ContractorBilling />} />
             <Route path="account" element={<ContractorAccount />} />

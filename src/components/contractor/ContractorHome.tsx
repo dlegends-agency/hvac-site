@@ -5,9 +5,8 @@ import { ArrowRight, Bookmark, BookmarkCheck, Briefcase, Building2, Check, Circl
 import { PageTitle, Panel } from "@/components/admin/widgets";
 import { inputClass } from "@/components/ui/Field";
 import { planName } from "@/config/pricing";
-import { useLiveQuery, useNow } from "@/lib/admin-hooks";
+import { useNow } from "@/lib/admin-hooks";
 import { activePlan } from "@/lib/plans";
-import { getSupabaseBrowser } from "@/lib/supabase";
 import type { Listing } from "@/lib/types";
 import { PerformancePanel } from "./PerformancePanel";
 import { ClaimListing } from "./ClaimListing";
@@ -65,7 +64,6 @@ function Ring({ percent }: { percent: number }) {
 function Dashboard({ listing }: { listing: Listing }) {
   const hub = useLeadHub(listing);
   const projects = useProjects(true);
-  const recs = useLiveQuery<{ status: string }[]>([], () => getSupabaseBrowser().rpc("my_recommendations"), { key: "home-recommendations", intervalMs: 120_000 });
   const now = useNow(60_000);
   const [tab, setTab] = useState<Tab>("all");
   const [q, setQ] = useState("");
@@ -86,7 +84,6 @@ function Dashboard({ listing }: { listing: Listing }) {
   const unlockedMine = pipeline.filter((r) => byKey.get(`${r.kind}:${r.item_id}`)?.unlocked).length;
   const fresh = items.filter((i) => i.when && now - new Date(i.when.length === 10 ? `${i.when}T12:00:00Z` : i.when).getTime() < 7 * DAY).length;
   const newRequests = (hub.leads ?? []).filter((l) => l.contractor_status === "new").length;
-  const recsWaiting = recs.error ? 0 : recs.data.filter((r) => r.status === "pending").length;
   const readyToStart = saved.filter((r) => byKey.get(`${r.kind}:${r.item_id}`)?.unlocked).length;
 
   const core = [
@@ -111,8 +108,6 @@ function Dashboard({ listing }: { listing: Listing }) {
     step = { title: "Your listing is waiting for review", body: "We publish listings after a quick review. Customer requests go only to published listings.", to: "/contractor/business", cta: "Check details" };
   } else if (newRequests > 0) {
     step = { title: `${newRequests} new customer ${newRequests === 1 ? "request is" : "requests are"} waiting`, body: "Reply fast: the first contractor to answer usually wins the job.", to: "/contractor/leads?type=lead", cta: "Open requests" };
-  } else if (recsWaiting > 0) {
-    step = { title: `${recsWaiting} customer ${recsWaiting === 1 ? "recommendation is" : "recommendations are"} waiting`, body: "Choose which ones to show on your listing.", to: "/contractor/recommendations", cta: "Review" };
   } else if (toConvert > 0) {
     step = { title: `${toConvert} accepted ${toConvert === 1 ? "offer is" : "offers are"} ready to become ${toConvert === 1 ? "a project" : "projects"}`, body: "Convert it and the customer details, notes and history move across for you.", to: "/contractor/my-leads", cta: "Convert to project" };
   } else if (readyToStart > 0) {
@@ -295,13 +290,6 @@ function Dashboard({ listing }: { listing: Listing }) {
             </div>
             {plan === "free" && <p className="mt-3 text-xs text-slate-500">The assistant is part of <Link to="/contractor/billing" className="font-semibold text-primary underline">Featured</Link> and Premium.</p>}
           </section>
-
-          {recsWaiting > 0 && (
-            <Link to="/contractor/recommendations" className="flex items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 hover:bg-amber-100">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-amber-500 font-bold text-white">{recsWaiting}</span>
-              <span className="text-sm font-semibold text-navy">Customer {recsWaiting === 1 ? "recommendation" : "recommendations"} waiting</span>
-            </Link>
-          )}
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="plan-card">
             <h2 id="plan-card" className="flex items-center gap-2 font-bold text-navy"><Briefcase className="size-5 text-primary" aria-hidden /> {planName(plan)} plan</h2>

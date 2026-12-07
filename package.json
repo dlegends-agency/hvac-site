@@ -22,6 +22,7 @@
     "test:campaign": "node --import ./scripts/ts-resolve.mjs scripts/test-campaign.mjs",
     "test:create-user": "node --import ./scripts/ts-resolve.mjs scripts/test-create-user.mjs",
     "test:ga": "node --import ./scripts/ts-resolve.mjs scripts/test-ga.mjs",
+    "test:reviews": "node --import ./scripts/ts-resolve.mjs scripts/test-reviews.mjs",
     "test:stripe": "node scripts/test-stripe.mjs",
     "test:google": "node --import ./scripts/ts-resolve.mjs scripts/test-google.mjs",
     "test:notify": "node --import ./scripts/ts-resolve.mjs scripts/test-notify.mjs",
