@@ -9,6 +9,8 @@ import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
 import type { Listing } from "@/lib/types";
 
 const SHOWN = 8;
+/** How many free listings each day's picks are chosen from. */
+const POOL = 60;
 
 /** Paid listings first, one business per city where possible so the homepage isn't all one town. */
 function pick(all: Listing[]): Listing[] {
@@ -23,19 +25,36 @@ function pick(all: Listing[]): Listing[] {
   return sortByPlan([...new Set([...varied, ...ranked])].slice(0, SHOWN));
 }
 
-/** Asks for a few businesses only, so the homepage doesn't download the whole directory. */
+/** Today's date in Texas as a day number, so the picks change at Texas midnight and are the same for every visitor that day. */
+const texasDay = () => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date())) / 86_400_000;
+
+/**
+ * Asks for a few businesses only, so the homepage doesn't download the whole directory. Free spots come from a block of the
+ * directory that moves each day. It is read in id order: ids are random, so a block is a mix of names rather than one letter.
+ */
+async function fetchHomeListings(): Promise<Listing[]> {
+  const listings = () => getSupabaseBrowser().from("listings");
+  const day = texasDay();
+  const [paid, total] = await Promise.all([
+    listings().select("*").eq("status", "published").neq("plan", "free").order("id").limit(100),
+    listings().select("id", { count: "exact", head: true }).eq("status", "published").not("description", "is", null).not("phone", "is", null),
+  ]);
+  const from = Math.min((day * POOL) % Math.max(1, total.count ?? 0), Math.max(0, (total.count ?? 0) - POOL));
+  const free = await listings().select("*").eq("status", "published").not("description", "is", null).not("phone", "is", null).order("id").range(from, from + POOL - 1);
+  // Paid businesses take turns at the front when there are more of them than spots.
+  const featured = (paid.data as Listing[] | null) ?? [];
+  const turn = featured.length ? day % featured.length : 0;
+  const rows = [...featured.slice(turn), ...featured.slice(0, turn), ...((free.data as Listing[] | null) ?? [])];
+  return pick(rows.map(publicView));
+}
+
 function useHomeListings() {
   const [listings, setListings] = useState<Listing[]>([]);
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let cancelled = false;
-    const published = () => getSupabaseBrowser().from("listings").select("*").eq("status", "published");
-    void Promise.all([
-      published().neq("plan", "free").limit(24),
-      published().not("description", "is", null).not("phone", "is", null).order("business_name").limit(60),
-    ]).then((results) => {
-      const rows = results.flatMap((r) => (r.data as Listing[] | null) ?? []);
-      if (!cancelled) setListings(pick(rows.map(publicView)));
+    void fetchHomeListings().then((picked) => {
+      if (!cancelled) setListings(picked);
     });
     return () => {
       cancelled = true;
