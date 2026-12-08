@@ -28,9 +28,9 @@ export default function HomePage() {
       <Header />
       <main>
         <HeroSection />
+        <LocalContractors />
         <LeadSection />
         <ServiceGrid />
-        <LocalContractors />
         <DirectoryPromo />
         <HowItWorks />
         <BenefitsSection />
