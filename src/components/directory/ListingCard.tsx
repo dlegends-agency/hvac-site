@@ -42,7 +42,7 @@ export function ListingCard({ listing, placement = "directory" }: { listing: Lis
           {listing.services.length > 4 && <li className="px-1 text-xs text-slate-500">+{listing.services.length - 4} more</li>}
         </ul>
       )}
-      <div className="mt-4 flex flex-1 items-end justify-between gap-3">
+      <div className="mt-4 flex flex-1 flex-wrap content-end items-end justify-between gap-x-3 gap-y-1 whitespace-nowrap">
         <Link to={`/directory/${listing.slug}`} className="text-sm font-semibold text-primary">View details →</Link>
         {listing.phone && (
           <a href={telHref(listing.phone)} onClick={() => trackListing(listing.slug, "call", placement)} className="inline-flex items-center gap-1.5 text-sm font-medium text-navy">
