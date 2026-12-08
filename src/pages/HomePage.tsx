@@ -10,6 +10,7 @@ import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { DirectoryPromo } from "@/components/sections/DirectoryPromo";
+import { LocalContractors } from "@/components/sections/LocalContractors";
 import { siteConfig } from "@/config/site";
 import { faqs } from "@/config/faq";
 import { faqLd, webPageLd } from "@/lib/schema";
@@ -29,6 +30,7 @@ export default function HomePage() {
         <HeroSection />
         <LeadSection />
         <ServiceGrid />
+        <LocalContractors />
         <DirectoryPromo />
         <HowItWorks />
         <BenefitsSection />
