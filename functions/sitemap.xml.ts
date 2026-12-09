@@ -39,6 +39,7 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
 
   const urls = [
     `<url><loc>${site}/</loc><changefreq>monthly</changefreq><priority>1</priority></url>`,
+    `<url><loc>${site}/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
     `<url><loc>${site}/blog</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${site}/directory</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${site}/directory/add</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>`,
