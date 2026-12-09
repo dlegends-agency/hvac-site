@@ -52,8 +52,9 @@ export function Footer() {
           <nav aria-label="Company">
             <h2 className={col}>Company</h2>
             <ul className={list}>
-              <li><Link to="/#how-it-works" className="hover:text-white">How It Works</Link></li>
-              <li><Link to="/#faq" className="hover:text-white">FAQ</Link></li>
+              <li><Link to="/about" className="hover:text-white">About Us</Link></li>
+              <li><Link to="/about#how-it-works" className="hover:text-white">How It Works</Link></li>
+              <li><Link to="/about#faq" className="hover:text-white">FAQ</Link></li>
               <li><Link to="/directory" className="hover:text-white">Contractor Directory</Link></li>
               <li><Link to="/directory/add" className="hover:text-white">List Your Business</Link></li>
               <li><Link to="/pricing" className="hover:text-white">Pricing for Contractors</Link></li>

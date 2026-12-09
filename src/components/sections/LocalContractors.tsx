@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ListingCard } from "@/components/directory/ListingCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { buttonClass } from "@/components/ui/Button";
+import { texasDay } from "@/lib/directory-map";
 import { publicView, sortByPlan } from "@/lib/plans";
 import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
 import type { Listing } from "@/lib/types";
@@ -24,9 +25,6 @@ function pick(all: Listing[]): Listing[] {
   });
   return sortByPlan([...new Set([...varied, ...ranked])].slice(0, SHOWN));
 }
-
-/** Today's date in Texas as a day number, so the picks change at Texas midnight and are the same for every visitor that day. */
-const texasDay = () => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date())) / 86_400_000;
 
 /**
  * Asks for a few businesses only, so the homepage doesn't download the whole directory. Free spots come from a block of the

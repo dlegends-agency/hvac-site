@@ -21,7 +21,8 @@ Shared non-visual logic: Supabase client and data hooks, domain types, plan enti
 - `admin-hooks.ts`: `useLeads`, `usePageViews`, `useLiveQuery`, `useNow`, `useCountUp`, `countBy`, `dailyCounts`.
 - `submit-lead.ts`: `submitLead`, `SubmitResult`.
 - `lead-schema.ts`: `leadSchema`, `LeadFormValues`, `stepFields`, `stepTitles`.
-- `lead-events.ts`: `LEAD_FORM_ID`, `openLeadForm`, `onPreselectIssue`.
+- `lead-events.ts`: `LEAD_FORM_ID`, `openLeadForm` (opens the page's `LeadPopup` when there is one, else scrolls to the form), `onOpenLeadPopup`, `onPreselectIssue`.
+- `directory-map.ts`: `useMapPoints` (calls `directory_map()`), `fetchListingsByIds`, `texasDay`.
 - `use-page-meta.ts`: `usePageMeta`; `seo-store.ts`: `recordSeo`, `takeSeo`, `SeoMeta`.
 - `schema.ts`: `absolute`, `breadcrumbLd`, `faqLd`, `webPageLd`, `Crumb`.
 - `reveal.ts`: `reveal`, `delay`.

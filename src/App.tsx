@@ -5,6 +5,7 @@ import { PageViewTracker } from "@/components/PageViewTracker";
 import { ScrollManager } from "@/components/ScrollManager";
 import { RevealManager } from "@/components/RevealManager";
 import HomePage from "@/pages/HomePage";
+import AboutPage from "@/pages/AboutPage";
 import BlogIndexPage from "@/pages/BlogIndexPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import NotFoundPage from "@/pages/NotFoundPage";
@@ -81,6 +82,8 @@ export default function App() {
       <Suspense fallback={<p className="p-8 text-slate-600">Loading…</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/home-map" element={<Navigate to="/" replace />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           {locations.map((l) => <Route key={l.slug} path={l.path} element={<LocationPage slug={l.slug} />} />)}

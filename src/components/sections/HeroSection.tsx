@@ -38,7 +38,7 @@ export function HeroSection() {
             <OpenFormButton className="group !rounded-full px-7 py-3.5 text-base shadow-lg shadow-blue-600/25 hover:-translate-y-0.5 hover:shadow-xl">
               Find HVAC Help <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </OpenFormButton>
-            <Link to="/#how-it-works" className={buttonClass("secondary", "group !rounded-full px-7 py-3.5 text-base !text-primary hover:-translate-y-0.5")}>
+            <Link to="/about#how-it-works" className={buttonClass("secondary", "group !rounded-full px-7 py-3.5 text-base !text-primary hover:-translate-y-0.5")}>
               <Play className="size-4 fill-current" aria-hidden /> How It Works
             </Link>
           </div>
