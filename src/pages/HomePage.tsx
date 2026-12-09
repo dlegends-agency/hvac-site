@@ -42,6 +42,11 @@ export default function HomePage() {
   const [place, setPlace] = useState("");
   const [emergency, setEmergency] = useState(false);
   const [shown, setShown] = useState(PAGE);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser only
+    setMounted(true);
+  }, []);
 
   const searching = Boolean(term(keyword) || term(place) || emergency);
   const matches = useMemo(() => {
@@ -92,9 +97,14 @@ export default function HomePage() {
             <p className="mt-3 text-sm text-slate-500">Takes only a few minutes.</p>
           </div>
 
-          <Suspense fallback={<div className="h-[420px] animate-pulse bg-slate-200 sm:h-[560px] lg:h-[680px]" />}>
-            <DirectoryMap points={pinned} focus={searching} onOpen={(slug) => navigate(`/directory/${slug}`)} className="h-[420px] sm:h-[560px] lg:h-[680px]" />
-          </Suspense>
+          {/* The map only exists in the browser, so the prerendered page and the first browser render match. */}
+          {mounted ? (
+            <Suspense fallback={<div className="h-[420px] animate-pulse bg-slate-200 sm:h-[560px] lg:h-[680px]" />}>
+              <DirectoryMap points={pinned} focus={searching} onOpen={(slug) => navigate(`/directory/${slug}`)} className="h-[420px] sm:h-[560px] lg:h-[680px]" />
+            </Suspense>
+          ) : (
+            <div className="h-[420px] bg-slate-200 sm:h-[560px] lg:h-[680px]" />
+          )}
 
           <form
             role="search"
