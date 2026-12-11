@@ -3,12 +3,16 @@ export interface PublicPermit {
   id: string;
   imported_at: string;
   source: string;
-  source_id: string;
+  /** The city's permit number. Null for a business owner until the permit is unlocked. */
+  source_id: string | null;
   city: string;
   permit_type: string | null;
   issued_on: string | null;
   trade: string;
+  /** Exact project value. Null for a business owner until the permit is unlocked (value_range is sent instead). */
   value_usd: number | null;
+  /** A bucketed range such as "$15k–$50k", sent while the exact value is locked. Missing before update-2026-12-11-redact-previews.sql. */
+  value_range?: string | null;
   property_class: "residential" | "commercial" | "unknown";
   summary: string;
   description: string | null;

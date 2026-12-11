@@ -3,6 +3,7 @@ import { scoreBid } from "./bid-score";
 import type { GovBid } from "./bids";
 import { scorePermit, type Coverage } from "./permit-score";
 import type { PublicPermit } from "./permits";
+import { redactBid, redactPermit } from "./redact";
 import { getSupabaseBrowser, isSupabaseConfigured } from "./supabase";
 import type { Listing } from "./types";
 
@@ -26,7 +27,7 @@ export function useOpportunities(enabled = true): Opportunities {
     const supabase = getSupabaseBrowser();
     void (async () => {
       const [permits, bids] = await Promise.all([supabase.rpc("my_permits"), supabase.rpc("my_bids")]);
-      if (live) setState({ permits: (permits.data as PublicPermit[] | null) ?? [], bids: (bids.data as GovBid[] | null) ?? [], loading: false, error: Boolean(permits.error || bids.error) });
+      if (live) setState({ permits: ((permits.data as PublicPermit[] | null) ?? []).map(redactPermit), bids: ((bids.data as GovBid[] | null) ?? []).map(redactBid), loading: false, error: Boolean(permits.error || bids.error) });
     })();
     return () => {
       live = false;

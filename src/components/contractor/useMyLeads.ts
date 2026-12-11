@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase";
+import { redactLead } from "@/lib/redact";
 import type { ContractorLead } from "@/lib/types";
 
 /** Leads sent to the signed-in contractor's listing (from the my_leads() database function). */
@@ -8,7 +9,7 @@ export function useMyLeads(enabled: boolean) {
 
   const reload = useCallback(async () => {
     const { data, error } = await getSupabaseBrowser().rpc("my_leads");
-    setState({ leads: (data as ContractorLead[] | null) ?? [], error: Boolean(error) });
+    setState({ leads: ((data as ContractorLead[] | null) ?? []).map(redactLead), error: Boolean(error) });
   }, []);
 
   useEffect(() => {

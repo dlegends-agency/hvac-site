@@ -70,12 +70,17 @@ reset(rows(25));
 assert.equal((await (await call(env, "s3cret")).json()).more, true, "tells the caller there may be more");
 
 // --- the daily summary of new permits and bids
-const digest = { business_name: "Acme <b>Air</b>", permits: 2, bids: 1, highlights: [{ kind: "bid", title: "Replace chiller <script>x</script>", city: "Austin" }, { kind: "permit", title: "Residential HVAC: replace furnace", city: null }] };
+const digest = { business_name: "Acme <b>Air</b>", permits: 2, bids: 1, highlights: [{ kind: "bid", label: "Solicitation for HVAC work <script>x</script>", city: "Austin" }, { kind: "permit", label: "Residential HVAC permit, $15k–$50k", city: null }] };
 const dm = renderDigestEmail(digest, "https://site.test");
 assert.equal(dm.subject, "New near you: 1 government bid and 2 building permits");
 assert.ok(dm.html.includes("https://site.test/contractor/opportunities") && dm.text.includes("https://site.test/contractor/opportunities"));
 assert.ok(!dm.html.includes("<script>") && dm.html.includes("&lt;script&gt;") && !dm.html.includes("<b>Air</b>"), "text from notices and business names is escaped");
-assert.ok(dm.text.includes("- Government bid: Replace chiller <script>x</script> (Austin)") && dm.text.includes("- Building permit: Residential HVAC: replace furnace"));
+assert.ok(dm.text.includes("- Government bid: Solicitation for HVAC work <script>x</script> (Austin)") && dm.text.includes("- Building permit: Residential HVAC permit, $15k–$50k"));
+// Summaries queued before update-2026-12-11-redact-previews.sql carry a title built from locked details (bid title, permit address and
+// exact value): the email must never show it.
+const old = renderDigestEmail({ ...digest, highlights: [{ kind: "bid", title: "Replace chiller at Fort Secret", city: "Austin" }, { kind: "permit", title: "Residential HVAC: replace unit, $42,000 at 100 Secret Ln, Austin.", city: "Austin" }] }, "https://site.test");
+for (const leak of ["Fort Secret", "Secret Ln", "42,000"]) assert.ok(!old.text.includes(leak) && !old.html.includes(leak), `an old queued title leaks "${leak}"`);
+assert.ok(old.text.includes("- Government bid: New HVAC solicitation (Austin)") && old.text.includes("- Building permit: New HVAC permit (Austin)"));
 assert.ok(dm.html.includes("turn these emails off") && dm.text.includes("turn these emails off"));
 assert.ok(!/@|\d{3}[-) ]\d{3}-\d{4}/.test(dm.text.replace(/https?:\/\/\S+/g, "")), "no email address or phone number in a summary");
 assert.equal(renderDigestEmail({ ...digest, bids: 0 }, "https://site.test").text.includes("/contractor/opportunities?tab=permits"), true, "permit-only summaries open the permits tab");

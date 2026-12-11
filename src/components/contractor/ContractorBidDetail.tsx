@@ -147,7 +147,7 @@ function Overview({ ws, notice, steps, blockers, changed, reload, go }: {
   }
 
   const n = notice;
-  const agency = n ? [n.department, n.agency, n.office].filter((v, i, a) => v && a.indexOf(v) === i).join(" › ") : ws.agency;
+  const agency = n ? [n.department, n.agency, n.office].filter((v, i, a) => v && a.indexOf(v) === i).join(" › ") || (n.agency_category ? `${n.agency_category} (unlock to see the agency)` : "") : ws.agency;
   const where = n ? [n.address, [n.city, n.state].filter(Boolean).join(", "), n.zip].filter(Boolean).join(" · ") : ws.location;
   const done = steps.filter((s) => s.done).length;
 
@@ -162,7 +162,7 @@ function Overview({ ws, notice, steps, blockers, changed, reload, go }: {
           </div>
         )}
 
-        <Card title="About this bid" aside={n ? `${n.notice_type} · notice ${n.notice_id}` : ws.source ?? undefined}>
+        <Card title="About this bid" aside={n ? `${n.notice_type} · ${n.notice_id ? `notice ${n.notice_id}` : "notice number locked"}` : ws.source ?? undefined}>
           <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             <Fact label="Agency"><span className="inline-flex items-start gap-1.5"><Building2 className="mt-0.5 size-3.5 shrink-0 text-slate-400" aria-hidden />{agency || "Not listed"}</span></Fact>
             <Fact label="Solicitation number"><span className="inline-flex items-center gap-1.5"><Hash className="size-3.5 text-slate-400" aria-hidden />{(n?.solicitation_number ?? ws.solicitation_number) || "Not listed"}</span></Fact>
@@ -203,7 +203,7 @@ function Overview({ ws, notice, steps, blockers, changed, reload, go }: {
                     {c.email && listing && (
                       <div className="mt-2">
                         <EmailOpportunity kind="bid" itemId={n.id} index={i} email={c.email} recipient={c.name ?? c.email} businessName={listing.business_name} label="Email the contracting officer"
-                          defaultSubject={`Interest in ${n.solicitation_number ?? n.title}`} project={n.title} />
+                          defaultSubject={`Interest in ${n.solicitation_number ?? n.title ?? ""}`} project={n.title ?? "this bid"} />
                       </div>
                     )}
                   </li>
