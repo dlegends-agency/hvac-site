@@ -51,8 +51,9 @@ export interface ContractorLead {
   unlocked: boolean;
   contacted_at: string | null;
   issue: string;
-  first_name: string;
-  /** Null on the Free plan: a free business sees the first name only. */
+  /** Null until the lead is unlocked (or on Premium), on every plan. */
+  first_name: string | null;
+  /** Null until the lead is unlocked (or on Premium), on every plan. */
   last_name: string | null;
   urgency: string | null;
   city: string | null;
