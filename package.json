@@ -26,6 +26,7 @@
     "test:stripe": "node scripts/test-stripe.mjs",
     "test:google": "node --import ./scripts/ts-resolve.mjs scripts/test-google.mjs",
     "test:notify": "node --import ./scripts/ts-resolve.mjs scripts/test-notify.mjs",
+    "test:redact": "node --import ./scripts/ts-resolve.mjs scripts/test-redact.mjs",
     "test:account": "node --import ./scripts/ts-resolve.mjs scripts/test-account.mjs",
     "test:unlock": "node --import ./scripts/ts-resolve.mjs scripts/test-unlock.mjs",
     "test:cards": "node --import ./scripts/ts-resolve.mjs scripts/test-cards.mjs",

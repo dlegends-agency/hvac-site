@@ -3,6 +3,7 @@ import { scoreBid } from "@/lib/bid-score";
 import { bidTitle, type GovBid } from "@/lib/bids";
 import { scorePermit, type Coverage, type Tier } from "@/lib/permit-score";
 import type { PublicPermit } from "@/lib/permits";
+import { leadName } from "@/lib/redact";
 import { coverageForListing, useOpportunities } from "@/lib/use-opportunities";
 import { getSupabaseBrowser } from "@/lib/supabase";
 import type { ContractorLead, Listing, PlanId } from "@/lib/types";
@@ -96,12 +97,12 @@ export function leadItem(l: ContractorLead, plan: PlanId): HubItem {
   const urgent = l.urgency === "Immediately";
   return {
     key: `lead:${l.id}`, kind: "lead", id: l.id,
-    title: `${[l.first_name, l.last_name].filter(Boolean).join(" ")}: ${l.issue}`,
+    title: `${leadName(l) ?? "Customer (name locked)"}: ${l.issue}`,
     place: [l.city, l.state].filter(Boolean).join(", "),
     when: l.assigned_at,
     fact: l.urgency ? (urgent ? "Needs help now" : l.urgency) : null,
     unlocked: l.unlocked, price: l.unlocked ? 0 : unlockCost(plan, "lead"), tier: urgent ? "hot" : null, score: urgent ? 95 : 55, urgent, city: l.city,
-    subject: [l.first_name, l.last_name].filter(Boolean).join(" ") || "Customer request", blurb: l.issue, industry: "Residential and light commercial HVAC", trade: "HVAC repair and installation", value: null, source: "Texas HVAC Network customer request",
+    subject: leadName(l) ?? "Customer request", blurb: l.issue, industry: "Residential and light commercial HVAC", trade: "HVAC repair and installation", value: null, source: "Texas HVAC Network customer request",
   };
 }
 
@@ -112,7 +113,7 @@ export function permitItem(p: PublicPermit, cover: Coverage, plan: PlanId): HubI
     title: p.summary || "HVAC building permit",
     place: [p.city, "TX"].filter(Boolean).join(", "),
     when: p.issued_on ?? p.imported_at,
-    fact: money(p.value_usd) ?? (p.property_class === "unknown" ? null : p.property_class),
+    fact: money(p.value_usd) ?? (p.value_range ? `${p.value_range} project` : null) ?? (p.property_class === "unknown" ? null : p.property_class),
     unlocked: p.unlocked !== false, price: p.unlocked === false ? unlockCost(plan, "permit") : 0, tier: s.tier, score: s.score, urgent: false, city: p.city,
     subject: p.summary || "HVAC building permit", blurb: [p.permit_type, p.property_class === "unknown" ? null : `${p.property_class} property`].filter(Boolean).join(" · "),
     industry: p.property_class === "unknown" ? "Construction" : p.property_class === "commercial" ? "Commercial construction" : "Residential construction", trade: p.trade || "HVAC",
@@ -125,7 +126,7 @@ export function bidItem(b: GovBid, cover: Coverage, plan: PlanId): HubItem {
   return {
     key: `bid:${b.id}`, kind: "bid", id: b.id,
     title: bidTitle(b),
-    place: [b.agency, [b.city, b.state].filter(Boolean).join(", ")].filter(Boolean).join(" · "),
+    place: [b.agency ?? b.agency_category, [b.city, b.state].filter(Boolean).join(", ")].filter(Boolean).join(" · "),
     when: b.posted_at,
     fact: b.response_due ? `Due ${shortDay(b.response_due)}` : null,
     unlocked: b.unlocked !== false, price: b.unlocked === false ? unlockCost(plan, "bid") : 0, tier: s.tier, score: s.score, urgent: s.daysLeft !== null && s.daysLeft >= 0 && s.daysLeft <= 6, city: b.city,

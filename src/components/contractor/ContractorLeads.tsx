@@ -7,6 +7,7 @@ import { Button, buttonClass } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { leadPrice } from "@/config/pricing";
 import { activePlan } from "@/lib/plans";
+import { leadName } from "@/lib/redact";
 import { getSupabaseBrowser } from "@/lib/supabase";
 import { CONTRACTOR_LEAD_STATUSES, type ContractorLead, type ContractorLeadStatus } from "@/lib/types";
 import { callApi } from "./api";
@@ -74,7 +75,7 @@ function Details({ lead, onSaved }: { lead: ContractorLead; onSaved: (l: Contrac
 
       <div className="mt-4 flex flex-wrap gap-2">
         <a href={tel} className={buttonClass("primary", "!rounded-full !px-4 !py-2 text-sm")}><Phone className="size-4" aria-hidden /> Call {lead.phone}</a>
-        {lead.email && listing && <EmailCustomer leadId={lead.id} listingId={listing.id} businessName={listing.business_name} customerName={lead.first_name} issue={lead.issue} email={lead.email} />}
+        {lead.email && listing && <EmailCustomer leadId={lead.id} listingId={listing.id} businessName={listing.business_name} customerName={lead.first_name ?? ""} issue={lead.issue} email={lead.email} />}
       </div>
 
       <div className="mt-5 border-t border-slate-100 pt-4">
@@ -106,7 +107,7 @@ function LeadCard({ lead, price, onSaved }: { lead: ContractorLead; price: numbe
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-lg font-bold text-navy">{lead.first_name} {lead.last_name}</p>
+          <p className="text-lg font-bold text-navy">{leadName(lead) ?? <span className="inline-flex items-center gap-1 text-slate-500"><Lock className="size-3.5" aria-hidden /> Customer · unlock to see name</span>}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> Received {ago(lead.assigned_at)}</span>
             {lead.city && <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" aria-hidden /> {lead.city}, {lead.state}</span>}
@@ -164,7 +165,7 @@ function LeadTile({ lead, onOpen }: { lead: ContractorLead; onOpen: () => void }
     <button type="button" onClick={onOpen}
       className={`block w-full rounded-xl border bg-white p-4 text-left shadow-sm transition hover:border-slate-300 hover:shadow focus-visible:outline-2 focus-visible:outline-primary ${lead.contractor_status === "new" ? "border-blue-300 ring-1 ring-blue-100" : "border-slate-200"}`}>
       <span className="flex items-start justify-between gap-2">
-        <span className="min-w-0 font-bold text-navy">{lead.first_name} {lead.last_name}</span>
+        <span className="min-w-0 font-bold text-navy">{leadName(lead) ?? <span className="inline-flex items-center gap-1 text-slate-500"><Lock className="size-3.5" aria-hidden /> Customer · unlock to see name</span>}</span>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 capitalize"><span className={`size-2 rounded-full ${dot[lead.contractor_status]}`} aria-hidden />{lead.contractor_status}</span>
       </span>
       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
@@ -186,7 +187,7 @@ function LeadRow({ lead, onOpen }: { lead: ContractorLead; onOpen: () => void })
     <li>
       <button type="button" onClick={onOpen} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-primary">
         <span className={`size-2.5 shrink-0 rounded-full ${dot[lead.contractor_status]}`} aria-label={lead.contractor_status} />
-        <span className="w-40 shrink-0 truncate text-sm font-semibold text-navy">{lead.first_name} {lead.last_name}</span>
+        <span className="w-40 shrink-0 truncate text-sm font-semibold text-navy">{leadName(lead) ?? <span className="inline-flex items-center gap-1 text-slate-500"><Lock className="size-3.5" aria-hidden /> Customer · unlock to see name</span>}</span>
         <span className="min-w-0 flex-1 truncate text-sm text-slate-600">{lead.issue}</span>
         <span className="hidden w-32 shrink-0 truncate text-sm text-slate-500 md:block">{lead.city ?? ""}</span>
         <span className="hidden w-24 shrink-0 text-xs text-slate-500 sm:block">{ago(lead.assigned_at)}</span>
@@ -286,7 +287,7 @@ export default function ContractorLeads() {
     .filter(
       (l) =>
         (tab === "all" || (tab === "locked" ? !l.unlocked : l.contractor_status === tab)) &&
-        (!term || [l.first_name, l.last_name, l.issue, l.city ?? "", l.unlocked ? [l.phone, l.email].join(" ") : ""].join(" ").toLowerCase().includes(term)),
+        (!term || [leadName(l) ?? "", l.issue, l.city ?? "", l.unlocked ? [l.phone, l.email].join(" ") : ""].join(" ").toLowerCase().includes(term)),
     )
     .sort((a, b) =>
       sort === "oldest" ? a.assigned_at.localeCompare(b.assigned_at)

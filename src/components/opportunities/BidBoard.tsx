@@ -34,7 +34,7 @@ function Card({ row, onOpen }: { row: Row; onOpen: () => void }) {
         {b.unlocked === false ? <LockedTag text="Contact locked" /> : b.unlocked === true && <span className="rounded-full bg-green-50 px-2 py-0.5 font-semibold text-green-800">Unlocked</span>}
         {b.set_aside_code && <span className="rounded-full bg-green-100 px-2 py-0.5 font-semibold text-green-800">Set-aside</span>}
         {b.city && <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600">{b.city}</span>}
-        {b.agency && <span className="truncate text-slate-500">{b.agency}</span>}
+        {(b.agency ?? b.agency_category) && <span className="truncate text-slate-500">{b.agency ?? b.agency_category}</span>}
       </span>
     </button>
   );
@@ -48,7 +48,7 @@ export function BidDetail({ row, unlock, compose, onClose }: { row: Row; unlock?
   const proposalTo = b.unlocked === true && proposalIndex >= 0 ? b.contacts[proposalIndex] : null;
   const place = [b.address, b.city, b.state, b.zip].filter(Boolean).join(", ");
   return (
-    <SidePanel label="Bid details" tier={row.tier} score={row.score} title={bidTitle(b)} subtitle={[b.agency, b.city && `${b.city}, ${b.state}`].filter(Boolean).join(" · ")} onClose={onClose}>
+    <SidePanel label="Bid details" tier={row.tier} score={row.score} title={bidTitle(b)} subtitle={[b.agency ?? b.agency_category, b.city && `${b.city}, ${b.state}`].filter(Boolean).join(" · ")} onClose={onClose}>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Glance label="Response due" value={b.response_due ? dayText(b.response_due) : "No deadline"} hint={dueText(row.daysLeft)} tone={row.daysLeft !== null && row.daysLeft >= 0 && row.daysLeft <= 6 ? "border-red-200 bg-red-50" : ""} />
         <Glance label="Posted" value={b.posted_at ? dayText(b.posted_at) : "Not listed"} hint={postedText(row.ageDays) || undefined} />
@@ -76,8 +76,8 @@ export function BidDetail({ row, unlock, compose, onClose }: { row: Row; unlock?
 
       <Section title="Details">
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-          <Fact label="Agency" value={[b.department, b.agency, b.office].filter((v, i, a) => v && a.indexOf(v) === i).join(" › ") || null} />
-          <Fact label="Solicitation number" value={b.solicitation_number} />
+          <Fact label="Agency" value={[b.department, b.agency, b.office].filter((v, i, a) => v && a.indexOf(v) === i).join(" › ") || (b.agency_category ? `${b.agency_category} · unlock to see the agency` : null)} />
+          <Fact label="Solicitation number" value={b.solicitation_number ?? (b.unlocked === false ? "Locked: unlock to see it" : null)} />
           <Fact label="Place of performance" value={place || null} />
           <Fact label="NAICS code" value={b.naics} />
           <Fact label="Product or service code" value={b.psc} />
@@ -138,7 +138,7 @@ export function BidBoard({ bids, error, cover, startCity = "all", unlock, compos
     return bids
       .map((b) => ({ ...b, contacts: b.contacts ?? [] }))
       .filter((b) => (city === "all" || b.city === city) && (setAside === "all" || (setAside === "yes" ? Boolean(b.set_aside_code) : !b.set_aside_code))
-        && (!term || `${b.title} ${b.agency ?? ""} ${b.solicitation_number ?? ""} ${b.city ?? ""} ${b.naics ?? ""}`.toLowerCase().includes(term)))
+        && (!term || `${b.title ?? ""} ${b.agency ?? b.agency_category ?? ""} ${b.solicitation_number ?? ""} ${b.city ?? ""} ${b.naics ?? ""}`.toLowerCase().includes(term)))
       .map((b) => ({ b, ...scoreBid(b, cover) }))
       .sort((a, c) => c.score - a.score || (c.b.posted_at ?? "").localeCompare(a.b.posted_at ?? ""));
   }, [bids, cover, city, setAside, q]);

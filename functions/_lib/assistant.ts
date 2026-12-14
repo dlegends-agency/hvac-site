@@ -5,6 +5,8 @@
 //     email address or street address at all;
 //   - callClaude(): the Anthropic Messages API, called with fetch (no SDK, so it runs on Cloudflare Workers).
 import { db, getUser, json, ownedListingId, type Env } from "./stripe";
+import type { PublicPermit } from "../../src/lib/permits";
+import { agencyCategory, lockedBidSummary, lockedPermitSummary, valueRangeText } from "../../src/lib/redact";
 
 export interface AssistantEnv extends Env {
   ANTHROPIC_API_KEY?: string; // encrypted Cloudflare secret
@@ -83,23 +85,35 @@ async function asUser<T>(env: AssistantEnv, token: string, fn: "my_leads" | "my_
 const clip = (s: unknown, n: number) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 const day = (s: unknown) => (typeof s === "string" ? s.slice(0, 10) : "");
 
-interface LeadRow { id: string; created_at: string; issue: string; first_name: string; urgency: string; city: string; state: string; unlocked: boolean; contractor_status: string | null; description: string | null; property_type: string | null; preferred_contact_time: string | null; source: string | null }
+interface LeadRow { id: string; created_at: string; issue: string; first_name: string | null; urgency: string; city: string; state: string; unlocked: boolean; contractor_status: string | null; description: string | null; property_type: string | null; preferred_contact_time: string | null; source: string | null }
 interface Person { name?: string; company?: string; role?: string; email?: string }
-interface PermitRow { id: string; imported_at: string; source_id: string; city: string; permit_type: string | null; issued_on: string | null; value_usd: number | null; summary: string | null; address: string | null; contractor_name: string | null; people: Person[] | null; unlocked: boolean }
-interface BidRow { id: string; posted_at: string | null; title: string; solicitation_number: string | null; agency: string | null; notice_type: string | null; response_due: string | null; set_aside: string | null; city: string | null; state: string | null; contacts: Person[] | null; description: string | null; summary: string | null; unlocked: boolean }
+interface PermitRow { id: string; imported_at: string; source_id: string | null; city: string; zip?: string | null; property_class?: string | null; permit_type: string | null; issued_on: string | null; value_usd: number | null; value_range?: string | null; summary: string | null; address: string | null; contractor_name: string | null; people: Person[] | null; unlocked: boolean }
+interface BidRow { id: string; posted_at: string | null; title: string | null; department?: string | null; agency_category?: string | null; solicitation_number: string | null; agency: string | null; notice_type: string | null; response_due: string | null; set_aside: string | null; city: string | null; state: string | null; contacts: Person[] | null; description: string | null; summary: string | null; unlocked: boolean }
 
 export type Kind = "lead" | "permit" | "bid";
 
 /** What one lead, permit or bid looks like to the AI. No phone numbers, email addresses or street addresses. */
+// A locked item never passes a locked detail on to the AI, even if the database sent one (before update-2026-12-11-redact-previews.sql).
 function describeLead(l: LeadRow) {
+  if (!l.unlocked) l = { ...l, first_name: null, description: null };
   return { id: l.id, kind: "lead", received: day(l.created_at), customer_first_name: clip(l.first_name, 40), problem: clip(l.issue, 200), urgency: l.urgency, city: l.city, state: l.state, details: clip(l.description, 500), property: l.property_type, best_time: l.preferred_contact_time, unlocked: l.unlocked, status: l.contractor_status ?? "new" };
 }
 const contactList = (people: Person[] | null | undefined) => (people ?? []).map((p, index) => ({ index, name: clip(p.name, 80), company: clip(p.company, 80), role: clip(p.role, 60), has_email: Boolean(p.email) }));
 function describePermit(p: PermitRow) {
-  return { id: p.id, kind: "permit", permit_number: p.source_id, city: p.city, type: p.permit_type, issued: p.issued_on, value_usd: p.value_usd, summary: clip(p.summary, 300), address: clip(p.address, 120), contractor_on_permit: clip(p.contractor_name, 80), contacts: contactList(p.people), unlocked: p.unlocked };
+  if (p.unlocked === false) {
+    const value_range = p.value_range ?? valueRangeText(p.value_usd);
+    const summary = p.source_id === null && p.value_usd === null ? p.summary : lockedPermitSummary({ property_class: (p.property_class ?? "unknown") as PublicPermit["property_class"], permit_type: p.permit_type, city: p.city, zip: p.zip ?? null, value_range });
+    p = { ...p, source_id: null, value_usd: null, value_range, summary, address: null, contractor_name: null, people: (p.people ?? []).map((x) => ({ role: x.role })) };
+  }
+  return { id: p.id, kind: "permit", permit_number: p.source_id, city: p.city, type: p.permit_type, issued: p.issued_on, value_usd: p.value_usd, value_range: p.value_range ?? null, summary: clip(p.summary, 300), address: clip(p.address, 120), contractor_on_permit: clip(p.contractor_name, 80), contacts: contactList(p.people), unlocked: p.unlocked };
 }
 function describeBid(b: BidRow) {
-  return { id: b.id, kind: "bid", title: clip(b.title, 200), solicitation_number: b.solicitation_number, agency: clip(b.agency, 100), notice_type: b.notice_type, posted: day(b.posted_at), response_due: day(b.response_due), set_aside: b.set_aside, city: b.city, state: b.state, summary: clip(b.summary, 300), description: clip(b.description, 700), contacts: contactList(b.contacts), unlocked: b.unlocked };
+  if (b.unlocked === false) {
+    const agency_category = b.agency_category ?? agencyCategory(b.department, b.agency);
+    const summary = b.title === null ? b.summary : lockedBidSummary({ notice_type: b.notice_type ?? "", set_aside: b.set_aside, state: b.state, response_due: b.response_due, agency_category });
+    b = { ...b, title: null, solicitation_number: null, agency: null, department: null, agency_category, summary, description: null, contacts: (b.contacts ?? []).map((x) => ({ role: x.role })) };
+  }
+  return { id: b.id, kind: "bid", title: clip(b.title, 200), solicitation_number: b.solicitation_number, agency: clip(b.agency, 100), agency_category: b.agency_category ?? null, notice_type: b.notice_type, posted: day(b.posted_at), response_due: day(b.response_due), set_aside: b.set_aside, city: b.city, state: b.state, summary: clip(b.summary, 300), description: clip(b.description, 700), contacts: contactList(b.contacts), unlocked: b.unlocked };
 }
 
 export const businessText = (b: Business) =>

@@ -123,8 +123,10 @@ export interface DigestAlert {
   business_name: string;
   permits: number;
   bids: number;
-  /** Up to three of the newest: a short title and the city. Public notice text only, never a phone number or an email address. */
-  highlights: { kind: "permit" | "bid"; title: string; city: string | null }[];
+  /** Up to three of the newest: a generic label and the city. Never the bid title, notice number, agency, permit number, address, exact
+   *  value, a phone number or an email address (see supabase/update-2026-12-11-redact-previews.sql). Summaries queued before that file
+   *  was run still carry a `title` built from the locked details: it is deliberately ignored. */
+  highlights: { kind: "permit" | "bid"; label?: string | null; title?: string | null; city: string | null }[];
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -136,7 +138,7 @@ export function renderDigestEmail(a: DigestAlert, siteUrl: string): { subject: s
   const link = `${siteUrl}/contractor/opportunities${a.bids === 0 && a.permits > 0 ? "?tab=permits" : ""}`;
   const settings = `${siteUrl}/contractor`;
   const subject = `New near you: ${what}`;
-  const items = (a.highlights ?? []).slice(0, 3).map((h) => ({ kind: h.kind === "bid" ? "Government bid" : "Building permit", title: oneLine(h.title, 140), city: h.city ? oneLine(h.city, 60) : "" }));
+  const items = (a.highlights ?? []).slice(0, 3).map((h) => ({ kind: h.kind === "bid" ? "Government bid" : "Building permit", title: oneLine(h.label ?? (h.kind === "bid" ? "New HVAC solicitation" : "New HVAC permit"), 140), city: h.city ? oneLine(h.city, 60) : "" }));
 
   const text = [
     `Hi ${oneLine(a.business_name, 120)},`,

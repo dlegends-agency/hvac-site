@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { ageText, scorePermit, type Coverage, type Scored } from "@/lib/permit-score";
 import { PERMIT_CLASS_STYLE, matchDirectory, permitTitle, permitValue, type DirectoryBusiness, type PermitPerson, type PublicPermit } from "@/lib/permits";
 import { EmailOpportunity } from "@/components/contractor/EmailOpportunity";
+import { permitValueLabel } from "@/lib/redact";
+
+const LOCKED_PLACEHOLDER = "Locked: unlock to see it";
 import { Expandable, Fact, Glance, LockedTag, ScoreDetails, Section, SidePanel, TIER_STYLE, TierColumns, UnlockBox, dayText, searchClass, selectClass, type ComposeInfo, type UnlockInfo } from "./shared";
 
 interface Row extends Scored {
@@ -20,7 +23,7 @@ function Card({ row, onOpen }: { row: Row; onOpen: () => void }) {
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0">
           <span className="block truncate font-semibold text-navy">{permitTitle(p)}</span>
-          <span className="block text-sm text-slate-600">{permitValue(p.value_usd)} · {ageText(row.ageDays)}</span>
+          <span className="block text-sm text-slate-600">{permitValueLabel(p) ?? permitValue(null)} · {ageText(row.ageDays)}</span>
         </span>
         <span className={`text-2xl leading-none font-extrabold ${style.score}`} aria-label={`Score ${row.score}`}>{row.score}</span>
       </span>
@@ -68,7 +71,7 @@ export function PermitDetail({ row, directory, adminLinks, unlock, compose, onCl
   return (
     <SidePanel label="Permit details" tier={row.tier} score={row.score} title={permitTitle(p)} subtitle={`${p.address ? `${p.address}, ` : ""}${p.city}${p.zip ? ` ${p.zip}` : ""}`} onClose={onClose}>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Glance label="Project value" value={permitValue(p.value_usd)} />
+        <Glance label="Project value" value={permitValueLabel(p) ?? permitValue(null)} hint={p.unlocked === false && p.value_range ? "Range; exact value after unlock" : undefined} />
         <Glance label="Issued" value={dayText(p.issued_on)} hint={ageText(row.ageDays)} />
         <Glance label="Property" value={p.property_class[0].toUpperCase() + p.property_class.slice(1)} />
         <Glance label="City" value={p.city} hint={p.source === "austin" ? "Austin open data" : p.source === "dallas" ? "Dallas open data" : p.source} />
@@ -85,9 +88,9 @@ export function PermitDetail({ row, directory, adminLinks, unlock, compose, onCl
         <p className="mb-2 text-sm font-semibold text-slate-900">{p.summary}</p>
         {p.description ? <Expandable text={p.description} /> : <p className="text-sm text-slate-500">No description of the work was published.</p>}
         <dl className="mt-3 grid gap-x-6 gap-y-3 border-t border-slate-100 pt-3 sm:grid-cols-2">
-          <Fact label="Permit number" value={p.source_id} />
+          <Fact label="Permit number" value={p.source_id ?? (p.unlocked === false ? LOCKED_PLACEHOLDER : null)} />
           <Fact label="Permit type" value={p.permit_type} />
-          <Fact label="Address" value={[p.address, p.city, p.zip].filter(Boolean).join(", ") || null} />
+          <Fact label="Address" value={p.unlocked === false && !p.address ? `${[p.city, p.zip].filter(Boolean).join(" ")} · street address locked` : [p.address, p.city, p.zip].filter(Boolean).join(", ") || null} />
         </dl>
       </Section>
 
@@ -143,7 +146,7 @@ export function PermitBoard({ permits, error, cover, directory = [], adminLinks 
     return permits
       .map((p) => ({ ...p, people: p.people ?? [] }))
       .filter((p) => (city === "all" || p.city === city) && (kind === "all" || p.property_class === kind)
-        && (!term || `${p.summary} ${p.address ?? ""} ${p.contractor_name ?? ""} ${p.source_id} ${p.people.map((x) => `${x.name ?? ""} ${x.company ?? ""} ${x.phone ?? ""}`).join(" ")}`.toLowerCase().includes(term)))
+        && (!term || `${p.summary} ${p.address ?? ""} ${p.contractor_name ?? ""} ${p.source_id ?? ""} ${p.people.map((x) => `${x.name ?? ""} ${x.company ?? ""} ${x.phone ?? ""}`).join(" ")}`.toLowerCase().includes(term)))
       .map((p) => ({ p, ...scorePermit(p, cover) }))
       .sort((a, b) => b.score - a.score || (b.p.issued_on ?? "").localeCompare(a.p.issued_on ?? ""));
   }, [permits, cover, city, kind, q]);

@@ -12,6 +12,7 @@ import { EmailCustomer } from "./EmailCustomer";
 import { EmailOpportunity } from "./EmailOpportunity";
 import { LeadRecordModal } from "./LeadRecordModal";
 import { day, initials, money, stepsFor, type Contact, type Receipt } from "./leadRecord";
+import { leadName } from "@/lib/redact";
 import { KIND_LABEL, KIND_STYLE, STAGE_LABEL, STAGE_STYLE, stagesFor, type HubItem, type LeadKind, type PipelineRow, type Stage, useLeadHub } from "./useLeadHub";
 
 type TabId = "all" | "new" | "contacted" | "follow_up" | "interested" | "converted" | "lost";
@@ -349,7 +350,7 @@ export default function ContractorMyLeads() {
   const detailsOf = (item: HubItem): { contact: Contact; description: string } => {
     if (item.kind === "lead") {
       const l = (hub.leads ?? []).find((x) => x.id === item.id);
-      return { contact: { name: l ? [l.first_name, l.last_name].filter(Boolean).join(" ") : item.subject, company: null, position: null, phone: l?.phone ?? null, email: l?.email ?? null, index: 0, issue: l?.issue }, description: l?.description || item.blurb };
+      return { contact: { name: l ? (leadName(l) ?? "Customer") : item.subject, company: null, position: null, phone: l?.phone ?? null, email: l?.email ?? null, index: 0, issue: l?.issue }, description: l?.description || item.blurb };
     }
     // The server is told which contact by position (never the address), so remember where the chosen one sits in the list.
     const pick = <T extends { phone?: string | null; email?: string | null }>(list: T[] | null | undefined) => {
