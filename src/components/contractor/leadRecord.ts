@@ -13,11 +13,12 @@ export const money = (n: number | null) => (n === null ? "Not listed" : `$${Math
 export const stepsFor = (kind: PipelineRow["kind"]): { label: string; stages: Stage[] }[] => [
   { label: "New", stages: ["saved", "new"] },
   { label: "Contacted", stages: ["contacted", "follow_up"] },
-  { label: "Interested", stages: ["interested"] },
-  { label: "Quote sent", stages: ["quoted"] },
+  { label: "Replied", stages: ["interested"] },
+  { label: "Proposal sent", stages: ["quoted"] },
   ...(kind === "bid" ? [{ label: "Bid submitted", stages: ["submitted"] as Stage[] }] : []),
-  { label: "Accepted", stages: ["won"] },
-  { label: "Converted", stages: ["converted"] },
+  { label: "Won", stages: ["won", "converted"] },
+  { label: "In progress", stages: ["in_progress"] },
+  { label: "Closed", stages: ["closed"] },
 ];
 
 /** The first letters of a name, for the round badge on a lead. */

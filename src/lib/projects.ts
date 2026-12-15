@@ -41,9 +41,15 @@ export interface Project {
   start_on: string | null;
   expected_end_on: string | null;
   notes: string | null;
+  /** Set when the job is closed out (supabase/update-2026-12-15-closeout.sql). */
+  completion_summary?: string | null;
+  completed_on?: string | null;
   created_at: string;
   updated_at: string;
 }
+
+/** A before or after photo, or the report file, of a job. The file itself is in the private project-media bucket. */
+export interface ProjectMedia { id: string; project_id: string; listing_id: string; phase: "before" | "after" | "report"; storage_path: string; file_name: string | null; content_type: string | null; size_bytes: number | null; caption: string | null; created_at: string }
 
 export interface ProjectTask { id: string; project_id: string; title: string; assignee: string | null; due_on: string | null; done: boolean; created_at: string }
 export interface ProjectDocument { id: string; project_id: string; name: string; url: string; category: string | null; created_at: string }

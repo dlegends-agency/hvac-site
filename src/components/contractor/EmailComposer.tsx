@@ -71,7 +71,7 @@ export function EmailComposer({ address, label, to, fromName, defaultSubject, pl
     if (!body || !subject.trim() || busy) return;
     setBusy(true);
     setError(null);
-    // A proposal or agreement drafted with the AI is named as one in the subject, so the lead moves to "Quote sent" when it is sent.
+    // A proposal or agreement drafted with the AI is named as one in the subject, so the lead moves to "Proposal sent" when it is sent.
     let subj = subject.trim();
     if ((purpose === "proposal" || purpose === "contract") && !/\b(proposal|quotation|quote|estimate|agreement|contract|bid)\b/i.test(subj)) subj = `${purpose === "proposal" ? "Proposal" : "Agreement"}: ${subj}`.slice(0, MAX_SUBJECT);
     const result = await onSend(subj, body);

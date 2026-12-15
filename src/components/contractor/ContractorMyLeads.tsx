@@ -14,19 +14,21 @@ import { LeadRecordModal } from "./LeadRecordModal";
 import { day, initials, money, stepsFor, type Contact, type Receipt } from "./leadRecord";
 import { KIND_LABEL, KIND_STYLE, STAGE_LABEL, STAGE_STYLE, stagesFor, type HubItem, type LeadKind, type PipelineRow, type Stage, useLeadHub } from "./useLeadHub";
 
-type TabId = "all" | "new" | "contacted" | "follow_up" | "interested" | "converted" | "lost";
+type TabId = "all" | "new" | "contacted" | "follow_up" | "interested" | "won" | "in_progress" | "closed" | "lost";
 const TABS: { id: TabId; label: string }[] = [
   { id: "all", label: "All Leads" },
   { id: "new", label: "New" },
   { id: "contacted", label: "Contacted" },
   { id: "follow_up", label: "Follow-Up" },
-  { id: "interested", label: "Interested" },
-  { id: "converted", label: "Converted" },
+  { id: "interested", label: "Replied & Proposals" },
+  { id: "won", label: "Won" },
+  { id: "in_progress", label: "In Progress" },
+  { id: "closed", label: "Closed" },
   { id: "lost", label: "Lost" },
 ];
-/** Which tab a stage belongs to. A quote sent, a bid submitted and an accepted offer are all "Interested" until the lead becomes a project. */
+/** Which tab a stage belongs to. A reply, a proposal sent and a bid submitted share a tab; a won lead stays in Won until the job starts. */
 const tabOf = (s: Stage): Exclude<TabId, "all"> =>
-  s === "saved" || s === "new" ? "new" : s === "contacted" ? "contacted" : s === "follow_up" ? "follow_up" : s === "converted" ? "converted" : s === "lost" ? "lost" : "interested";
+  s === "saved" || s === "new" ? "new" : s === "contacted" ? "contacted" : s === "follow_up" ? "follow_up" : s === "won" || s === "converted" ? "won" : s === "in_progress" ? "in_progress" : s === "closed" ? "closed" : s === "lost" ? "lost" : "interested";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex gap-2 text-sm"><dt className="w-20 shrink-0 text-slate-500">{label}</dt><dd className="min-w-0 flex-1 break-words text-slate-800">{children}</dd></div>;
@@ -65,7 +67,8 @@ function LeadCard({ r, item, contact, description, receipt, plan, projectId, onC
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [asked, setAsked] = useState(false);
-  const terminal = r.stage === "won" || r.stage === "converted" || r.stage === "lost";
+  const terminal = r.stage === "won" || r.stage === "converted" || r.stage === "in_progress" || r.stage === "closed" || r.stage === "lost";
+  const jobStage = r.stage === "converted" || r.stage === "in_progress" || r.stage === "closed";
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const overdue = Boolean(r.follow_up_on && r.follow_up_on <= today && !terminal);
 
@@ -140,9 +143,9 @@ function LeadCard({ r, item, contact, description, receipt, plan, projectId, onC
           <p className="flex items-center gap-1 text-sm text-slate-600"><MapPin className="size-3.5 text-slate-400" aria-hidden /> {item.place || "Location not listed"}{item.value !== null && <span className="ml-2 font-semibold text-slate-800">{money(item.value)}</span>}</p>
         </div>
         <label className="text-xs font-semibold text-slate-600">Status
-          <select value={r.stage === "new" ? "saved" : r.stage} disabled={busy || r.stage === "converted"} onChange={(e) => void changeStage(e.target.value as Stage)}
+          <select value={r.stage === "new" ? "saved" : r.stage} disabled={busy || jobStage} onChange={(e) => void changeStage(e.target.value as Stage)}
             className="mt-1 block rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-normal text-slate-800">
-            {r.stage === "converted" && <option value="converted">{STAGE_LABEL.converted}</option>}
+            {jobStage && <option value={r.stage}>{STAGE_LABEL[r.stage]}</option>}
             {stagesFor(r.kind).map((s) => <option key={s} value={s}>{STAGE_LABEL[s]}</option>)}
           </select>
         </label>
@@ -182,8 +185,8 @@ function LeadCard({ r, item, contact, description, receipt, plan, projectId, onC
         {r.stage === "won" && (
           <button type="button" onClick={() => toggle("accepted")} aria-expanded={panel === "accepted"} className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><CalendarCheck className="size-4" aria-hidden /> Book &amp; Convert</button>
         )}
-        {r.stage === "converted" && projectId && (
-          <Link to={`/contractor/projects/${projectId}`} className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><ArrowRightCircle className="size-4" aria-hidden /> View Project</Link>
+        {jobStage && projectId && (
+          <Link to={`/contractor/projects/${projectId}`} className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><ArrowRightCircle className="size-4" aria-hidden /> {r.stage === "closed" ? "View closed job" : r.stage === "in_progress" ? "Open job and close out" : "View job"}</Link>
         )}
       </div>
 
@@ -196,8 +199,8 @@ function LeadCard({ r, item, contact, description, receipt, plan, projectId, onC
           <button type="button" onClick={() => setAsked(false)} className="ml-auto text-xs text-slate-500 hover:underline">Skip</button>
         </div>
       )}
-      {r.stage !== "won" && r.stage !== "converted" && r.stage !== "lost" && (
-        <p className="mt-2 text-xs text-slate-500">Status moves on its own when you have a call that connects, send an email or a proposal, or they ask for a quote. When they accept, set it to <strong>Accepted</strong> to book the job and make a project.</p>
+      {!terminal && (
+        <p className="mt-2 text-xs text-slate-500">Status moves on its own when you have a call that connects, send an email or a proposal, or they ask for a quote. When they accept, set it to <strong>Won</strong> to book the job and make it a project; it then moves to In progress and Closed by itself as you upload photos and close it out.</p>
       )}
 
       {panel === "accepted" && listing && (
@@ -324,13 +327,13 @@ export default function ContractorMyLeads() {
   const lockedSaved = pipeline.filter((r) => { const i = byKey.get(`${r.kind}:${r.item_id}`); return i && !i.unlocked; }).length;
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const counts = useMemo(() => {
-    const c: Record<TabId, number> = { all: rows.length, new: 0, contacted: 0, follow_up: 0, interested: 0, converted: 0, lost: 0 };
+    const c: Record<TabId, number> = { all: rows.length, new: 0, contacted: 0, follow_up: 0, interested: 0, won: 0, in_progress: 0, closed: 0, lost: 0 };
     for (const x of rows) c[tabOf(x.r.stage)]++;
     return c;
   }, [rows]);
   const stats = useMemo(() => ({
     fresh: rows.filter((x) => tabOf(x.r.stage) === "new").length,
-    due: rows.filter((x) => x.r.follow_up_on && x.r.follow_up_on <= today && !["won", "converted", "lost"].includes(x.r.stage)).length,
+    due: rows.filter((x) => x.r.follow_up_on && x.r.follow_up_on <= today && !["won", "converted", "in_progress", "closed", "lost"].includes(x.r.stage)).length,
     active: rows.filter((x) => ["contacted", "follow_up", "interested", "quoted", "submitted"].includes(x.r.stage)).length,
     accepted: rows.filter((x) => x.r.stage === "won").length,
   }), [rows, today]);
@@ -377,7 +380,7 @@ export default function ContractorMyLeads() {
         <Tile label="New" value={hub.loading ? "…" : stats.fresh} hint="Not contacted yet" tone="border-sky-200 bg-sky-50/60" />
         <Tile label="Follow-ups due" value={hub.loading ? "…" : stats.due} hint="Today or overdue" tone={stats.due ? "border-red-200 bg-red-50/60" : "border-slate-200 bg-white"} />
         <Tile label="In progress" value={hub.loading ? "…" : stats.active} hint="Contacted to quoted" tone="border-amber-200 bg-amber-50/60" />
-        <Tile label="Accepted" value={hub.loading ? "…" : stats.accepted} hint="Ready to book and convert" tone="border-emerald-200 bg-emerald-50/60" />
+        <Tile label="Won" value={hub.loading ? "…" : stats.accepted} hint="Ready to book and convert" tone="border-emerald-200 bg-emerald-50/60" />
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
