@@ -8,6 +8,7 @@ import { useBookings } from "./useBookings";
 import { ACTIVITY_LABEL, day, money, type Activity, type Contact, type Receipt, type ThreadMessage } from "./leadRecord";
 import { KIND_LABEL, KIND_STYLE, STAGE_LABEL, STAGE_STYLE, type HubItem, type PipelineRow } from "./useLeadHub";
 import { ago } from "./useMyLeads";
+import { AiBrief } from "./AiBrief";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex gap-2 text-sm"><dt className="w-24 shrink-0 text-slate-500">{label}</dt><dd className="min-w-0 flex-1 break-words text-slate-800">{children}</dd></div>;
@@ -93,6 +94,7 @@ export function LeadRecordModal({ r, item, contact, description, receipt, plan, 
                 <Row label="Email"><span className="break-all">{contact.email ?? "Not listed"}</span></Row>
               </dl>
             </Block>
+            {r.kind !== "lead" && <Block title="AI brief"><AiBrief kind={r.kind} id={r.item_id} paid={plan !== "free"} /></Block>}
             <Block title="Opportunity">
               {description && <p className="mb-2 text-sm whitespace-pre-line text-slate-800">{description}</p>}
               <dl className="space-y-1.5">
