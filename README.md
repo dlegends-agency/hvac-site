@@ -262,7 +262,7 @@ Optional env vars: `VITE_LEGAL_ENTITY` (registered business name) and `VITE_LEGA
 ## Logo and brand
 
 The logo files are `public/logo.png` (light backgrounds), `public/logo-light.png` (dark backgrounds), `public/favicon.png`, `public/apple-touch-icon.png` and the default share image `public/og-default.png`.
-The brand name is `siteConfig.brand.name` (Texas HVAC Network). The homepage (`/`) is for contractors: its title and description are `siteConfig.seo`. The homeowner map page (`/find-a-contractor`) keeps the keyword phrase "Emergency HVAC Repair | Find Local Heating and AC Help" (`siteConfig.findSeo`).
+The brand name is `siteConfig.brand.name` (Texas HVAC Network). The homepage (`/`) is for contractors: its title and description are `siteConfig.seo`. The homepage also holds the contractor map, a short list of contractors, a "View all contractors" button to `/directory` and the "Let Us Connect You" request form.
 
 ## Motion
 
