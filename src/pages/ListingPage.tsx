@@ -10,7 +10,7 @@ import { telHref } from "@/components/directory/ListingCard";
 import { FeaturedBadge, GoogleReviews, LicenseBadge, VerifiedBadge } from "@/components/directory/Rating";
 import { GoogleReviewList } from "@/components/directory/GoogleReviewList";
 import { SimilarBusinesses } from "@/components/directory/SimilarBusinesses";
-import { DAYS, cleanHours } from "@/lib/hours";
+import { listingSeo } from "@/lib/page-seo";
 import { buttonClass } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { safeUrl, usePublishedListing } from "@/lib/directory";
@@ -23,34 +23,8 @@ export default function ListingPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data: l, loading } = usePublishedListing(slug);
 
-  const jsonLd = useMemo(() => {
-    if (!l) return null;
-    const hours = cleanHours(l.business_hours);
-    const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-    return {
-      "@context": "https://schema.org",
-      "@type": "HVACBusiness",
-      name: l.business_name,
-      description: l.description || undefined,
-      url: `${siteConfig.url}/directory/${l.slug}`,
-      telephone: l.phone || undefined,
-      address: { "@type": "PostalAddress", streetAddress: l.address || undefined, addressLocality: l.city, addressRegion: l.state, postalCode: l.postal_code || undefined },
-      openingHoursSpecification: hours
-        ? DAYS.flatMap((d, i) => (hours[d.key] ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: weekdays[i], opens: hours[d.key]!.open, closes: hours[d.key]!.close }] : []))
-        : undefined,
-    };
-  }, [l]);
-
-  usePageMeta(
-    l
-      ? {
-          title: `${l.business_name} | HVAC in ${l.city}, ${l.state}`,
-          description: l.description?.slice(0, 155) || `${l.business_name} is an HVAC business listed in ${l.city}, ${l.state}.`,
-          path: `/directory/${l.slug}`,
-          jsonLd: jsonLd ?? undefined,
-        }
-      : { title: loading ? "Loading… | Texas HVAC Network" : "Listing not found", noindex: !loading },
-  );
+  const seo = useMemo(() => (l ? listingSeo(l, siteConfig.url) : null), [l]);
+  usePageMeta(seo ?? { title: loading ? "Loading… | Texas HVAC Network" : "Listing not found", noindex: !loading });
 
   const viewedSlug = l?.slug;
   useEffect(() => {
