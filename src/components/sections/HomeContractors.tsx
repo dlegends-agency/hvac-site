@@ -72,7 +72,7 @@ export function HomeContractors() {
       <LeadPopup source="home-map" />
       <div className="relative bg-slate-100">
         <div className="bg-white p-5 shadow-xl shadow-slate-900/10 max-lg:border-b max-lg:border-slate-200 lg:absolute lg:top-6 lg:left-6 lg:z-10 lg:max-w-md lg:rounded-3xl lg:p-8">
-          <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Contractor directory</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">AI-powered bidding platform for HVAC in Texas</p>
           <h2 id="map-hero-title" className="mt-2 text-3xl font-extrabold tracking-tight text-navy">HVAC contractors across Texas</h2>
           <p className="mt-3 text-slate-600">Browse the map and contact a business directly. Need HVAC help at your home or building? Tell us what&apos;s going on and where you are, and we&apos;ll help you find a suitable local contractor.</p>
           <OpenFormButton className="group mt-5 !rounded-full px-7 py-3.5 shadow-lg shadow-blue-600/25">
