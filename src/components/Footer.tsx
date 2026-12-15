@@ -54,7 +54,6 @@ export function Footer() {
             <ul className={list}>
               <li><Link to="/about" className="hover:text-white">About Us</Link></li>
               <li><Link to="/#how-it-works" className="hover:text-white">How It Works</Link></li>
-              <li><Link to="/find-a-contractor" className="hover:text-white">Find a Contractor</Link></li>
               <li><Link to="/about#faq" className="hover:text-white">FAQ</Link></li>
               <li><Link to="/directory" className="hover:text-white">Contractor Directory</Link></li>
               <li><Link to="/directory/add" className="hover:text-white">List Your Business</Link></li>

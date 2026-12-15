@@ -3,6 +3,7 @@ import { ArrowRight, Bot, Building2, Camera, Check, ClipboardCheck, FileText, La
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { HomeContractors } from "@/components/sections/HomeContractors";
 import { buttonClass } from "@/components/ui/Button";
 import { plans, unlockPrice } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
@@ -43,6 +44,8 @@ export default function HomePage() {
     <>
       <Header />
       <main>
+        <HomeContractors />
+
         <section aria-labelledby="home-title" className="bg-navy text-white">
           <div className="mx-auto grid max-w-site gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center">
             <div>
@@ -153,15 +156,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="home-help-title" className="bg-surface py-12">
-          <div className="mx-auto grid max-w-site gap-4 px-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6">
-            <div>
-              <h2 id="home-help-title" className="text-xl font-bold text-navy">Need heating or cooling help at your home or building?</h2>
-              <p className="mt-1 text-slate-600">Tell us what&apos;s going on and where you are, or browse Texas HVAC contractors on the map.</p>
-            </div>
-            <Link to="/find-a-contractor" className={buttonClass("secondary", "!rounded-full px-7")}>Find a contractor <ArrowRight className="size-4" aria-hidden /></Link>
-          </div>
-        </section>
       </main>
       <Footer />
     </>
