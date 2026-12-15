@@ -79,7 +79,7 @@ function Dashboard({ listing }: { listing: Listing }) {
   const byKey = useMemo(() => new Map(items.map((i) => [i.key, i])), [items]);
   const saved = pipeline.filter((r) => r.stage === "saved" || r.stage === "new");
   const activeProjects = projects.projects.filter((p) => isActiveProject(p.status)).length;
-  const won = pipeline.filter((r) => r.stage === "won" || r.stage === "converted").length;
+  const won = pipeline.filter((r) => r.stage === "won" || r.stage === "converted" || r.stage === "in_progress" || r.stage === "closed").length;
   const toConvert = pipeline.filter((r) => r.stage === "won").length;
   const unlockedMine = pipeline.filter((r) => byKey.get(`${r.kind}:${r.item_id}`)?.unlocked).length;
   const fresh = items.filter((i) => i.when && now - new Date(i.when.length === 10 ? `${i.when}T12:00:00Z` : i.when).getTime() < 7 * DAY).length;

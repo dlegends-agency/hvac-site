@@ -60,7 +60,7 @@ export function LeadRecordModal({ r, item, contact, description, receipt, plan, 
     setBusy(false);
     if (error) return setMsg(error.message.includes("function") ? "Run supabase/schema-bookings.sql first." : error.message);
     setReply("");
-    setMsg(data === true ? "They asked for a quotation, so the status moved to Interested." : "Reply saved on the timeline.");
+    setMsg(data === true ? "They asked for a quotation, so the status moved to Replied." : "Reply saved on the timeline.");
     void loadTimeline();
     onChanged();
   }

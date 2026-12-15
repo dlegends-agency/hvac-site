@@ -379,7 +379,7 @@ function Thread({ role, conversation: c, upgradeHref, onBack, onChanged }: { rol
             <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-600"><Clock className="size-3.5 text-slate-400" aria-hidden /> {c.last_at ? `Last message ${ago(c.last_at)}` : "No messages yet"}</p>
             <Link to="/contractor/my-leads" className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3.5 py-1.5 text-sm font-semibold text-navy hover:bg-slate-50">Open in My Leads <ExternalLink className="size-3.5" aria-hidden /></Link>
           </div>
-          <p className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">The status of this lead moves on its own: your first message sets it to Contacted, a proposal subject to Quote sent, and a customer asking for a price to Interested.</p>
+          <p className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">The status of this lead moves on its own: your first message sets it to Contacted, a proposal subject to Proposal sent, and a customer asking for a price to Replied.</p>
         </aside>
       )}
     </>

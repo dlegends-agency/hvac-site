@@ -15,8 +15,9 @@ import { EmailCustomer } from "./EmailCustomer";
 import { useBookings } from "./useBookings";
 import { useChildRows } from "./useProjects";
 import { ago } from "./useMyLeads";
+import ProjectCloseout from "./ProjectCloseout";
 
-const TABS = ["Overview", "Scope & Tasks", "Bookings", "Quotes & Expenses", "Documents", "Timeline"] as const;
+const TABS = ["Overview", "Scope & Tasks", "Bookings", "Quotes & Expenses", "Documents", "Close-out", "Timeline"] as const;
 type Tab = (typeof TABS)[number];
 const ACTIVITY_LABEL: Record<string, string> = { created: "Created", status: "Status", note: "Note", call: "Call", email: "Email", follow_up: "Follow-up", unlock: "Unlocked", converted: "Converted", task: "Task", document: "Document", team: "Team", expense: "Expense", quotation: "Quotation" };
 const STATUS_ORDER: Record<Quotation["status"], string> = { draft: "Draft", sent: "Sent", accepted: "Accepted", declined: "Declined" };
@@ -57,13 +58,13 @@ function useSave(project: Project, onSaved: () => void) {
 }
 
 /** The status as a path: click a step to move the job there. */
-function StatusFlow({ p, onSaved }: { p: Project; onSaved: () => void }) {
+function StatusFlow({ p, onSaved, onClose }: { p: Project; onSaved: () => void; onClose: () => void }) {
   const { save, busy } = useSave(p, onSaved);
   const at = FLOW.indexOf(p.status); // -1 when lost or cancelled
   return (
     <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Project status">
       {FLOW.map((s, i) => (
-        <button key={s} type="button" disabled={busy || p.status === s} onClick={() => void save({ status: s })} aria-pressed={p.status === s}
+        <button key={s} type="button" disabled={busy || p.status === s} onClick={() => (s === "completed" ? onClose() : void save({ status: s }))} aria-pressed={p.status === s}
           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${p.status === s ? "bg-primary text-white" : at > i ? "bg-blue-50 text-primary hover:bg-blue-100" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>
           {at > i && <Check className="size-3" aria-hidden />}{PROJECT_STATUS_LABEL[s]}
         </button>
@@ -116,7 +117,7 @@ function Overview({ p, onSaved, steps, upcoming, go }: {
               : p.client_email && <a href={`mailto:${p.client_email}`} className="rounded-full border border-slate-300 px-3.5 py-1.5 text-sm font-semibold text-navy hover:bg-slate-50">Email</a>}
           {p.lead_kind === "lead" && <Link to={`/contractor/messages?lead=${p.lead_item_id}`} className="text-sm font-semibold text-primary hover:underline">Messages</Link>}
           {p.status !== "completed" && p.status !== "lost_cancelled" && (
-            <button type="button" disabled={busy} onClick={() => void save({ status: "completed" })} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"><CheckCircle2 className="size-4" aria-hidden /> Mark as Completed</button>
+            <button type="button" disabled={busy} onClick={() => go("Close-out")} className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"><CheckCircle2 className="size-4" aria-hidden /> Close out job</button>
           )}
           <span role="status" className="text-sm text-slate-600">{msg}</span>
         </div>
@@ -456,7 +457,8 @@ export default function ContractorProjectDetail() {
     { label: "Add the tasks", done: taskRows.length > 0, tab: "Scope & Tasks" },
     { label: "Book the visit or the job", done: mine.length > 0, tab: "Bookings" },
     { label: "Record the quotation or contract", done: (quotes.rows ?? []).length > 0, tab: "Quotes & Expenses" },
-    { label: "Add the contract and photos", done: (docs.rows ?? []).length > 0, tab: "Documents" },
+    { label: "Add the contract and documents", done: (docs.rows ?? []).length > 0, tab: "Documents" },
+    { label: "Close out with a report and before and after photos", done: project.status === "completed", tab: "Close-out" },
   ];
   const del = project.lead_item_id === null
     ? async () => { if (window.confirm("Delete this project and everything in it? This cannot be undone.")) { await getSupabaseBrowser().from("projects").delete().eq("id", project.id); navigate("/contractor/projects"); } }
@@ -478,7 +480,7 @@ export default function ContractorProjectDetail() {
           </div>
           {del && <Button variant="secondary" onClick={() => void del()} className="!rounded-full text-sm"><Trash2 className="size-4" aria-hidden /> Delete</Button>}
         </div>
-        <StatusFlow p={project} onSaved={() => void load()} />
+        <StatusFlow p={project} onSaved={() => void load()} onClose={() => setTab("Close-out")} />
       </header>
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
@@ -504,6 +506,7 @@ export default function ContractorProjectDetail() {
       )}
       {tab === "Quotes & Expenses" && <Money p={project} quotes={quotes} exp={expenses} onSaved={() => setTick((t) => t + 1)} />}
       {tab === "Documents" && <Documents docs={docs} />}
+      {tab === "Close-out" && <ProjectCloseout p={project} onSaved={() => void load()} />}
       {tab === "Timeline" && <Timeline projectId={project.id} refreshKey={`${tick}:${refreshed}`} />}
     </>
   );
