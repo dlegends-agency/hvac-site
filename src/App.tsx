@@ -5,6 +5,7 @@ import { PageViewTracker } from "@/components/PageViewTracker";
 import { ScrollManager } from "@/components/ScrollManager";
 import { RevealManager } from "@/components/RevealManager";
 import HomePage from "@/pages/HomePage";
+import FindContractorPage from "@/pages/FindContractorPage";
 import AboutPage from "@/pages/AboutPage";
 import BlogIndexPage from "@/pages/BlogIndexPage";
 import BlogPostPage from "@/pages/BlogPostPage";
@@ -82,7 +83,8 @@ export default function App() {
       <Suspense fallback={<p className="p-8 text-slate-600">Loading…</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/home-map" element={<Navigate to="/" replace />} />
+          <Route path="/find-a-contractor" element={<FindContractorPage />} />
+          <Route path="/home-map" element={<Navigate to="/find-a-contractor" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />

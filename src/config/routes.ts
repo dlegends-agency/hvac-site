@@ -5,6 +5,7 @@ import { servicePages } from "@/config/serviceContent";
 export const staticRoutes: string[] = [
   "/",
   "/about",
+  "/find-a-contractor",
   "/services",
   ...servicePages.map((p) => `/services/${p.slug}`),
   ...locations.map((l) => l.path),
