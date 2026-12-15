@@ -10,6 +10,8 @@ export interface SiteConfig {
   contact: { phone?: string; phoneHref?: string; email?: string; address?: string };
   nav: NavItem[];
   seo: { title: string; description: string };
+  /** The homeowner page (/find-a-contractor): the map, the directory search and the request form. */
+  findSeo: { title: string; description: string };
   /** Leave empty until the page exists; the footer renders plain text for empty hrefs. */
   legal: { privacyHref: string; termsHref: string; contactHref: string };
   /** Name used in the Privacy Policy and Terms (defaults to the brand name). Set VITE_LEGAL_ENTITY to the registered business name. */
@@ -25,7 +27,7 @@ export const siteConfig: SiteConfig = {
     name: "Texas HVAC Network",
     tagline: "Find · Connect · Get it fixed",
     description:
-      "A referral service that helps people with heating and cooling problems find independent local HVAC contractors, where suitable contractors are available.",
+      "An AI-powered lead and bidding platform for HVAC contractors in Texas, and a referral service that helps people with heating and cooling problems find independent local HVAC contractors, where suitable contractors are available.",
   },
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) || (import.meta.env.DEV ? "http://localhost:3100" : "https://texashvacnetwork.com")).replace(/\/+$/, ""),
   // Click-to-call is hidden unless a real number is configured.
@@ -37,14 +39,19 @@ export const siteConfig: SiteConfig = {
   },
   nav: [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
-    { label: "How It Works", href: "/about#how-it-works" },
-    { label: "Services", href: "/services" },
-    { label: "FAQ", href: "/about#faq" },
+    { label: "How It Works", href: "/#how-it-works" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Find a Contractor", href: "/find-a-contractor" },
+    { label: "Directory", href: "/directory" },
     { label: "Blog", href: "/blog" },
-    { label: "For Contractors", href: "/pricing" },
+    { label: "About Us", href: "/about" },
   ],
   seo: {
+    title: "Texas HVAC Bidding Platform | Building Permit Leads and Government Bids",
+    description:
+      "Find HVAC work in Texas: building permit leads, government bids and customer requests in one place, with AI briefs, proposals and a pipeline from first contact to closed job.",
+  },
+  findSeo: {
     title: "Emergency HVAC Repair | Find Local Heating and AC Help",
     description:
       "Need emergency HVAC repair? Tell us about your heating or AC problem and location. We'll help you find suitable local HVAC repair options.",

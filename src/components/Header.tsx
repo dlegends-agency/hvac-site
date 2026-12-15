@@ -2,7 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { siteConfig, type NavItem } from "@/config/site";
 import { Logo } from "@/components/Logo";
-import { OpenFormButton } from "@/components/OpenFormButton";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import { buttonClass } from "@/components/ui/Button";
 import { getSupabaseBrowser } from "@/lib/supabase";
@@ -45,11 +44,11 @@ export function Header() {
           {signedIn ? (
             <button type="button" onClick={logout} className="hidden px-2 text-sm font-semibold text-navy hover:text-primary xl:inline">Logout</button>
           ) : (
-            <Link to="/account/login" className="hidden px-2 text-sm font-semibold text-navy hover:text-primary xl:inline">Login</Link>
+            <Link to="/contractor/login" className="hidden px-2 text-sm font-semibold text-navy hover:text-primary xl:inline">Contractor Login</Link>
           )}
-          <OpenFormButton ariaLabel="Find HVAC Help" className="!rounded-full !px-4 !py-2.5 text-sm whitespace-nowrap sm:!px-5">
-            <span className="sm:hidden">Find Help</span><span className="hidden sm:inline">Find HVAC Help</span> <ArrowRight className="hidden size-4 sm:block" aria-hidden />
-          </OpenFormButton>
+          <Link to="/contractor/login?mode=signup" className={buttonClass("primary", "!rounded-full !px-4 !py-2.5 text-sm whitespace-nowrap sm:!px-5")}>
+            Start free <ArrowRight className="hidden size-4 sm:block" aria-hidden />
+          </Link>
           <MobileNavigation items={items} signedIn={signedIn} onLogout={logout} />
         </div>
       </div>

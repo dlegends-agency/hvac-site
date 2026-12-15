@@ -26,8 +26,8 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link to="/" aria-label={`${brand.name} home`}><Logo light /></Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">
-              A referral service that helps connect people with independent local HVAC contractors, where suitable contractors are available.
-              We do not perform HVAC repairs ourselves.
+              For contractors: permit leads, government bids and customer requests in one pipeline. For homeowners: a referral service that helps connect
+              people with independent local HVAC contractors, where suitable contractors are available. We do not perform HVAC repairs ourselves.
             </p>
           </div>
           <nav aria-label="HVAC services">
@@ -53,12 +53,14 @@ export function Footer() {
             <h2 className={col}>Company</h2>
             <ul className={list}>
               <li><Link to="/about" className="hover:text-white">About Us</Link></li>
-              <li><Link to="/about#how-it-works" className="hover:text-white">How It Works</Link></li>
+              <li><Link to="/#how-it-works" className="hover:text-white">How It Works</Link></li>
+              <li><Link to="/find-a-contractor" className="hover:text-white">Find a Contractor</Link></li>
               <li><Link to="/about#faq" className="hover:text-white">FAQ</Link></li>
               <li><Link to="/directory" className="hover:text-white">Contractor Directory</Link></li>
               <li><Link to="/directory/add" className="hover:text-white">List Your Business</Link></li>
               <li><Link to="/pricing" className="hover:text-white">Pricing for Contractors</Link></li>
               <li><Link to="/contractor/login" className="hover:text-white">Contractor Login</Link></li>
+              <li><Link to="/account/login" className="hover:text-white">Customer Login</Link></li>
               <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
               <li><FooterLink href={legal.contactHref}>Contact</FooterLink></li>
               <li><FooterLink href={legal.privacyHref}>Privacy Policy</FooterLink></li>
