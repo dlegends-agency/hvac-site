@@ -5,33 +5,15 @@ import { Footer } from "@/components/Footer";
 import { Markdown } from "@/components/Markdown";
 import { siteConfig } from "@/config/site";
 import { usePublishedPost } from "@/lib/blog";
+import { postSeo } from "@/lib/page-seo";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data: post, loading } = usePublishedPost(slug);
 
-  const jsonLd = useMemo(
-    () =>
-      post && {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: post.title,
-        description: post.meta_description || post.excerpt || undefined,
-        image: post.cover_image ? `${siteConfig.url}${post.cover_image}` : undefined,
-        datePublished: post.published_at,
-        dateModified: post.updated_at,
-        mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
-        publisher: { "@type": "Organization", name: siteConfig.brand.name },
-      },
-    [post],
-  );
-
-  usePageMeta(
-    post
-      ? { title: post.title, description: post.meta_description || post.excerpt || undefined, path: `/blog/${post.slug}`, type: "article", image: post.cover_image ?? undefined, jsonLd: jsonLd ?? undefined }
-      : { title: loading ? "Loading… | Texas HVAC Network" : "Article not found", noindex: !loading },
-  );
+  const seo = useMemo(() => (post ? postSeo(post, siteConfig.url, siteConfig.brand.name) : null), [post]);
+  usePageMeta(seo ?? { title: loading ? "Loading… | Texas HVAC Network" : "Article not found", noindex: !loading });
 
   return (
     <>

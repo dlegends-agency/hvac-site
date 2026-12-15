@@ -6,6 +6,8 @@ Cloudflare Pages Functions for the HVAC directory site. They run server side on 
 ## Local Interface & Invariants
 - `sitemap.xml.ts`: `onRequestGet` for `/sitemap.xml`. Builds the sitemap from static pages, `servicePages` (`src/config/serviceContent`), `locations` (`src/config/locations`), and `published` rows of the `posts` and `listings` tables read with the publishable key. Missing Supabase vars or fetch errors yield no dynamic rows rather than an error. Site base is `VITE_SITE_URL` or the request origin. Response is XML with `Cache-Control: public, max-age=300`.
 
+- `_middleware.ts`: in front of every page. Host/www 301s; real 301s for the `<Navigate>` routes in `src/App.tsx`; per-page head (title, description, canonical, Open Graph, JSON-LD) for `/directory/<slug>` and `/blog/<slug>` from the published row, using the same builders as the pages (`src/lib/page-seo.ts`); 404 + noindex for missing slugs and for paths matching no route. Its route list mirrors `src/App.tsx`; `npm run test:middleware` fails if they drift.
+
 ## Subdirectories & System Boundaries
 - _lib: [./_lib/README.md](./_lib/README.md) - shared Stripe, Supabase, Google, and email helpers (not routed).
 - api: [./api/README.md](./api/README.md) - `/api` routes, including `run-discovery`.
