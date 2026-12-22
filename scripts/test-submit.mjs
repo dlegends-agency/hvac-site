@@ -55,6 +55,12 @@ const leadBody = { captcha: "tok", idempotency_key: "k1", source: "homepage", is
 // --- lead
 let res = await post(lead, leadBody);
 assert.equal(res.status, 200); assert.equal(saved.length, 1); assert.equal(saved[0].table, "leads");
+assert.match(saved[0].body.consent_text, /may call or text me about this request.*Reply STOP to opt out\. Consent isn't a condition of service\./, "the call/text consent wording is stored with the lead");
+assert.ok(saved[0].body.consent_version && !Number.isNaN(Date.parse(saved[0].body.consent_at)), "consent version and time are stored");
+reset(); res = await post(lead, { ...leadBody, consent_text: "forged", consent_at: "2000-01-01" });
+assert.equal(res.status, 200); assert.notEqual(saved[0].body.consent_text, "forged", "the browser cannot choose the stored consent wording"); assert.notEqual(saved[0].body.consent_at, "2000-01-01");
+reset(); leadStatusSequence = [400, 201]; res = await post(lead, leadBody);
+assert.equal(res.status, 200, "before the consent migration has run, the lead is still saved"); assert.equal(saved.length, 2); assert.equal(saved[1].body.consent_text, undefined);
 assert.ok(!("captcha" in saved[0].body) && !("customer_id" in saved[0].body) && !("status" in saved[0].body), "no captcha token stored, no link for a signed-out visitor");
 reset(); verifyOk = false; res = await post(lead, leadBody);
 assert.equal(res.status, 400); assert.equal((await res.json()).captcha, true); assert.equal(saved.length, 0, "a failed security check saves nothing");

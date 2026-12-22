@@ -70,7 +70,9 @@ export default function DirectoryMap({ points, focus, onOpen, className = "" }: 
     L.control.zoom({ position: "topright" }).addTo(m);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(m);
     m.fitBounds(TEXAS);
-    const g = L.markerClusterGroup({ chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 48 });
+    const g = L.markerClusterGroup({ chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 64 });
+    // 64px (was 48): a pin is 28x38px and a cluster bubble 40px, so anything closer than this is grouped. Pins that partly cover each
+    // other fail WCAG 2.2 target size (24px, axe "target-size"); at 48px a pin could still sit half under its neighbour.
     m.addLayer(g);
     // Mouse-wheel zoom only after the visitor clicks the map, so scrolling the page doesn't get trapped by it.
     m.once("focus", () => m.scrollWheelZoom.enable());

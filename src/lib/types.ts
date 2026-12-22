@@ -26,6 +26,10 @@ export interface Lead {
   preferred_contact_time: string | null;
   referral_acknowledgment: boolean;
   marketing_consent: boolean;
+  /** The consent wording the homeowner agreed to, and when (null on leads from before 2026-12-22). */
+  consent_text?: string | null;
+  consent_version?: string | null;
+  consent_at?: string | null;
   assigned_listing_id?: string | null;
   assigned_at?: string | null;
   contractor_status?: ContractorLeadStatus;

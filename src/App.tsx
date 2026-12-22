@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthLinkErrorHandler } from "@/components/AuthLinkErrorHandler";
 import { PageViewTracker } from "@/components/PageViewTracker";
+import { CookieBanner } from "@/components/CookieBanner";
 import { ScrollManager } from "@/components/ScrollManager";
 import { RevealManager } from "@/components/RevealManager";
 import HomePage from "@/pages/HomePage";
@@ -79,6 +80,7 @@ export default function App() {
       <RevealManager />
       <PageViewTracker />
       <AuthLinkErrorHandler />
+      <CookieBanner />
       <Suspense fallback={<p className="p-8 text-slate-600">Loading…</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
