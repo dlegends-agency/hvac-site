@@ -4,6 +4,7 @@ import { Logo } from "@/components/Logo";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { servicePages, servicePath } from "@/config/serviceContent";
 import { locations } from "@/config/locations";
+import { openCookieSettings } from "@/lib/consent";
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   // Pages that don't exist yet render as plain text rather than dead links.
@@ -64,6 +65,7 @@ export function Footer() {
               <li><FooterLink href={legal.contactHref}>Contact</FooterLink></li>
               <li><FooterLink href={legal.privacyHref}>Privacy Policy</FooterLink></li>
               <li><FooterLink href={legal.termsHref}>Terms of Use</FooterLink></li>
+              <li><button type="button" onClick={openCookieSettings} className="cursor-pointer text-left hover:text-white">Cookie settings</button></li>
             </ul>
           </nav>
         </div>

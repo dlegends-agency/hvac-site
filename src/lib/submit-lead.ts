@@ -1,6 +1,7 @@
 import type { LeadFormValues } from "@/lib/lead-schema";
 import { postForm } from "@/lib/post-form";
 import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
+import { LEAD_CONSENT_TEXT, LEAD_CONSENT_VERSION } from "@/lib/lead-consent";
 
 export type SubmitResult = "ok" | "not_configured" | "error";
 
@@ -35,7 +36,7 @@ export async function submitLead(values: LeadFormValues, idempotencyKey: string,
   };
   const res = await postForm("/api/submit/lead", row, captcha, {
     devFallback: async () => {
-      const { error } = await getSupabaseBrowser().from("leads").insert(row);
+      const { error } = await getSupabaseBrowser().from("leads").insert({ ...row, consent_text: LEAD_CONSENT_TEXT, consent_version: LEAD_CONSENT_VERSION, consent_at: new Date().toISOString() });
       // 23505 = duplicate idempotency key: this exact request was already stored.
       return !error || error.code === "23505";
     },

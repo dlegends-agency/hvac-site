@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LEAD_CONSENT_TEXT } from "@/lib/lead-consent";
 import { Building2, CalendarClock, ClipboardList, Droplets, Flame, Gauge, Home, MapPin, Power, Siren, Snowflake, Thermometer, User, Volume2, Wrench, Zap, Clock, type LucideIcon } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import type { LeadFormValues } from "@/lib/lead-schema";
@@ -163,8 +164,7 @@ export function ReviewStep({ form, goTo, devMode }: { form: F; goTo: (step: numb
               aria-describedby={errors.referralAcknowledgment ? "ack-error" : undefined}
               aria-invalid={Boolean(errors.referralAcknowledgment)} {...register("referralAcknowledgment")} />
             <span>
-              I understand this website facilitates referrals and may share the information I submitted with suitable
-              independent contractors (up to three) so they can respond to my request. <span className="font-semibold">(Required)</span>
+              {LEAD_CONSENT_TEXT} <span className="font-semibold">(Required)</span>
             </span>
           </label>
           {errors.referralAcknowledgment && (

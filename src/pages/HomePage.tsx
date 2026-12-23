@@ -104,7 +104,7 @@ export default function HomePage() {
                 <li key={s.title} className="rounded-2xl border border-slate-200 bg-surface p-5">
                   <div className="flex items-center gap-3">
                     <span className="grid size-10 place-items-center rounded-xl bg-primary text-white">{s.icon}</span>
-                    <span className="text-sm font-bold text-slate-500">Step {i + 1}</span>
+                    <span className="text-sm font-bold text-slate-600">Step {i + 1}</span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold text-navy">{s.title}</h3>
                   <p className="mt-1.5 text-sm text-slate-700">{s.body}</p>
