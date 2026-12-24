@@ -16,6 +16,7 @@ const defaults: Partial<LeadFormValues> = {
   description: "",
   preferredContactTime: "",
   referralAcknowledgment: false,
+  autocontactConsent: false,
   marketingConsent: false,
 };
 

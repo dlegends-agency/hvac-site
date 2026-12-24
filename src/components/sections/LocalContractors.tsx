@@ -31,7 +31,7 @@ function pick(all: Listing[]): Listing[] {
  * directory that moves each day. It is read in id order: ids are random, so a block is a mix of names rather than one letter.
  */
 async function fetchHomeListings(): Promise<Listing[]> {
-  const listings = () => getSupabaseBrowser().from("listings");
+  const listings = () => getSupabaseBrowser().from("public_listings"); // public view, no private columns
   const day = texasDay();
   const [paid, total] = await Promise.all([
     listings().select("*").eq("status", "published").neq("plan", "free").order("id").limit(100),

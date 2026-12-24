@@ -76,7 +76,7 @@ interface Env {
 }
 
 /** The published row for a slug; null when there is none; undefined when it could not be checked (no config, network or API error). */
-async function published<T>(env: Env, table: "listings" | "posts", slug: string): Promise<T | null | undefined> {
+async function published<T>(env: Env, table: "public_listings" | "posts", slug: string): Promise<T | null | undefined> {
   if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_PUBLISHABLE_KEY) return undefined;
   try {
     const res = await fetch(
@@ -168,7 +168,7 @@ async function page(request: Request, url: URL, env: Env, next: () => Promise<Re
   if (route.kind === "unknown") return rewritePage(res, { title: `Page not found | ${BRAND}`, noindex: true }, 404);
 
   const row =
-    route.kind === "listing" ? await published<Listing>(env, "listings", route.slug) : await published<Post>(env, "posts", route.slug);
+    route.kind === "listing" ? await published<Listing>(env, "public_listings", route.slug) : await published<Post>(env, "posts", route.slug);
   if (row === undefined) return rewriteShell(res, `${SITE}${url.pathname.replace(/\/$/, "")}`);
   if (row === null) return rewritePage(res, { title: route.kind === "listing" ? "Listing not found" : "Article not found", noindex: true }, 404);
   const meta = route.kind === "listing" ? listingSeo(publicView(row as Listing), SITE) : postSeo(row as Post, SITE, BRAND);

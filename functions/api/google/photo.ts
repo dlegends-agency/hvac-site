@@ -3,6 +3,7 @@
 // published listing connected to Google, and only for a photo of that same place, so this cannot be used to fetch other pictures with our
 // key. Nothing is stored or cached (Google's terms do not allow it).
 import { isPaidNow, isPhotoName, photoUri } from "../../_lib/google";
+import { clientIp, overLimit } from "../../_lib/rate-limit";
 import { db, type Env } from "../../_lib/stripe";
 
 const none = (status = 404) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
@@ -14,6 +15,8 @@ export const onRequestGet = async ({ env, request }: { env: Env; request: Reques
   const slug = params.get("slug") ?? "";
   const name = params.get("name") ?? "";
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 120 || !isPhotoName(name)) return none(400);
+  const ip = clientIp(request); // each call is a billed Places request (security audit 2026-12-24)
+  if ((ip && (await overLimit(env, `google-photo-ip:${ip}`, 30, 60))) || (await overLimit(env, `google-photo-slug:${slug}`, 60, 60))) return none(429);
 
   const res = await db(env, `listings?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=google_place_id,plan,plan_until&limit=1`);
   const row = res.ok ? ((await res.json()) as { google_place_id: string | null; plan: string | null; plan_until: string | null }[])[0] : undefined;

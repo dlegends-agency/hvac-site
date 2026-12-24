@@ -28,6 +28,7 @@ export const onRequestPost = async ({ env, request }: { env: Env; request: Reque
   if (typeof raw.website === "string" && raw.website.trim() !== "") return json(emailOn ? SAVED_CONFIRM : SAVED); // a bot filled the hidden field
 
   const captcha = await verifyCaptcha(env, raw.captcha, request.headers.get("CF-Connecting-IP"));
+  if (!captcha.ok && captcha.skipped) return json({ error: "This form is unavailable right now. Please try again later." }, 503);
   if (!captcha.ok) return json({ error: "Please complete the security check and try again.", captcha: true }, 400);
 
   const checked = checkRecommendation(raw);

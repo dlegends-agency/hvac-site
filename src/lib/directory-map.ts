@@ -65,7 +65,7 @@ const cache = new Map<string, Listing>();
 export async function fetchListingsByIds(ids: string[]): Promise<Listing[]> {
   const missing = ids.filter((id) => !cache.has(id));
   for (let i = 0; i < missing.length; i += 40) {
-    const { data } = await getSupabaseBrowser().from("listings").select("*").eq("status", "published").in("id", missing.slice(i, i + 40));
+    const { data } = await getSupabaseBrowser().from("public_listings").select("*").eq("status", "published").in("id", missing.slice(i, i + 40));
     for (const row of (data as Listing[] | null) ?? []) cache.set(row.id, publicView(row));
   }
   return ids.map((id) => cache.get(id)).filter((l): l is Listing => Boolean(l));
