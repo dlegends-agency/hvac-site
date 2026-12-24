@@ -1,15 +1,20 @@
-// Cloudflare Turnstile (the CAPTCHA) checked on the server. Without TURNSTILE_SECRET_KEY the check is skipped, so the forms keep working
-// until it is set up; once the secret is set, every submission needs a valid token from the widget.
+// Cloudflare Turnstile (the CAPTCHA) checked on the server. It fails CLOSED: without TURNSTILE_SECRET_KEY every submission is refused
+// (and the missing secret is logged), so a deploy without the secret cannot open the forms to bots. Only a local dev server may skip
+// the check, by putting ALLOW_NO_CAPTCHA=1 in .dev.vars. Never set ALLOW_NO_CAPTCHA in Cloudflare.
 import type { Env } from "./stripe";
 
 export interface CaptchaResult {
   ok: boolean;
-  /** True when no secret is configured, so nothing was checked. */
+  /** True when no secret is configured, so nothing was checked (ok is then true only in local dev with ALLOW_NO_CAPTCHA=1). */
   skipped: boolean;
 }
 
 export async function verifyCaptcha(env: Env, token: unknown, ip?: string | null): Promise<CaptchaResult> {
-  if (!env.TURNSTILE_SECRET_KEY) return { ok: true, skipped: true };
+  if (!env.TURNSTILE_SECRET_KEY) {
+    if (env.ALLOW_NO_CAPTCHA === "1") return { ok: true, skipped: true };
+    console.error("captcha: TURNSTILE_SECRET_KEY is not set, so the form submission was refused. Set it as a Cloudflare Pages secret.");
+    return { ok: false, skipped: true };
+  }
   if (typeof token !== "string" || token.length === 0 || token.length > 4096) return { ok: false, skipped: false };
   const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
   if (ip) body.set("remoteip", ip);

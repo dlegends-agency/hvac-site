@@ -57,6 +57,8 @@ const reviewSchema = z.object({
     message: "Please acknowledge how your request will be handled to continue.",
   }),
   marketingConsent: z.boolean(),
+  /** Optional: automated calls/texts (TCPA). Never required to submit. */
+  autocontactConsent: z.boolean(),
 });
 
 export const leadSchema = issueSchema
@@ -74,7 +76,7 @@ export const stepFields: (keyof LeadFormValues)[][] = [
   ["country", "state", "city", "postalCode", "street", "unit"],
   ["firstName", "lastName", "phone", "email", "contactMethod"],
   ["description", "propertyType", "propertyStatus", "preferredContactTime"],
-  ["referralAcknowledgment", "marketingConsent"],
+  ["referralAcknowledgment", "autocontactConsent", "marketingConsent"],
 ];
 
 export const stepTitles = ["Issue", "Location", "Contact", "Details", "Review"];

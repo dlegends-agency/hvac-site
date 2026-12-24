@@ -50,7 +50,9 @@ export const onRequestPost = async ({ env, request }: { env: Env; request: Reque
   if (body.useSavedCard === true && billing?.stripe_customer_id) {
     const pm = await defaultCardId(env, billing.stripe_customer_id).catch(() => null);
     if (pm) {
-      const paid = await payWithSavedCard(env, { customer: billing.stripe_customer_id, paymentMethod: pm, cents, description: `${kind === "permit" ? "Building permit" : "Government bid"}: ${label}`, metadata: meta });
+      const paid = await payWithSavedCard(env, { customer: billing.stripe_customer_id, paymentMethod: pm, cents, description: `${kind === "permit" ? "Building permit" : "Government bid"}: ${label}`, metadata: meta, idempotencyKey: `unlock:${kind}:${listingId}:${body.itemId}:${pm}:${cents}` });
+      // 409, not 402: a 402 sends the browser to Checkout, which would charge a second time.
+      if (!paid.ok && paid.inProgress) return json({ error: "Payment already in progress" }, 409);
       if (!paid.ok) return json({ error: "card_declined", detail: paid.reason }, 402);
       await unlockOpportunity(env, { id: paid.ref, mode: "payment", payment_status: "paid", amount_total: cents, metadata: meta });
       return json({ unlocked: true, cents });

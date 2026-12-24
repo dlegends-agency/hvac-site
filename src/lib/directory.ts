@@ -13,7 +13,7 @@ export function usePublishedListings() {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     getSupabaseBrowser()
-      .from("listings")
+      .from("public_listings") // the public view: no private columns (security audit 2026-12-24, finding 3)
       .select("*")
       .eq("status", "published")
       .order("business_name")
@@ -28,7 +28,7 @@ export function usePublishedListing(slug: string | undefined) {
     if (!slug || !isSupabaseConfigured) return;
     let cancelled = false;
     getSupabaseBrowser()
-      .from("listings")
+      .from("public_listings") // the public view: no private columns (security audit 2026-12-24, finding 3)
       .select("*")
       .eq("slug", slug)
       .eq("status", "published")
