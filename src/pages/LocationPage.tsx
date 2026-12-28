@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LeadCaptureForm } from "@/components/form/LeadCaptureForm";
 import { CityListings } from "@/components/directory/CityListings";
+import { WeatherPanel } from "@/components/weather/WeatherPanel";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqList } from "@/components/seo/FaqList";
 import { OpenFormButton } from "@/components/OpenFormButton";
@@ -103,6 +104,8 @@ export default function LocationPage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
+
+        <WeatherPanel location={loc} />
 
         <section aria-labelledby="loc-services" className="bg-white py-14">
           <div className="mx-auto max-w-site px-4 sm:px-6">

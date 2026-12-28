@@ -25,3 +25,7 @@ Cloudflare Pages Function routes served under `/api`. Each file exports `onReque
 ## cron/scrapes.ts
 
 `POST /api/cron/scrapes` with header `X-Notify-Secret` starts the permits and bids scrapes that Admin > Schedule says are due (and skips any already running). GitHub's own 30-minute timer often skips hours, so point a free outside timer (cron-job.org, every 15 to 30 minutes, method POST, that header) at it. Needs `NOTIFY_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO` and `SUPABASE_SERVICE_ROLE_KEY` in Cloudflare.
+
+## weather.ts
+
+`GET /api/weather?loc=<location slug>` returns the 7-day forecast and the most important active freeze/heat alert for a location page, from the National Weather Service (api.weather.gov: free, no key, public domain; sends the `TexasHVACNetwork (team@digitallegendsagency.com)` User-Agent). Coordinates come from `weather` in `src/config/locations.ts`; the Texas page uses the `area=TX` alert feed. Responses are cached at the edge (Cache API) for 20 minutes, so visitors never call NWS. If NWS fails the body is `null` (cached 2 minutes) and the page shows no weather panel. No env vars. Test: `npm run test:weather` (real saved NWS responses in `scripts/fixtures/`).

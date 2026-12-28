@@ -24,6 +24,7 @@
     "test:create-user": "node --import ./scripts/ts-resolve.mjs scripts/test-create-user.mjs",
     "test:ga": "node --import ./scripts/ts-resolve.mjs scripts/test-ga.mjs",
     "test:middleware": "node --import ./scripts/ts-resolve.mjs scripts/test-middleware.mjs",
+    "test:weather": "node --import ./scripts/ts-resolve.mjs scripts/test-weather.mjs",
     "test:reviews": "node --import ./scripts/ts-resolve.mjs scripts/test-reviews.mjs",
     "test:stripe": "node scripts/test-stripe.mjs",
     "test:google": "node --import ./scripts/ts-resolve.mjs scripts/test-google.mjs",
