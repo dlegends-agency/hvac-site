@@ -84,8 +84,10 @@ export async function ensureCustomer(env: Env, listingId: string, existing: stri
  */
 export async function payWithSavedCard(
   env: Env,
-  a: { customer: string; paymentMethod: string; cents: number; description: string; metadata: Record<string, string> },
-): Promise<{ ok: true; ref: string } | { ok: false; reason: string }> {
+  // idempotencyKey names this one purchase (listing, item, card, price): a double click or retry reuses it, so Stripe replays the first
+  // charge instead of making a second one (security audit 2026-12-24). Stripe keeps keys for 24 hours.
+  a: { customer: string; paymentMethod: string; cents: number; description: string; metadata: Record<string, string>; idempotencyKey: string },
+): Promise<{ ok: true; ref: string } | { ok: false; reason: string; inProgress?: boolean }> {
   let invoiceId: string | null = null;
   try {
     const meta = Object.fromEntries(Object.entries(a.metadata).map(([k, v]) => [`metadata[${k}]`, v]));
@@ -97,14 +99,16 @@ export async function payWithSavedCard(
       pending_invoice_items_behavior: "exclude", // never sweep in anything else waiting for the next invoice
       description: a.description,
       ...meta,
-    });
+    }, `${a.idempotencyKey}:invoice`);
     invoiceId = invoice.id;
-    await stripe(env, "POST", "/invoiceitems", { customer: a.customer, invoice: invoice.id, amount: String(a.cents), currency: "usd", description: a.description });
-    await stripe(env, "POST", `/invoices/${invoice.id}/finalize`, { auto_advance: "false" });
-    const paid = await stripe<{ status?: string }>(env, "POST", `/invoices/${invoice.id}/pay`, { payment_method: a.paymentMethod, off_session: "true" });
+    await stripe(env, "POST", "/invoiceitems", { customer: a.customer, invoice: invoice.id, amount: String(a.cents), currency: "usd", description: a.description }, `${a.idempotencyKey}:item`);
+    await stripe(env, "POST", `/invoices/${invoice.id}/finalize`, { auto_advance: "false" }, `${a.idempotencyKey}:finalize`);
+    const paid = await stripe<{ status?: string }>(env, "POST", `/invoices/${invoice.id}/pay`, { payment_method: a.paymentMethod, off_session: "true" }, `${a.idempotencyKey}:pay`);
     if (paid.status !== "paid") throw new Error("Payment not completed");
     return { ok: true, ref: invoice.id };
   } catch (e) {
+    // 409 = the same purchase is being charged by another request right now (a double click): leave its invoice alone.
+    if ((e as { status?: number }).status === 409) return { ok: false, reason: "Payment already in progress", inProgress: true };
     if (invoiceId) await stripe(env, "POST", `/invoices/${invoiceId}/void`, {}).catch(() => undefined);
     return { ok: false, reason: e instanceof Error ? e.message : "Payment failed" };
   }

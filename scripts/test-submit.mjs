@@ -29,8 +29,10 @@ globalThis.fetch = async (url, init = {}) => {
     if ((init.method ?? "GET") === "POST") {
       const body = JSON.parse(init.body);
       saved.push({ table, body });
-      const status = leadStatusSequence ? leadStatusSequence.shift() : saveStatus;
-      return new Response(null, { status });
+      const next = leadStatusSequence ? leadStatusSequence.shift() : saveStatus;
+      // A sequence entry may be [status, body] to return a PostgREST error body (e.g. PGRST204 for a missing column).
+      const [status, errBody] = Array.isArray(next) ? next : [next, null];
+      return new Response(errBody ? JSON.stringify(errBody) : null, { status });
     }
     if (url.includes("listings?slug=")) return new Response(JSON.stringify([{ id: "L1", business_name: "Acme" }]), { status: 200 });
     return new Response("[]", { status: 200 });
@@ -39,7 +41,7 @@ globalThis.fetch = async (url, init = {}) => {
   throw new Error(`unexpected fetch ${url}`);
 };
 reset();
-assert.deepEqual(await verifyCaptcha({}, undefined), { ok: true, skipped: true }, "no secret: nothing is checked, forms keep working");
+assert.deepEqual(await verifyCaptcha({}, undefined), { ok: false, skipped: true }, "no secret: fail closed (security audit 2026-12-24)");
 const withSecret = { ...base, TURNSTILE_SECRET_KEY: "sec" };
 assert.deepEqual(await verifyCaptcha(withSecret, "tok", "1.2.3.4"), { ok: true, skipped: false });
 assert.deepEqual(verifyCalls[0], { secret: "sec", response: "tok", remoteip: "1.2.3.4" });
@@ -55,12 +57,13 @@ const leadBody = { captcha: "tok", idempotency_key: "k1", source: "homepage", is
 // --- lead
 let res = await post(lead, leadBody);
 assert.equal(res.status, 200); assert.equal(saved.length, 1); assert.equal(saved[0].table, "leads");
-assert.match(saved[0].body.consent_text, /may call or text me about this request.*Reply STOP to opt out\. Consent isn't a condition of service\./, "the call/text consent wording is stored with the lead");
+assert.match(saved[0].body.consent_text, /may share my request with up to three independent HVAC contractors/, "the required (sharing) consent wording is stored with the lead");
+assert.equal(saved[0].body.autocontact_consent, false, "the optional automated calls/texts box is recorded separately");
 assert.ok(saved[0].body.consent_version && !Number.isNaN(Date.parse(saved[0].body.consent_at)), "consent version and time are stored");
 reset(); res = await post(lead, { ...leadBody, consent_text: "forged", consent_at: "2000-01-01" });
 assert.equal(res.status, 200); assert.notEqual(saved[0].body.consent_text, "forged", "the browser cannot choose the stored consent wording"); assert.notEqual(saved[0].body.consent_at, "2000-01-01");
-reset(); leadStatusSequence = [400, 201]; res = await post(lead, leadBody);
-assert.equal(res.status, 200, "before the consent migration has run, the lead is still saved"); assert.equal(saved.length, 2); assert.equal(saved[1].body.consent_text, undefined);
+reset(); leadStatusSequence = [[400, { code: "PGRST204", message: "Could not find the 'consent_text' column of 'leads' in the schema cache" }], 201]; res = await post(lead, leadBody);
+assert.equal(res.status, 503, "before the consent migration has run, the lead is refused, never saved without its consent record"); assert.equal(saved.length, 1);
 assert.ok(!("captcha" in saved[0].body) && !("customer_id" in saved[0].body) && !("status" in saved[0].body), "no captcha token stored, no link for a signed-out visitor");
 reset(); verifyOk = false; res = await post(lead, leadBody);
 assert.equal(res.status, 400); assert.equal((await res.json()).captcha, true); assert.equal(saved.length, 0, "a failed security check saves nothing");
@@ -71,14 +74,15 @@ reset(); res = await post(lead, { ...leadBody, referral_acknowledgment: false })
 reset(); res = await post(lead, { ...leadBody, email: undefined }); assert.equal(res.status, 400);
 reset(); res = await post(lead, leadBody, withSecret, { Authorization: "Bearer abc" });
 assert.equal(saved[0].body.customer_id, "user-1", "a signed-in customer's request is linked to their account");
-reset(); leadStatusSequence = [400, 201]; res = await post(lead, leadBody, withSecret, { Authorization: "Bearer abc" });
+reset(); leadStatusSequence = [[400, { code: "PGRST204", message: "Could not find the 'customer_id' column of 'leads' in the schema cache" }], 201]; res = await post(lead, leadBody, withSecret, { Authorization: "Bearer abc" });
 assert.equal(res.status, 200); assert.equal(saved.length, 2); assert.ok(!("customer_id" in saved[1].body), "without the customer_id column the request is still saved");
 reset(); saveStatus = 409; res = await post(lead, leadBody); assert.equal(res.status, 200, "the same request twice is stored once");
 reset(); saveStatus = 400; res = await post(lead, leadBody); assert.equal(res.status, 400);
 reset(); saveStatus = 500; res = await post(lead, leadBody); assert.equal(res.status, 502);
 reset(); res = await post(lead, "not json"); assert.equal(res.status, 400);
 reset(); res = await post(lead, leadBody, { ...withSecret, SUPABASE_SERVICE_ROLE_KEY: undefined }); assert.equal(res.status, 501);
-reset(); res = await post(lead, leadBody, base); assert.equal(res.status, 200, "CAPTCHA not configured yet: the form still works");
+reset(); res = await post(lead, leadBody, base); assert.equal(res.status, 503, "CAPTCHA not configured: the form refuses (fail closed), nothing saved"); assert.equal(saved.length, 0);
+reset(); res = await post(lead, leadBody, { ...base, ALLOW_NO_CAPTCHA: "1" }); assert.equal(res.status, 200, "local dev may opt out with ALLOW_NO_CAPTCHA=1");
 
 // --- contact
 reset(); res = await post(contact, { captcha: "tok", name: "Jo", email: "jo@x.com", topic: "General", message: "Hello there friend", status: "read" });

@@ -205,7 +205,8 @@ export function LeadDetail() {
                     <Row label="Preferred time" value={lead.preferred_contact_time} />
                     <Row label="Referral acknowledged" value={lead.referral_acknowledgment ? "Yes" : "No"} />
                     <Row label="Marketing consent" value={lead.marketing_consent ? "Yes" : "No"} />
-                    <Row label="Call/text consent" value={lead.consent_at ? `${new Date(lead.consent_at).toLocaleString()}: "${lead.consent_text ?? ""}"` : "Not recorded (before 2026-12-22)"} />
+                    <Row label="Sharing consent" value={lead.consent_at ? `${new Date(lead.consent_at).toLocaleString()}: "${lead.consent_text ?? ""}"` : "Not recorded (before 2026-12-22)"} />
+                    <Row label="Automated calls/texts" value={lead.autocontact_consent && lead.autocontact_consent_at ? `Yes, ${new Date(lead.autocontact_consent_at).toLocaleString()}: "${lead.autocontact_consent_text ?? ""}"` : "No (do not auto-call or auto-text)"} />
                   </dl>
                 </Panel>
               </div>

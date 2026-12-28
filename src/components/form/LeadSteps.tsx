@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LEAD_CONSENT_TEXT } from "@/lib/lead-consent";
+import { LEAD_AUTOCONTACT_CONSENT_TEXT, LEAD_SHARE_CONSENT_TEXT } from "@/lib/lead-consent";
 import { Building2, CalendarClock, ClipboardList, Droplets, Flame, Gauge, Home, MapPin, Power, Siren, Snowflake, Thermometer, User, Volume2, Wrench, Zap, Clock, type LucideIcon } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import type { LeadFormValues } from "@/lib/lead-schema";
@@ -164,13 +164,17 @@ export function ReviewStep({ form, goTo, devMode }: { form: F; goTo: (step: numb
               aria-describedby={errors.referralAcknowledgment ? "ack-error" : undefined}
               aria-invalid={Boolean(errors.referralAcknowledgment)} {...register("referralAcknowledgment")} />
             <span>
-              {LEAD_CONSENT_TEXT} <span className="font-semibold">(Required)</span>
+              {LEAD_SHARE_CONSENT_TEXT} <span className="font-semibold">(Required)</span>
             </span>
           </label>
           {errors.referralAcknowledgment && (
             <p id="ack-error" className="anim-fade-in mt-1.5 text-sm font-medium text-red-700">{errors.referralAcknowledgment.message}</p>
           )}
         </div>
+        <label className={checkboxLabel}>
+          <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" {...register("autocontactConsent")} />
+          <span>{LEAD_AUTOCONTACT_CONSENT_TEXT} <span className="text-slate-500">(Optional)</span></span>
+        </label>
         <label className={checkboxLabel}>
           <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" {...register("marketingConsent")} />
           <span>I&apos;d also like to receive offers and updates about HVAC services. <span className="text-slate-500">(Optional)</span></span>

@@ -1,7 +1,7 @@
 import type { LeadFormValues } from "@/lib/lead-schema";
 import { postForm } from "@/lib/post-form";
 import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
-import { LEAD_CONSENT_TEXT, LEAD_CONSENT_VERSION } from "@/lib/lead-consent";
+import { LEAD_AUTOCONTACT_CONSENT_TEXT, LEAD_CONSENT_VERSION, LEAD_SHARE_CONSENT_TEXT } from "@/lib/lead-consent";
 
 export type SubmitResult = "ok" | "not_configured" | "error";
 
@@ -33,10 +33,15 @@ export async function submitLead(values: LeadFormValues, idempotencyKey: string,
     preferred_contact_time: values.preferredContactTime || null,
     referral_acknowledgment: values.referralAcknowledgment,
     marketing_consent: values.marketingConsent,
+    autocontact_consent: values.autocontactConsent,
   };
   const res = await postForm("/api/submit/lead", row, captcha, {
     devFallback: async () => {
-      const { error } = await getSupabaseBrowser().from("leads").insert({ ...row, consent_text: LEAD_CONSENT_TEXT, consent_version: LEAD_CONSENT_VERSION, consent_at: new Date().toISOString() });
+      const now = new Date().toISOString();
+      const { error } = await getSupabaseBrowser().from("leads").insert({
+        ...row, consent_text: LEAD_SHARE_CONSENT_TEXT, consent_version: LEAD_CONSENT_VERSION, consent_at: now,
+        autocontact_consent_text: values.autocontactConsent ? LEAD_AUTOCONTACT_CONSENT_TEXT : null, autocontact_consent_at: values.autocontactConsent ? now : null,
+      });
       // 23505 = duplicate idempotency key: this exact request was already stored.
       return !error || error.code === "23505";
     },

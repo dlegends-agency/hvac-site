@@ -38,7 +38,7 @@ const mail = renderConfirmEmail('Acme <script>x</script>\r\nBcc: evil@x.com', "h
 assert.ok(!/[\r\n]/.test(mail.subject) && !mail.html.includes("<script>") && mail.html.includes("https://site.test/api/recommend/confirm?t=abc"));
 
 // --- the endpoints, with Supabase and Resend simulated
-const env = { SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", RESEND_API_KEY: "re", NOTIFY_FROM_EMAIL: "Texas HVAC Network <a@site.test>", VITE_SITE_URL: "https://site.test" };
+const env = { SUPABASE_SERVICE_ROLE_KEY: "svc", VITE_SUPABASE_URL: "https://x.supabase.co", RESEND_API_KEY: "re", NOTIFY_FROM_EMAIL: "Texas HVAC Network <a@site.test>", VITE_SITE_URL: "https://site.test", ALLOW_NO_CAPTCHA: "1" }; // CAPTCHA itself is tested in test-submit / test-audit-captcha
 const post = (body, e = env) => submit({ env: e, request: new Request("https://site.test/api/recommend/submit", { method: "POST", headers: { "CF-Connecting-IP": "203.0.113.7" }, body: typeof body === "string" ? body : JSON.stringify(body) }) });
 
 let rows, inserted, mailed, deleted, insertStatus, resendOk, patchRows, patchedWith;
@@ -151,4 +151,5 @@ assert.match(sendError("Unlock this request to send messages"), /unlocked/);
 assert.match(sendError("Too many messages. Please wait a little."), /wait/);
 assert.match(sendError("boom"), /try again/);
 
+{ const { ALLOW_NO_CAPTCHA: _, ...closed } = env; reset(); res = await post(good, closed); assert.equal(res.status, 503, "no Turnstile secret: fail closed"); assert.equal(inserted.length, 0); }
 console.log("recommendations and hours: all passed");

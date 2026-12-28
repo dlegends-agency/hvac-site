@@ -30,6 +30,10 @@ export interface Lead {
   consent_text?: string | null;
   consent_version?: string | null;
   consent_at?: string | null;
+  /** The optional automated calls/texts box (from 2026-12-24): only auto-call or auto-text this homeowner when true. */
+  autocontact_consent?: boolean | null;
+  autocontact_consent_text?: string | null;
+  autocontact_consent_at?: string | null;
   assigned_listing_id?: string | null;
   assigned_at?: string | null;
   contractor_status?: ContractorLeadStatus;

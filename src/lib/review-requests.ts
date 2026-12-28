@@ -21,7 +21,18 @@ export function fillTemplate(text: string, v: { name: string; business: string; 
 /** Where a customer writes a Google review for this business, or null when it has no Google listing connected. */
 export function reviewLink(l: { google_place_id?: string | null; google_reviews_url?: string | null }): string | null {
   if (l.google_place_id) return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(l.google_place_id)}`;
-  return l.google_reviews_url && /^https:\/\//i.test(l.google_reviews_url) ? l.google_reviews_url : null;
+  return l.google_reviews_url && isGoogleReviewUrl(l.google_reviews_url) ? l.google_reviews_url : null;
+}
+
+// Only Google's own review/maps hosts: /r/<token> redirects here, so anything else would be an open redirect on our domain.
+const GOOGLE_REVIEW_HOSTS = new Set(["search.google.com", "www.google.com", "google.com", "maps.google.com", "g.page", "maps.app.goo.gl", "g.co"]);
+function isGoogleReviewUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && GOOGLE_REVIEW_HOSTS.has(u.hostname.toLowerCase()) && !u.username && !u.password;
+  } catch {
+    return false;
+  }
 }
 
 export interface ImportRow {

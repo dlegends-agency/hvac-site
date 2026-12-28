@@ -16,7 +16,15 @@ export interface Env {
   NOTIFY_SECRET?: string; // shared with the database and the scheduled workflow so only they can trigger sending
   ANTHROPIC_API_KEY?: string; // the AI Assistant (console.anthropic.com), encrypted secret
   GOOGLE_PLACES_API_KEY?: string; // encrypted Cloudflare secret, restricted to the Places API and given a daily quota in Google Cloud
-  TURNSTILE_SECRET_KEY?: string; // encrypted Cloudflare secret for the Turnstile CAPTCHA; when missing the CAPTCHA is not checked
+  TURNSTILE_SECRET_KEY?: string; // encrypted Cloudflare secret for the Turnstile CAPTCHA; when missing, the public forms refuse every submission
+  ALLOW_NO_CAPTCHA?: string; // "1" ONLY in a local .dev.vars, to use the forms without Turnstile; never set in Cloudflare
+  RATE_LIMIT?: KvLike; // optional KV namespace binding: per-IP limits shared by every edge location (in-memory per isolate without it)
+}
+
+/** The two methods of a Cloudflare KV namespace that the rate limiter uses. */
+export interface KvLike {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 
 export type Plan = "featured" | "premium";
@@ -70,15 +78,20 @@ export function intervalForPrice(env: Env, priceId: string | undefined): Interva
 }
 
 /** Calls the Stripe REST API: a form-encoded body for POST, the query string for GET. */
-export async function stripe<T>(env: Env, method: "GET" | "POST", path: string, params?: Record<string, string>): Promise<T> {
+/** Calls Stripe. A thrown error carries the HTTP `status`. Pass `idempotencyKey` on any POST that moves money, so a retry cannot repeat it. */
+export async function stripe<T>(env: Env, method: "GET" | "POST", path: string, params?: Record<string, string>, idempotencyKey?: string): Promise<T> {
   const query = method === "GET" && params ? `?${new URLSearchParams(params).toString()}` : "";
   const res = await fetch(`https://api.stripe.com/v1${path}${query}`, {
     method,
-    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: {
+      Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+    },
     body: method === "POST" && params ? new URLSearchParams(params).toString() : undefined,
   });
   const data = (await res.json()) as T & { error?: { message?: string } };
-  if (!res.ok) throw new Error(`Stripe ${res.status}: ${data.error?.message ?? "request failed"}`);
+  if (!res.ok) throw Object.assign(new Error(`Stripe ${res.status}: ${data.error?.message ?? "request failed"}`), { status: res.status });
   return data;
 }
 

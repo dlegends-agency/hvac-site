@@ -102,7 +102,7 @@ globalThis.fetch = async (url) => {
   if (db === "down") return new Response("boom", { status: 500 });
   const u = new URL(url);
   const slug = u.searchParams.get("slug");
-  const rows = u.pathname.endsWith("/listings") ? [listing] : [post];
+  const rows = u.pathname.endsWith("/public_listings") ? [listing] : [post];
   assert.equal(u.searchParams.get("status"), "eq.published");
   return Response.json(rows.filter((r) => `eq.${r.slug}` === slug));
 };
