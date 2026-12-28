@@ -16,6 +16,8 @@ export interface ForecastPeriod {
   temperature: number;
   unit: string;
   shortForecast: string;
+  /** Chance of precipitation in percent, when NWS gives one. */
+  precip?: number | null;
 }
 
 export interface WeatherAlert {
@@ -42,6 +44,7 @@ export interface ForecastDay {
   high: number | null;
   low: number | null;
   shortForecast: string;
+  precip: number | null;
 }
 
 const FREEZE = /freeze|frost|wind chill|winter storm|ice storm|extreme cold|cold weather|blizzard/i;
@@ -71,9 +74,11 @@ export function parseForecast(body: unknown): ForecastPeriod[] {
         temperature: p.temperature as number,
         unit: str(p.temperatureUnit) || "F",
         shortForecast: str(p.shortForecast),
+        precip: typeof obj(p.probabilityOfPrecipitation).value === "number" ? (obj(p.probabilityOfPrecipitation).value as number) : null,
       };
     })
-    .filter((p) => p.name && Number.isFinite(p.temperature))
+    // NWS has sent placeholder values such as -100°F, so anything far outside what Texas can see is dropped.
+    .filter((p) => p.name && Number.isFinite(p.temperature) && (p.unit !== "F" || (p.temperature >= -40 && p.temperature <= 130)))
     .slice(0, 14);
 }
 
@@ -105,13 +110,18 @@ export function pickAlert(alerts: (WeatherAlert & { rank: number })[], now = Dat
   return a ? { event: a.event, kind: a.kind, headline: a.headline, until: a.until, areaDesc: a.areaDesc } : null;
 }
 
-/** Day/night periods folded into up to 7 days with a high and a low. A leading "Tonight" becomes its own day. */
+/** Day/night periods folded into up to 7 days with a high and a low. A leading "Tonight" becomes its own day;
+ *  a leading "Overnight" (the tail of last night) is skipped so it doesn't push the seventh day off. */
 export function toDays(periods: ForecastPeriod[]): ForecastDay[] {
   const days: ForecastDay[] = [];
-  for (const p of periods) {
+  for (const p of periods[0]?.name === "Overnight" ? periods.slice(1) : periods) {
     const last = days[days.length - 1];
-    if (!p.isDaytime && last && last.low === null) last.low = p.temperature;
-    else days.push({ name: p.name, high: p.isDaytime ? p.temperature : null, low: p.isDaytime ? null : p.temperature, shortForecast: p.shortForecast });
+    if (!p.isDaytime && last && last.low === null) {
+      last.low = p.temperature;
+      if (typeof p.precip === "number") last.precip = Math.max(last.precip ?? 0, p.precip);
+    } else {
+      days.push({ name: p.name, high: p.isDaytime ? p.temperature : null, low: p.isDaytime ? null : p.temperature, shortForecast: p.shortForecast, precip: p.precip ?? null });
+    }
   }
   return days.slice(0, 7);
 }
