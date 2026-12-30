@@ -9,9 +9,28 @@ interface Result<T> {
   loading: boolean;
 }
 
+declare global {
+  interface Window {
+    __BLOG_POSTS__?: PostSummary[];
+  }
+}
+
+// The published posts read at build time by scripts/prerender.mjs, so the prerendered /blog HTML links every post (crawlers see
+// the list without running JS). The same list is written into the page as window.__BLOG_POSTS__ so hydration matches.
+let prerenderPosts: PostSummary[] | undefined;
+export function setPrerenderPosts(posts: PostSummary[] | undefined) {
+  prerenderPosts = posts;
+}
+function seedPosts(): PostSummary[] | undefined {
+  return typeof window === "undefined" ? prerenderPosts : window.__BLOG_POSTS__;
+}
+
 /** Published posts, newest first. Row level security guarantees only published rows are returned. */
 export function usePublishedPosts(): Result<PostSummary[]> {
-  const [state, setState] = useState<Result<PostSummary[]>>({ data: [], loading: isSupabaseConfigured });
+  const [state, setState] = useState<Result<PostSummary[]>>(() => {
+    const seed = seedPosts();
+    return seed ? { data: seed, loading: false } : { data: [], loading: isSupabaseConfigured };
+  });
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     getSupabaseBrowser()

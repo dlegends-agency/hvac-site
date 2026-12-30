@@ -16,8 +16,9 @@ import { faqs } from "@/config/faq";
 import { faqLd, webPageLd } from "@/lib/schema";
 import { usePageMeta } from "@/lib/use-page-meta";
 
-const title = `About Us | ${siteConfig.brand.name}`;
-const description = "Texas HVAC Network helps people with heating and cooling problems find independent local HVAC contractors. See how it works, the services covered and answers to common questions.";
+// This is the homeowner landing page (hero, request form, FAQ), so its title targets the repair-help search, not "about us".
+const title = "Need HVAC Repair in Texas? Find a Local HVAC Contractor";
+const description = `Heating or AC trouble in Texas? Tell us what's wrong and where you are, and ${siteConfig.brand.name} helps you find a suitable independent local HVAC contractor.`;
 
 export default function AboutPage() {
   usePageMeta({

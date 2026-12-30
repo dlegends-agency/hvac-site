@@ -34,7 +34,7 @@ export function Footer() {
           <nav aria-label="HVAC services">
             <h2 className={col}>HVAC Services</h2>
             <ul className={list}>
-              {servicePages.slice(0, 8).map((s) => (
+              {servicePages.map((s) => (
                 <li key={s.slug}><Link to={servicePath(s.slug)} className="hover:text-white">{s.name}</Link></li>
               ))}
               <li><Link to="/services" className="font-semibold hover:text-white">All services →</Link></li>
