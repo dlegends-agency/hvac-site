@@ -11,8 +11,11 @@ import { locations } from "../src/config/locations";
 import { servicePages } from "../src/config/serviceContent";
 import { listingSeo, postSeo } from "../src/lib/page-seo";
 import { publicView } from "../src/lib/plans";
+import { esc, listingBodyHtml, postBodyHtml } from "./_lib/page-body";
 import type { SeoMeta } from "../src/lib/seo-store";
 import type { Listing, Post } from "../src/lib/types";
+
+export { esc };
 
 const DOMAIN = "texashvacnetwork.com";
 const SITE = `https://${DOMAIN}`;
@@ -91,8 +94,7 @@ async function published<T>(env: Env, table: "public_listings" | "posts", slug: 
   }
 }
 
-export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const jsonForScript = (data: object) =>
+export const jsonForScript = (data: object) =>
   JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
 /** The same tags scripts/prerender.mjs writes for prerendered pages, every value escaped. */
@@ -116,7 +118,7 @@ export function headTags(meta: SeoMeta): string {
 
 type Element = {
   setAttribute(name: string, value: string): void;
-  setInnerContent(content: string): void;
+  setInnerContent(content: string, options?: { html: boolean }): void;
   remove(): void;
   append(content: string, options?: { html: boolean }): void;
 };
@@ -129,13 +131,22 @@ declare const HTMLRewriter: new () => {
 const SEO_SELECTORS = ["title", 'meta[name="description"]', 'meta[name="robots"]', 'meta[property^="og:"]', 'meta[name^="twitter:"]',
   'link[rel="canonical"]', "script[data-seo-jsonld]"];
 
-/** Replaces the head's SEO tags with `meta` and empties #root (the app renders it in the browser). */
-function rewritePage(res: Response, meta: SeoMeta, status = res.status): Response {
+/** Replaces the head's SEO tags with `meta` and writes `bodyHtml` (or empties #root when none). */
+function rewritePage(res: Response, meta: SeoMeta, status = res.status, bodyHtml = ""): Response {
   let rewriter = new HTMLRewriter();
   for (const selector of SEO_SELECTORS) rewriter = rewriter.on(selector, { element: (el) => el.remove() });
   const out = rewriter
     .on("head", { element: (el) => el.append(headTags(meta), { html: true }) })
-    .on("#root", { element: (el) => el.setInnerContent("") })
+    .on("#root", {
+      element: (el) => {
+        if (bodyHtml) {
+          el.setAttribute("data-fallback", "1");
+          el.setInnerContent(bodyHtml, { html: true });
+        } else {
+          el.setInnerContent("");
+        }
+      },
+    })
     .transform(res);
   const headers = new Headers(out.headers);
   headers.delete("etag"); // the home page's ETag does not describe this HTML
@@ -171,8 +182,12 @@ async function page(request: Request, url: URL, env: Env, next: () => Promise<Re
     route.kind === "listing" ? await published<Listing>(env, "public_listings", route.slug) : await published<Post>(env, "posts", route.slug);
   if (row === undefined) return rewriteShell(res, `${SITE}${url.pathname.replace(/\/$/, "")}`);
   if (row === null) return rewritePage(res, { title: route.kind === "listing" ? "Listing not found" : "Article not found", noindex: true }, 404);
-  const meta = route.kind === "listing" ? listingSeo(publicView(row as Listing), SITE) : postSeo(row as Post, SITE, BRAND);
-  return rewritePage(res, meta);
+  if (route.kind === "listing") {
+    const pub = publicView(row as Listing);
+    return rewritePage(res, listingSeo(pub, SITE), res.status, listingBodyHtml(pub));
+  }
+  const post = row as Post;
+  return rewritePage(res, postSeo(post, SITE, BRAND), res.status, postBodyHtml(post));
 }
 
 export const onRequest = async ({ request, next, env }: { request: Request; next: () => Promise<Response>; env: Env }) => {

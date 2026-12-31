@@ -21,7 +21,7 @@ globalThis.HTMLRewriter = class {
             const n = $(node);
             element({
               setAttribute: (k, v) => n.attr(k, v),
-              setInnerContent: (t) => n.text(t),
+              setInnerContent: (t, o) => (o?.html ? n.html(t) : n.text(t)),
               remove: () => n.remove(),
               append: (t, o) => n.append(o?.html ? t : t.replace(/&/g, "&amp;").replace(/</g, "&lt;")),
             });
@@ -88,11 +88,13 @@ const HOME = `<!doctype html><html lang="en"><head><meta charset="UTF-8" />
 
 const listing = {
   slug: "acme-air", status: "published", business_name: `Acme "Air" <script>alert(1)</script> & Sons`, description: "Cooling & heating </script><b>",
-  phone: "512-555-0100", address: "1 Main St", city: "Austin", state: "TX", postal_code: "78701", plan: "free",
+  phone: "512-555-0100", address: "1 Main St", city: "Austin", state: "Texas", postal_code: "78701", plan: "free",
+  services: ["AC Repair"], website: "https://acme.example.com", email: "hi@acme.example.com", service_areas: "Round Rock",
   business_hours: { mon: { open: "08:00", close: "17:00" } },
 };
 const post = {
   slug: "ac-not-cooling", status: "published", title: "Why your AC isn't cooling", excerpt: "Excerpt", meta_description: "Meta description",
+  content: "## Quick checks\n\nCheck your **thermostat** and [filter guide](/services/ac-repair). Ignore [bad](javascript:alert(1)) and <b>raw</b>.\n\n- Check breaker\n- Check filter",
   cover_image: "/blog/ac-not-cooling-common-causes.svg", published_at: "2026-11-01T00:00:00Z", updated_at: "2026-11-02T00:00:00Z",
 };
 let db = "up";
@@ -146,7 +148,7 @@ assert.equal(nextCalls, 0);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("etag"), null);
   assert.equal(h.titles, 1);
-  assert.equal(h.title, `Acme "Air" <script>alert(1)</script> & Sons | HVAC in Austin, TX`);
+  assert.equal(h.title, `Acme "Air" <script>alert(1)</script> & Sons | HVAC in Austin, Texas`);
   assert.equal(h.ogTitle, h.title);
   assert.equal(h.description, "Cooling & heating </script><b>");
   assert.equal(h.canonical, "https://texashvacnetwork.com/directory/acme-air");
@@ -154,7 +156,12 @@ assert.equal(nextCalls, 0);
   assert.equal(h.ogImage, "https://texashvacnetwork.com/og-default.png");
   assert.equal(h.canonicals, 1);
   assert.equal(h.robots, undefined);
-  assert.equal(h.root, "");
+  assert.equal($("#root").attr("data-fallback"), "1");
+  assert.equal($("h1").length, 1);
+  assert.equal($("h1").text(), listing.business_name);
+  assert.ok($('a[href="tel:5125550100"]').length >= 1, "server HTML links phone");
+  assert.ok($('a[href="/hvac-contractor-austin"]').length >= 1, "server HTML links matching city page");
+  assert.ok(!text.includes("Round Rock") && !text.includes("hi@acme.example.com"), "free listing hides paid-only fields in server HTML");
   assert.equal($("script").length, 1, "no injected <script>: only the JSON-LD");
   assert.equal($("b").length, 0, "no injected markup");
   assert.ok(!text.includes("Home description") && !text.includes("Bidding Platform"), "no home page tags left");
@@ -166,13 +173,17 @@ assert.equal(nextCalls, 0);
   assert.equal(ld.url, "https://texashvacnetwork.com/directory/acme-air");
   assert.equal(ld.openingHoursSpecification, undefined);
 }
-// A featured listing keeps its opening hours.
+// A featured listing keeps its opening hours, services, website and service areas.
 listing.plan = "featured";
-assert.equal(JSON.parse(head((await get("/directory/acme-air")).$).jsonLd[0]).openingHoursSpecification.length, 1);
+{
+  const { $, text } = await get("/directory/acme-air");
+  assert.equal(JSON.parse(head($).jsonLd[0]).openingHoursSpecification.length, 1);
+  assert.ok(text.includes("Round Rock") && text.includes("AC Repair") && text.includes("8:00 AM"), "featured listing shows paid fields");
+}
 
 // Blog post.
 {
-  const { res, $ } = await get("/blog/ac-not-cooling/");
+  const { res, text, $ } = await get("/blog/ac-not-cooling/");
   const h = head($);
   assert.equal(res.status, 200);
   assert.equal(h.title, "Why your AC isn't cooling");
@@ -180,6 +191,15 @@ assert.equal(JSON.parse(head((await get("/directory/acme-air")).$).jsonLd[0]).op
   assert.equal(h.ogType, "article");
   assert.equal(h.canonical, "https://texashvacnetwork.com/blog/ac-not-cooling");
   assert.equal(h.ogImage, "https://texashvacnetwork.com/blog/ac-not-cooling-common-causes.svg");
+  assert.equal($("#root").attr("data-fallback"), "1");
+  assert.equal($("h1").text(), post.title);
+  assert.equal($("h2").text(), "Quick checks");
+  assert.equal($("strong").text(), "thermostat");
+  assert.equal($("li").length, 2);
+  assert.equal($('a[href="/services/ac-repair"]').text(), "filter guide");
+  assert.equal($('a[href^="javascript:"]').length, 0, "javascript: link stripped");
+  assert.equal($("b").length, 0, "raw <b> escaped");
+  assert.ok(text.includes("&lt;b&gt;raw&lt;/b&gt;"));
   const ld = JSON.parse(h.jsonLd[0]);
   assert.equal(ld["@type"], "BlogPosting");
   assert.equal(ld.mainEntityOfPage, "https://texashvacnetwork.com/blog/ac-not-cooling");
