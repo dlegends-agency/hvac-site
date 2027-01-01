@@ -36,6 +36,7 @@ globalThis.HTMLRewriter = class {
 };
 
 const { onRequest, classify, REDIRECTS, esc, headTags } = await import("../functions/_middleware.ts");
+const { cleanMetaDescription } = await import("../src/lib/page-seo.ts");
 const { servicePages } = await import("../src/config/serviceContent.ts");
 const { locations } = await import("../src/config/locations.ts");
 
@@ -247,6 +248,16 @@ assert.equal(preview.res.status, 404);
 assert.equal(preview.res.headers.get("x-robots-tag"), "noindex, nofollow");
 
 assert.equal(esc(`<a href="x" title='y'>&</a>`), "&lt;a href=&quot;x&quot; title=&#39;y&#39;&gt;&amp;&lt;/a&gt;");
+// Meta description cleanup: word-boundary ellipsis and "a" -> "an" before vowel/HVAC words.
+assert.equal(cleanMetaDescription("Acme is a Electrician business in Austin, Texas."), "Acme is an Electrician business in Austin, Texas.");
+assert.equal(cleanMetaDescription("Acme is a HVAC business in Austin, Texas."), "Acme is an HVAC business in Austin, Texas.");
+const longDesc = "1 Priority Environmental Services, Llc appears in public government vendor records (Texas Comptroller Centralized Master Bidders List (CMBL)) for heating, air conditioning and ventilation.";
+const cleanedLong = cleanMetaDescription(longDesc);
+assert.ok(cleanedLong.length <= 155 && cleanedLong.endsWith("…") && !cleanedLong.endsWith(" ,…"), cleanedLong);
+assert.ok(cleanedLong.endsWith("for…") || cleanedLong.endsWith("heating…"), cleanedLong);
+for (const slug of ["fort-worth", "katy", "spring", "plano"]) {
+  assert.equal((await get(`/hvac-contractor-${slug}`)).res.status, 200);
+}
 // The raw tags (before any re-parsing) carry no live markup.
 const raw = headTags({ title: `a"><script>x</script>`, description: `d' onload='x`, path: "/p?a=1&b=<2>", jsonLd: { t: "</script><script>x</script>\u2028" } });
 assert.ok(!/<script>x/.test(raw) && !raw.includes(`"><`) && !raw.includes("'x"), raw);
