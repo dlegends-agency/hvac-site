@@ -4,8 +4,35 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { loadEnv } from "vite";
+
 const dist = "dist";
-const { render, prerenderRoutes, siteUrl, brandName } = await import(pathToFileURL(join(".ssr", "entry-server.js")).href);
+const { render, prerenderRoutes, siteUrl, brandName, setPrerenderPosts } = await import(pathToFileURL(join(".ssr", "entry-server.js")).href);
+
+// Published blog posts, read once at build time so /blog is prerendered with a link to every post (the browser still refetches
+// after load). Same columns and filter as usePublishedPosts. Without Supabase settings, or if the request fails, /blog is
+// prerendered with its loading state exactly as before.
+async function publishedPosts() {
+  const env = loadEnv("production", process.cwd(), "VITE_");
+  const url = env.VITE_SUPABASE_URL?.replace(/\/+$/, "");
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return undefined;
+  try {
+    const res = await fetch(
+      `${url}/rest/v1/posts?select=slug,title,excerpt,cover_image,published_at,updated_at&status=eq.published&order=published_at.desc`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) },
+    );
+    if (!res.ok) return undefined;
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : undefined;
+  } catch {
+    return undefined;
+  }
+}
+const posts = await publishedPosts();
+setPrerenderPosts(posts);
+console.log(posts ? `Blog posts for prerendering: ${posts.length}` : "Blog posts for prerendering: none (no Supabase settings or request failed)");
+const postsScript = posts ? `<script>window.__BLOG_POSTS__=${JSON.stringify(posts).replace(/</g, "\\u003c")}</script>` : "";
 
 const template = await readFile(join(dist, "index.html"), "utf8");
 if (!template.includes("<!--seo:start-->") || !template.includes('<div id="root"></div>')) {
@@ -45,6 +72,8 @@ for (const route of prerenderRoutes) {
   if (!meta) throw new Error(`No SEO metadata recorded for ${route}`);
   let page = template.replace(seoBlock, `<!--seo:start-->\n    ${head(meta)}\n    <!--seo:end-->`);
   page = page.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+  // Only pages that rendered the post list need the same list for hydration.
+  if (postsScript && html.includes('href="/blog/')) page = page.replace("</head>", `${postsScript}\n  </head>`);
   const file = route === "/" ? join(dist, "index.html") : join(dist, `${route.slice(1)}.html`);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, page);

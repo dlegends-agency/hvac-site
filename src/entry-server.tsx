@@ -5,6 +5,8 @@ import { staticRoutes } from "./config/routes";
 import { siteConfig } from "./config/site";
 import { takeSeo } from "./lib/seo-store";
 
+export { setPrerenderPosts } from "./lib/blog";
+
 export const siteUrl = siteConfig.url;
 export const brandName = siteConfig.brand.name;
 

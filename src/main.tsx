@@ -15,8 +15,10 @@ const app = (
 );
 
 const root = document.getElementById("root")!;
-// Prerendered pages already contain HTML, so hydrate it; other routes render from scratch.
-if (root.hasChildNodes()) hydrateRoot(root, app);
+const fallback = root.hasAttribute("data-fallback");
+if (fallback) root.removeAttribute("data-fallback");
+// Prerendered pages already contain matching React HTML, so hydrate them; server-fallback and shell routes render from scratch.
+if (root.hasChildNodes() && !fallback) hydrateRoot(root, app);
 else createRoot(root).render(app);
 
 loadTagManager();

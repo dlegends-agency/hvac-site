@@ -1,0 +1,48 @@
+query,intent,monthly volume,difficulty,target URL,status,current position,last checked
+hvac repair texas,homeowner / transactional,unknown (no keyword tool),unknown,/about,live (title retargeted 2026-12-30),not verified (no GSC),2026-12-30
+hvac contractor texas,homeowner / local,unknown,unknown,/hvac-contractor-texas,live,not verified,2026-12-30
+hvac contractor houston,homeowner / local,unknown,unknown,/hvac-contractor-houston,live,not verified,2026-12-30
+hvac contractor dallas,homeowner / local,unknown,unknown,/hvac-contractor-dallas,live,not verified,2026-12-30
+hvac contractor austin,homeowner / local,unknown,unknown,/hvac-contractor-austin,live,not verified,2026-12-30
+hvac contractor san antonio,homeowner / local,unknown,unknown,/hvac-contractor-san-antonio,live,not verified,2026-12-30
+hvac contractor fort worth,homeowner / local,unknown,unknown,/hvac-contractor-fort-worth,PR (shipped 2026-12-31 in PR #32),not verified,2026-12-31
+hvac contractor katy tx,homeowner / local,unknown,unknown,/hvac-contractor-katy,PR (shipped 2026-12-31 in PR #32),not verified,2026-12-31
+hvac contractor spring tx,homeowner / local,unknown,unknown,/hvac-contractor-spring,PR (shipped 2026-12-31 in PR #32),not verified,2026-12-31
+hvac contractor plano,homeowner / local,unknown,unknown,/hvac-contractor-plano,PR (shipped 2026-12-31 in PR #32),not verified,2026-12-31
+hvac contractor arlington tx,homeowner / local,unknown,unknown,/hvac-contractor-arlington,PR (shipped 2027-01-01 in PR #32),not verified,2027-01-01
+hvac contractor humble tx,homeowner / local,unknown,unknown,/hvac-contractor-humble,PR (shipped 2027-01-01 in PR #32),not verified,2027-01-01
+hvac contractor irving tx,homeowner / local,unknown,unknown,/hvac-contractor-irving,PR (shipped 2027-01-01 in PR #32),not verified,2027-01-01
+hvac contractor el paso,homeowner / local,unknown,unknown,/hvac-contractor-el-paso,PR (shipped 2027-01-01 in PR #32),not verified,2027-01-01
+best hvac companies houston,homeowner / commercial investigation,unknown,unknown,(none),gap,not verified,2026-12-30
+hvac contractor directory texas,homeowner / navigational,unknown,unknown,/directory,live,not verified,2026-12-30
+check texas hvac license tdlr,homeowner / informational,unknown,unknown,(none),gap,not verified,2026-12-30
+how to choose an hvac contractor,homeowner / informational,unknown,unknown,/blog/how-to-choose-an-hvac-contractor,live,not verified,2026-12-30
+ac not cooling,homeowner / informational,unknown,unknown,/blog/ac-not-cooling-common-causes,live,not verified,2026-12-30
+ac repair,homeowner / informational,unknown,unknown,/services/ac-repair,live,not verified,2026-12-30
+ac repair vs replace,homeowner / informational,unknown,unknown,/services/ac-replacement,live (overlaps /blog/hvac-repair-or-replace-aging-system),not verified,2026-12-30
+hvac repair or replace,homeowner / informational,unknown,unknown,/blog/hvac-repair-or-replace-aging-system,live (overlap: pick one primary with /services/ac-replacement),not verified,2026-12-30
+emergency ac repair,homeowner / transactional,unknown,unknown,/services/emergency-ac-repair,live,not verified,2026-12-30
+furnace blowing cold air,homeowner / informational,unknown,unknown,/services/furnace-repair,live,not verified,2026-12-30
+furnace not heating,homeowner / informational,unknown,unknown,/blog/furnace-not-heating-what-to-check,live (close to /services/furnace-repair),not verified,2026-12-30
+heat pump not heating,homeowner / informational,unknown,unknown,/services/heat-pump-repair,live,not verified,2026-12-30
+heat pump vs furnace,homeowner / informational,unknown,unknown,/services/heat-pump-installation,live,not verified,2026-12-30
+mini split installation cost,homeowner / commercial investigation,unknown,unknown,/services/mini-split-installation,live,not verified,2026-12-30
+hvac financing,homeowner / commercial investigation,unknown,unknown,/services/hvac-financing,live,not verified,2026-12-30
+commercial hvac repair,business / transactional,unknown,unknown,/services/commercial-hvac-repair,live,not verified,2026-12-30
+duct sealing,homeowner / informational,unknown,unknown,/services/duct-services,live,not verified,2026-12-30
+whole house humidifier installation,homeowner / informational,unknown,unknown,/services/indoor-air-quality,live,not verified,2026-12-30
+mobile home ac repair,homeowner / informational,unknown,unknown,/services/mobile-home-hvac,live,not verified,2026-12-30
+thermostat blank screen,homeowner / informational,unknown,unknown,/blog/thermostat-problems-troubleshooting,live,not verified,2026-12-30
+water leaking from ac,homeowner / informational,unknown,unknown,/blog/water-leaking-from-hvac-system,live,not verified,2026-12-30
+hvac making noise,homeowner / informational,unknown,unknown,/blog/strange-hvac-noises-what-they-mean,live,not verified,2026-12-30
+hvac maintenance checklist,homeowner / informational,unknown,unknown,/blog/hvac-maintenance-checklist-by-season,live,not verified,2026-12-30
+gas smell from furnace,homeowner / informational,unknown,unknown,/blog/gas-smell-carbon-monoxide-hvac-safety,live,not verified,2026-12-30
+texas hvac bidding platform,contractor / navigational,unknown,unknown,/,live,not verified,2026-12-30
+hvac leads texas,contractor / transactional,unknown,unknown,/pricing,live (page targets "pricing for hvac contractors"),not verified,2026-12-30
+buy hvac leads,contractor / transactional,unknown,unknown,(none),gap,not verified,2026-12-30
+hvac building permit leads texas,contractor / transactional,unknown,unknown,/,live (shares home page),not verified,2026-12-30
+texas government hvac bids,contractor / transactional,unknown,unknown,(none),gap,not verified,2026-12-30
+angi alternative for hvac contractors,contractor / commercial investigation,unknown,unknown,(none),gap,not verified,2026-12-30
+thumbtack vs angi for hvac,contractor / commercial investigation,unknown,unknown,(none),gap,not verified,2026-12-30
+list my hvac business free texas,contractor / transactional,unknown,unknown,/directory/add,live,not verified,2026-12-30
+texas hvac network,brand,unknown,unknown,/,live (texashvacauthority.com also ranks),not verified,2026-12-30

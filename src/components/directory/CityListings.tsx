@@ -30,7 +30,16 @@ export function CityListings({ location }: { location: ServiceLocation }) {
       </ul>
       {matches.length > shown.length && (
         <p className="mt-6">
-          <Link to="/directory" className="font-semibold text-primary hover:underline">View all {matches.length} businesses in the directory →</Link>
+          <Link
+            to={
+              location.type === "city"
+                ? `/directory?state=${encodeURIComponent(location.state)}&city=${encodeURIComponent(location.name)}`
+                : `/directory?state=${encodeURIComponent(location.name)}`
+            }
+            className="font-semibold text-primary hover:underline"
+          >
+            View all {matches.length} businesses in the directory →
+          </Link>
         </p>
       )}
     </>

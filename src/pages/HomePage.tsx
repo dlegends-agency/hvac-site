@@ -7,7 +7,7 @@ import { HomeContractors } from "@/components/sections/HomeContractors";
 import { buttonClass } from "@/components/ui/Button";
 import { plans, unlockPrice } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
-import { webPageLd } from "@/lib/schema";
+import { organizationLd, webPageLd } from "@/lib/schema";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const SIGNUP = "/contractor/login?mode=signup";
@@ -37,7 +37,7 @@ const AI: { icon: ReactNode; title: string; body: string }[] = [
 
 export default function HomePage() {
   const { seo } = siteConfig;
-  usePageMeta({ title: seo.title, description: seo.description, path: "/", jsonLd: webPageLd(seo.title, seo.description, "/") });
+  usePageMeta({ title: seo.title, description: seo.description, path: "/", jsonLd: [webPageLd(seo.title, seo.description, "/"), organizationLd()] });
   const [free, featured, premium] = plans;
 
   return (

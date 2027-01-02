@@ -58,9 +58,11 @@ export function ImportBusinesses({ onDone }: { onDone: () => void }) {
         ks.forEach((k) => known.add(k));
         const id = crypto.randomUUID();
         const services = get(c.svc).split(";").map((s) => s.trim()).filter(Boolean).slice(0, 12);
+        const cat = get(c.cat) || "heating and air conditioning";
+        const article = /^(?:HVAC\b|[aeiou])/i.test(cat) ? "an" : "a";
         rows.push({
           id, slug: `${slugify(`${l.business_name} ${l.city}`)}-${id.slice(0, 4)}`, status: "published", source: "agent", unclaimed: true,
-          business_name: l.business_name, description: `${l.business_name} is a ${get(c.cat) || "heating and air conditioning"} business in ${l.city}, ${l.state}. This profile was created from public business listings. The business has not claimed it yet.`.slice(0, 2000),
+          business_name: l.business_name, description: `${l.business_name} is ${article} ${cat} business in ${l.city}, ${l.state}. This profile was created from public business listings. The business has not claimed it yet.`.slice(0, 2000),
           services: services.length ? services : ["HVAC Services"], emergency_service: false,
           phone: l.phone, email: l.email || null, website: l.website.slice(0, 300) || null, address: l.address.slice(0, 200) || null,
           city: l.city.slice(0, 100), state: l.state.slice(0, 100), postal_code: l.postal_code.slice(0, 20) || null, service_areas: l.city,

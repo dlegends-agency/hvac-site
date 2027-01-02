@@ -35,12 +35,13 @@ const cityServices = ["ac-repair", "emergency-ac-repair", "furnace-repair", "hea
 
 function locationFaqs(loc: ServiceLocation): FaqItem[] {
   const place = loc.type === "city" ? `${loc.name}, ${loc.state}` : loc.name;
-  return [
+  const base: FaqItem[] = [
     { question: `How do I find an HVAC contractor in ${loc.name}?`, answer: `Submit a service request describing your heating or cooling problem and your address, or browse the directory for businesses listed in ${place}. We help look for suitable independent contractors where available. Always verify licensing and insurance yourself.` },
     { question: `Do you guarantee a contractor will serve my ${loc.name} address?`, answer: `No. Contractor coverage in ${place} has not been confirmed, and availability varies. We can't promise a match, a response time or a booking.` },
     { question: `Can I request emergency AC or furnace repair in ${loc.name}?`, answer: `Yes, you can mark your request as urgent. That doesn't guarantee that a contractor is available, and we can't promise response times. If there is a gas smell or carbon monoxide alarm, leave the building and contact emergency services or your utility first.` },
     { question: `Is HVAC repair in ${loc.name} different from other places?`, answer: loc.context },
   ];
+  return loc.extraFaqs ? [...base, ...loc.extraFaqs] : base;
 }
 
 export default function LocationPage({ slug }: { slug: string }) {
@@ -51,9 +52,9 @@ export default function LocationPage({ slug }: { slug: string }) {
     [loc],
   );
 
-  const title = loc ? `HVAC Contractor ${loc.name}${loc.type === "city" ? `, ${loc.state}` : ""} | Repair Help` : "Not found";
+  const title = loc ? loc.metaTitle ?? `HVAC Contractor ${loc.name}${loc.type === "city" ? `, ${loc.state}` : ""} | Repair Help` : "Not found";
   const description = loc
-    ? `Looking for an HVAC contractor in ${locationLabel(loc)}? Tell us about your heating or AC problem. We help you look for suitable local repair options.`
+    ? loc.metaDescription ?? `Looking for an HVAC contractor in ${locationLabel(loc)}? Tell us about your heating or AC problem. We help you look for suitable local repair options.`
     : "";
 
   usePageMeta(
@@ -79,8 +80,8 @@ export default function LocationPage({ slug }: { slug: string }) {
                 HVAC Contractor in {locationLabel(loc)}
               </h1>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">
-                Having trouble with your heating or air conditioning in {loc.name}? Tell us what&apos;s happening and where you&apos;re located.
-                We&apos;ll help you look for a suitable independent HVAC contractor for your repair needs.
+                {loc.heroLead ??
+                  `Having trouble with your heating or air conditioning in ${loc.name}? Tell us what's happening and where you're located. We'll help you look for a suitable independent HVAC contractor for your repair needs.`}
               </p>
               <p className="mt-3 max-w-2xl text-slate-600">{loc.context}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -106,6 +107,22 @@ export default function LocationPage({ slug }: { slug: string }) {
         </section>
 
         <WeatherPanel location={loc} />
+
+        {loc.localDetails && loc.localDetails.length > 0 && (
+          <section aria-labelledby="loc-local-details" className="bg-surface py-12">
+            <div className="mx-auto max-w-site px-4 sm:px-6">
+              <h2 id="loc-local-details" className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+                {loc.localHeading ?? `Local HVAC notes for ${loc.name}`}
+              </h2>
+              <div className="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-slate-700">
+                {loc.localDetails.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+                {loc.localAction && <p className="font-semibold text-navy">{loc.localAction}</p>}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="loc-services" className="bg-white py-14">
           <div className="mx-auto max-w-site px-4 sm:px-6">
