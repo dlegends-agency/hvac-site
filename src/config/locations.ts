@@ -39,7 +39,7 @@ export const locations: ServiceLocation[] = [
   {
     slug: "texas", name: "Texas", state: "Texas", type: "state", path: path("texas"), weather: { lat: 30.2672, lon: -97.7431, label: "Austin (Central Texas)", alertArea: "TX" }, image: "/images/hero.jpg", imageAlt: "Technician servicing an outdoor air conditioning unit at a home", imageFocus: "object-[50%_45%]", coverageConfirmed: false,
     context: "Texas homes and businesses rely heavily on air conditioning through long, hot summers, while heating still matters during cold snaps. Climate varies a lot from the Gulf Coast to the Panhandle, so the right equipment and service needs differ by region.",
-    nearby: ["austin", "dallas", "fort-worth", "houston", "san-antonio"],
+    nearby: ["austin", "dallas", "fort-worth", "houston", "san-antonio", "el-paso"],
   },
   {
     slug: "austin", name: "Austin", state: "Texas", type: "city", path: path("austin"), weather: { lat: 30.2672, lon: -97.7431, label: "Austin" }, image: "/images/form-tech.jpg", imageAlt: "Technician checking an outdoor air conditioning unit with gauges", imageFocus: "object-[45%_50%]", coverageConfirmed: false,
@@ -49,12 +49,12 @@ export const locations: ServiceLocation[] = [
   {
     slug: "dallas", name: "Dallas", state: "Texas", type: "city", path: path("dallas"), weather: { lat: 32.7767, lon: -96.797, label: "Dallas" }, image: "/images/svc-commercial.jpg", imageAlt: "Commercial rooftop air conditioning units against a blue sky", imageFocus: "object-[60%_50%]", coverageConfirmed: false,
     context: "North Texas has hot summers and winters that can swing between mild and freezing, so both cooling and heating equipment see regular use. Systems that work hard in both seasons can wear out in different ways.",
-    nearby: ["fort-worth", "plano", "austin", "houston", "texas"],
+    nearby: ["fort-worth", "irving", "arlington", "plano", "texas"],
   },
   {
     slug: "houston", name: "Houston", state: "Texas", type: "city", path: path("houston"), weather: { lat: 29.7604, lon: -95.3698, label: "Houston" }, image: "/images/svc-emergency-ac.jpg", imageAlt: "Technician repairing a rooftop air conditioning unit", imageFocus: "object-[50%_45%]", coverageConfirmed: false,
     context: "Houston combines heat with high humidity, which puts extra demand on air conditioners and can make moisture-related problems, such as clogged condensate drains, more noticeable.",
-    nearby: ["katy", "spring", "austin", "san-antonio", "texas"],
+    nearby: ["katy", "spring", "humble", "austin", "texas"],
   },
   {
     slug: "san-antonio", name: "San Antonio", state: "Texas", type: "city", path: path("san-antonio"), weather: { lat: 29.4241, lon: -98.4936, label: "San Antonio" }, image: "/images/dir-van.jpg", imageAlt: "HVAC service worker smiling beside a white service van", imageFocus: "object-[35%_40%]", coverageConfirmed: false,
@@ -90,7 +90,7 @@ export const locations: ServiceLocation[] = [
         answer: "In Texas, HVAC contractors must hold an active Texas Department of Licensing and Regulation (TDLR) license. Full system replacements in Fort Worth typically require a City of Fort Worth mechanical permit; confirm both directly with the contractor before work begins.",
       },
     ],
-    nearby: ["dallas", "plano", "austin", "texas"],
+    nearby: ["dallas", "arlington", "plano", "texas"],
   },
   {
     slug: "katy",
@@ -121,7 +121,7 @@ export const locations: ServiceLocation[] = [
         answer: "High humidity around Katy creates heavy condensation. A clogged condensate drain line often trips the safety float switch in the attic drain pan to prevent ceiling water damage. Mention any water near the indoor unit or shutoff pan when requesting help.",
       },
     ],
-    nearby: ["houston", "spring", "austin", "texas"],
+    nearby: ["houston", "spring", "humble", "texas"],
   },
   {
     slug: "spring",
@@ -152,7 +152,7 @@ export const locations: ServiceLocation[] = [
         answer: "Make sure your thermostat has power, check if the breaker tripped, look for a clogged air filter, and check whether pine needles or leaves are blocking the outdoor condenser unit. Never force a unit back on if you smell gas or burning wires.",
       },
     ],
-    nearby: ["houston", "katy", "dallas", "texas"],
+    nearby: ["houston", "katy", "humble", "texas"],
   },
   {
     slug: "plano",
@@ -184,6 +184,130 @@ export const locations: ServiceLocation[] = [
       },
     ],
     nearby: ["dallas", "fort-worth", "houston", "texas"],
+  },
+  {
+    slug: "arlington",
+    name: "Arlington",
+    state: "Texas",
+    type: "city",
+    path: path("arlington"),
+    weather: { lat: 32.7357, lon: -97.1081, label: "Arlington" },
+    image: "/images/svc-emergency-ac.jpg",
+    imageAlt: "Technician repairing a rooftop air conditioning unit",
+    imageFocus: "object-[50%_45%]",
+    coverageConfirmed: false,
+    metaTitle: "HVAC Contractor Arlington, Texas | Repair Help",
+    metaDescription: "AC blowing warm in Arlington heat or furnace out? Check the live forecast, browse Arlington listings, and send one request to look for local HVAC help.",
+    heroLead:
+      "When your AC quits at 4 PM along I-30 and the bedroom temperature climbs past 86, it feels like everyone in the Mid-Cities is booked out till next week. You're probably thinking another website will just hand you ten dead voicemails while your family sweats through a long night. Here's the good news: you can check the live Arlington forecast below, browse local HVAC businesses listed here, and send one repair request—without calling down half the Metroplex.",
+    context:
+      "Sitting between Dallas and Fort Worth, Arlington swings from triple-digit Tarrant County summers to sharp winter cold snaps, pushing both cooling compressors and heating systems to their limits.",
+    localHeading: "What breaks first in Arlington HVAC systems",
+    localDetails: [
+      "Across North Arlington ranch homes, Pantego-area older builds, and two-story brick houses south of I-20, heavy clay soil movement and long August run times put extra strain on attic ductwork, blower motors, and outdoor start capacitors.",
+      "Check the 7-day Arlington forecast below to spot heat advisories or freeze warnings early, verify any contractor's Texas TDLR license (Class A or B TACL) directly, and confirm City of Arlington mechanical permits before approving a full system replacement.",
+    ],
+    localAction: "One simple step. No phone tag. Tell us what you hear or feel in your home and send your request when you're ready so you can get your living room comfortable again.",
+    extraFaqs: [
+      {
+        question: "Do HVAC replacements in Arlington require a city permit?",
+        answer: "Full HVAC replacements and major mechanical changes in Arlington typically require a City of Arlington mechanical permit pulled by a TDLR-licensed contractor, followed by a city inspection. Verify both permit handling and TDLR license status directly before work begins.",
+      },
+    ],
+    nearby: ["fort-worth", "irving", "dallas", "texas"],
+  },
+  {
+    slug: "humble",
+    name: "Humble",
+    state: "Texas",
+    type: "city",
+    path: path("humble"),
+    weather: { lat: 29.9988, lon: -95.2622, label: "Humble" },
+    image: "/images/form-tech.jpg",
+    imageAlt: "Technician checking an outdoor air conditioning unit with gauges",
+    imageFocus: "object-[45%_50%]",
+    coverageConfirmed: false,
+    metaTitle: "HVAC Contractor Humble, Texas | Repair Help",
+    metaDescription: "Clammy indoor heat around Humble or Lake Houston? Check the live forecast, scan Humble HVAC listings, and send one request to look for repair help.",
+    heroLead:
+      "When Lake Houston humidity creeps indoors and the air handler keeps dripping or shutting off, it feels like your house turns into a greenhouse before sunset. You're probably wondering if any online directory actually helps you avoid endless hold music and unanswered voicemails. Here's the good news: check the live Humble weather below, browse local Humble HVAC listings, and send one request toward real relief.",
+    context:
+      "Humble sits just northeast of Houston near Lake Houston, where heavy Gulf Coast humidity forces air conditioners to pull moisture out of thick air for months at a time.",
+    localHeading: "Humidity, condensate drains, and Humble permits",
+    localDetails: [
+      "Around Atascocita, Kingwood-border neighborhoods, and older Humble streets off US-59, algae buildup clogs attic drain lines and oversized single-stage units often cool the thermostat fast without drying damp rooms—leaving musty smells behind.",
+      "Review the live Humble forecast below, check whether your address sits inside City of Humble limits, the Houston ETJ, or unincorporated Harris County for permit rules, and always verify your contractor's Texas TDLR license directly before major work starts.",
+    ],
+    localAction: "No runaround. No guessing in the dark. Describe what you smell, hear, or see near the unit and send your request when you're ready.",
+    extraFaqs: [
+      {
+        question: "Why does my Humble AC cool the air but leave the house feeling clammy?",
+        answer: "High humidity near Lake Houston requires steady run times to remove moisture. Short-cycling (often from an oversized unit, dirty coils, or fan speed settings) cools the thermostat before dehumidifying the room. Ask a TDLR-licensed technician to check airflow, static pressure, and drain lines.",
+      },
+    ],
+    nearby: ["houston", "spring", "katy", "texas"],
+  },
+  {
+    slug: "irving",
+    name: "Irving",
+    state: "Texas",
+    type: "city",
+    path: path("irving"),
+    weather: { lat: 32.814, lon: -96.9489, label: "Irving" },
+    image: "/images/svc-ac-repair.jpg",
+    imageAlt: "HVAC technician inspecting an outdoor air conditioner unit",
+    imageFocus: "object-[50%_45%]",
+    coverageConfirmed: false,
+    metaTitle: "HVAC Contractor Irving, Texas | Repair Help",
+    metaDescription: "AC struggling in Irving or furnace blowing cold? Check the live forecast, browse Irving HVAC listings, and send one request to look for local repair help.",
+    heroLead:
+      "When the thermostat climbs past 84 at midnight and a buzzing outdoor condenser refuses to kick on, it feels like you're stuck gambling on whoever happens to answer first. You're probably thinking another form will just waste your morning while the house stays uncomfortable. Here's the good news: check the live Irving forecast below, browse local Irving listings, and send one request so you can move forward fast.",
+    context:
+      "In central Dallas County, Irving mixes long stretches of blistering summer sun with sharp winter fronts, putting heavy wear on both outdoor condensers and gas or heat-pump heating.",
+    localHeading: "What shapes HVAC repairs across Irving",
+    localDetails: [
+      "From mid-century brick homes in South Irving to newer two-story builds and townhomes in Las Colinas and Valley Ranch, aging attic return ducts, dusty builder-grade coils, and tripped high-limit furnace switches during January cold snaps are common trouble spots.",
+      "Check the 7-day Irving forecast below before extreme heat or freezing temperatures arrive, verify any contractor's Texas TDLR license directly, and confirm City of Irving Inspections Department mechanical permits and final inspections for full replacements.",
+    ],
+    localAction: "One clear request. Real local listings. Share what your system is doing and picture quiet, even temperatures across every room again.",
+    extraFaqs: [
+      {
+        question: "Who pulls an HVAC mechanical permit in Irving, Texas?",
+        answer: "In the City of Irving, mechanical permits for HVAC replacements and major alterations are normally pulled by a TDLR-licensed contractor through the city's Inspections Department, followed by required municipal inspections. Confirm permit responsibility in writing before work begins.",
+      },
+    ],
+    nearby: ["dallas", "arlington", "fort-worth", "plano", "texas"],
+  },
+  {
+    slug: "el-paso",
+    name: "El Paso",
+    state: "Texas",
+    type: "city",
+    path: path("el-paso"),
+    weather: { lat: 31.7587, lon: -106.4869, label: "El Paso" },
+    image: "/images/hero.jpg",
+    imageAlt: "Technician servicing an outdoor air conditioning unit at a home",
+    imageFocus: "object-[50%_45%]",
+    coverageConfirmed: false,
+    metaTitle: "HVAC Contractor El Paso, Texas | Repair Help",
+    metaDescription: "Swamp cooler failing or refrigerated air out in El Paso? Check the live forecast, scan El Paso listings, and send one request to look for HVAC help.",
+    heroLead:
+      "When dry West Texas heat turns bedrooms stifling—or your evaporative cooler stops dropping the temperature right as monsoon humidity rolls across the Franklin Mountains—waiting on callbacks feels exhausting. You're probably thinking an online directory won't even understand El Paso swamp coolers vs. refrigerated air. Here's the good news: check the live El Paso forecast below, browse El Paso listings, and send one request.",
+    context:
+      "El Paso's Chihuahuan Desert climate combines intense dry summer heat, spring dust storms, brief monsoon humidity, and chilly desert winter nights—testing both evaporative coolers and refrigerated air systems.",
+    localHeading: "Evaporative coolers, refrigerated air, and El Paso permits",
+    localDetails: [
+      "Across Westside, Eastside, Northeast, and Lower Valley homes, rooftop evaporative (swamp) coolers struggle when late-summer humidity spikes or pads crust up with desert minerals. Many households convert to refrigerated air or maintain dual-season heat pumps—which changes electrical load and ductwork requirements.",
+      "Check the 7-day El Paso forecast below for heat advisories or freeze warnings, verify any contractor's Texas TDLR license directly (and EPA Section 608 certification for refrigerant work), and confirm City of El Paso mechanical and electrical permits before a conversion or unit swap.",
+    ],
+    localAction: "Tell us whether you run an evaporative cooler, refrigerated air, or gas furnace. Take two minutes below and send your request when you're ready.",
+    extraFaqs: [
+      {
+        question: "Do evaporative-to-refrigerated air conversions in El Paso need permits?",
+        answer: "Yes. Converting from an evaporative cooler to refrigerated air typically requires City of El Paso mechanical and electrical permits, inspections, and a TDLR-licensed contractor with EPA Section 608 certification for refrigerant handling. Confirm permits and licensing directly before signing.",
+      },
+    ],
+    nearby: ["san-antonio", "austin", "texas"],
   },
 ];
 

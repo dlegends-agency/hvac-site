@@ -28,3 +28,12 @@ export const webPageLd = (name: string, description: string, path: string) => ({
   url: absolute(path),
   isPartOf: { "@type": "WebSite", name: siteConfig.brand.name, url: siteConfig.url },
 });
+
+export const organizationLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.brand.name,
+  url: siteConfig.url,
+  logo: absolute("/logo.png"),
+  description: siteConfig.brand.description,
+});

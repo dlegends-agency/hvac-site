@@ -7,6 +7,7 @@ import { ListingCard } from "@/components/directory/ListingCard";
 import { buttonClass } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { services } from "@/config/services";
+import { locations } from "@/config/locations";
 import { breadcrumbLd, webPageLd } from "@/lib/schema";
 import { usePublishedListings } from "@/lib/directory";
 import { isFeatured } from "@/lib/plans";
@@ -127,6 +128,20 @@ export default function DirectoryPage() {
               </ul>
             )}
           </div>
+
+          <nav aria-label="Browse HVAC contractors by Texas city" className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-navy">Browse Texas HVAC Guides by City</h2>
+            <p className="mt-1 text-sm text-slate-600">Check live local weather, city permit notes, and local directory listings by area.</p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {locations.map((l) => (
+                <li key={l.slug}>
+                  <Link to={l.path} className="inline-block rounded-full border border-slate-300 px-3.5 py-1.5 text-sm font-medium text-navy hover:border-primary hover:text-primary">
+                    HVAC Contractor {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <aside className="mt-10 rounded-2xl bg-navy p-6 text-center">
             <p className="text-xl font-bold text-white">Are you an HVAC contractor?</p>
